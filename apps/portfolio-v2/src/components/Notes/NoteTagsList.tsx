@@ -20,7 +20,7 @@ import {
 import styles from "./styles.module.css";
 
 const chipStyles = cva(
-	"dark:border-gray-a6 dark:hover:border-gray-a10 dark:focus-within:border-gray-a10 grid h-6 min-w-10 shrink-0 cursor-pointer place-items-center rounded-full border px-2 text-xs leading-none transition-colors md:h-7 md:min-w-12 md:px-2.5 md:text-sm",
+	"dark:border-gray-a6 dark:hover:border-gray-a10 dark:focus-within:border-gray-a10 relative isolate grid h-6 min-w-10 shrink-0 cursor-pointer place-items-center rounded-full border px-2 text-xs leading-none transition-colors md:h-7 md:min-w-12 md:px-2.5 md:text-sm",
 	{
 		defaultVariants: {
 			color: "gray",
@@ -28,11 +28,29 @@ const chipStyles = cva(
 		variants: {
 			color: {
 				gray: "border-gray7 bg-chip-bg text-gray12 focus-within:border-gray8 focus-within:bg-gray3 hover:border-gray8 hover:bg-gray3 dark:bg-gray-a3",
+				// The leading chip ("all", or the first selected tag) draws its fill
+				// with the shared <Highlight>. Its text turns light after a beat, so
+				// it stays readable until the highlight has glided under it.
+				leading:
+					"text-gray1 border-transparent delay-100 dark:border-transparent",
 				primary: "border-gray12 bg-gray12 text-gray1 focus-visible:bg-gray-a11",
 			},
 		},
 	}
 );
+
+// One dark fill shared by "all" and the first selected tag. Motion's layoutId
+// glides it to whichever chip leads after a click.
+function Highlight() {
+	return (
+		<motion.span
+			aria-hidden
+			className="bg-gray12 absolute -inset-px -z-10"
+			layoutId="tag-highlight"
+			style={{ borderRadius: 999 }}
+		/>
+	);
+}
 
 type Props = {
 	hasRemounted: boolean;
@@ -72,9 +90,10 @@ export default function NoteTagsList(props: Props) {
 						</motion.button>
 					) : (
 						<motion.span
-							className={chipStyles({ color: "primary" })}
+							className={chipStyles({ color: "leading" })}
 							exit={{ opacity: 0 }}
 						>
+							<Highlight />
 							all
 						</motion.span>
 					)}
@@ -82,6 +101,7 @@ export default function NoteTagsList(props: Props) {
 					{/* Selected tags overlap, each tucked under the one before it. */}
 					{_selectedTags.map((tag, index) => (
 						<Tag
+							isLeading={index === 0}
 							key={tag}
 							layoutId={tag}
 							style={
@@ -140,9 +160,12 @@ function useTagsUrlSync(validTags: string[]) {
 }
 
 function Tag({
+	isLeading = false,
 	tag,
 	...props
-}: { tag: string } & ComponentProps<typeof motion.button>) {
+}: { isLeading?: boolean; tag: string } & ComponentProps<
+	typeof motion.button
+>) {
 	const _selectedTags = useStore($selectedTags);
 	const isSelected = _selectedTags.includes(tag);
 	const handleClick = useCallback(() => {
@@ -153,6 +176,11 @@ function Tag({
 		}
 	}, [isSelected, tag]);
 
+	let color: "gray" | "leading" | "primary" = isSelected ? "primary" : "gray";
+	if (isLeading) {
+		color = "leading";
+	}
+
 	return (
 		<motion.button
 			{...props}
@@ -160,7 +188,7 @@ function Tag({
 			className={cn(
 				chipStyles({
 					className: "will-change-[opacity,transform]",
-					color: isSelected ? "primary" : "gray",
+					color,
 				}),
 				_selectedTags.length > 1 && styles.chip
 			)}
@@ -172,6 +200,7 @@ function Tag({
 				...props.style,
 			}}
 		>
+			{isLeading ? <Highlight /> : null}
 			<motion.span layout>{tag}</motion.span>
 		</motion.button>
 	);
