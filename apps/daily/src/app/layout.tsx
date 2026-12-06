@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EB_Garamond } from "next/font/google";
+import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { BASE_URL } from "@/lib/constants";
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body className={`${ebGaramond.variable} antialiased`}>
         <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
