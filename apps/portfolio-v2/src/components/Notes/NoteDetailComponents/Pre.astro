@@ -2,29 +2,25 @@
 import type { HTMLAttributes } from "astro/types";
 import CopyButton from "./CopyButton";
 
-type Props = HTMLAttributes<"pre">;
+type Props = HTMLAttributes<"pre"> & { "data-language"?: string };
 const { ...props } = Astro.props;
 
 const html = await Astro.slots.render("default");
 ---
 
 <div class="root">
+	<div class="bar">
+		<span>{props["data-language"]}</span>
+		<CopyButton client:idle />
+	</div>
 	<pre {...props}><Fragment set:html={html} /></pre>
-	<CopyButton client:idle />
 	<div class="shine" style="top: -1px; z-index: -1;" />
 </div>
 
 <style>
 	.root {
 		position: relative;
-	}
-
-	pre {
-		position: relative;
-		padding: 16px;
-		font-size: 13px;
-		line-height: 1.5;
-		background: var(--color-chip-bg) !important;
+		background: var(--color-chip-bg);
 		border: 1px solid var(--color-gray6);
 		border-radius: 12px;
 		box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
@@ -34,8 +30,35 @@ const html = await Astro.slots.render("default");
 		}
 
 		html.dark & {
-			background: var(--color-gray-a2) !important;
+			background: var(--color-gray-a2);
 		}
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 6px 8px 6px 16px;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--color-gray11);
+		border-bottom: 1px solid var(--color-gray-a4);
+	}
+
+	/* Edge fades sit inside the side padding, so only code that scrolls
+	   under an edge fades: a cue on overflowing lines, invisible otherwise. */
+	pre {
+		padding: 12px 32px 16px 16px;
+		font-size: 13px;
+		line-height: 1.5;
+		background: transparent !important;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			#000 16px,
+			#000 calc(100% - 32px),
+			transparent
+		);
 	}
 
 	:global(html.dark) {

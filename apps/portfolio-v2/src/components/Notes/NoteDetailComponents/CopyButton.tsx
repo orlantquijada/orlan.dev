@@ -25,7 +25,7 @@ export default function CopyButton() {
 	return (
 		<button
 			aria-label={copied ? "Copied" : "Copy code"}
-			className="bg-gray-a3 text-gray11 hover:bg-gray-a4 hover:text-gray12 active:bg-gray-a5 absolute top-3 right-3 flex h-8 w-8 cursor-copy items-center justify-center rounded-lg transition-[colors,transform] active:scale-[0.96]"
+			className="text-gray11 hover:bg-gray-a3 hover:text-gray12 active:bg-gray-a5 flex h-7 w-7 cursor-copy items-center justify-center rounded-lg transition-[colors,transform] active:scale-[0.96]"
 			onClick={copyCode}
 			type="button"
 		>
