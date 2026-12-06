@@ -1,5 +1,4 @@
 import { defineConfig, definePreset } from "@pandacss/dev";
-import pandaPreset from "@pandacss/preset-panda";
 
 import { oliveP3 } from "./src/colors";
 import { flexRecipe } from "./src/recipes/flex";
@@ -108,7 +107,7 @@ export const preset = definePreset({
     },
 
     breakpoints: {
-      mobile: " 375px",
+      mobile: "375px",
       tab: "768px",
       desktop: "1024px",
     },
@@ -133,7 +132,7 @@ export const preset = definePreset({
 
 export default defineConfig({
   // Whether to use css reset
-  presets: [pandaPreset, preset],
+  presets: ["@pandacss/preset-base", "@pandacss/preset-panda", preset],
   preflight: true,
 
   // Where to look for your css declarations
@@ -151,4 +150,5 @@ export default defineConfig({
 
   // The output directory for your css system
   outdir: "styled-system",
+  outExtension: "mjs",
 });

@@ -45,7 +45,7 @@
     "@types/react": "catalog:react19",
     "@types/react-dom": "catalog:react19",
     "sharp": "^0.35.6",
-    "typescript": "catalog:",
+    "typescript": "catalog:astro",
     "ultracite": "catalog:",
     "vite-plugin-svgr": "^5.2.0"
   },

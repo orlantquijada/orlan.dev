@@ -1,5 +1,4 @@
 import { defineConfig, defineGlobalStyles } from "@pandacss/dev";
-import pandaPreset from "@pandacss/preset-panda";
 import { preset } from "styled";
 
 const globalCss = defineGlobalStyles({
@@ -71,7 +70,7 @@ export default defineConfig({
   // Whether to use css reset
   preflight: true,
 
-  presets: [pandaPreset, preset],
+  presets: ["@pandacss/preset-base", "@pandacss/preset-panda", preset],
 
   // Useful for theme customization
   theme: {
