@@ -2394,7 +2394,8 @@
       },
       "screenshots": {
         "committed": false,
-        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them."
+        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them.",
+        "boards_url": "https://github.com/orlantquijada/orlan.dev/pull/116"
       },
       "synthesis": {
         "shipped": "Entry: an end-of-entry block with the previous and next day and their titles, plus a link to the month. The action row now labels prev and next with dates, shows Copy link on wider screens, and the date eyebrow, epigraph and attribution use body ink. Mobile body text starts higher. Calendar: whole titles in body ink with no truncation, controls that match the entry row (small-caps Today, bare chevrons), borderless out-of-month days, and darker liked-list text.",
