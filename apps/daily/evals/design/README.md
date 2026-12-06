@@ -20,6 +20,7 @@ Each round rescored the stacked branch with the same frozen brief, rubric, refer
 | ----- | --------- | --------------- | ----------- | ------------- | --------- | ------------------------------------------------------------------------------------- |
 | 0     | `67c1cd5` | 6.3             | 7.7         | 5.3           | **6.43**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922) |
 | 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/113)                         |
+| 2     | `7f987c6` | 7.7             | 8.2         | 7.5           | **7.80**  | —                                                                                     |
 
 ### Round 1
 
@@ -43,6 +44,30 @@ Backlog (outliers):
 - GPT: tighten the mobile spacing between the action row, epigraph and body.
 - Opus: fade or drop the borders on out-of-month calendar cells. The mobile number grid marks nothing.
 - Capture caveat: /september is not the current month and the capture has no likes, so judges can't see the today marker or the liked hearts in the archive shots.
+
+### Round 2
+
+Shipped: Entry: an end-of-entry block with the previous and next day and their titles, plus a link to the month. The action row now labels prev and next with dates, shows Copy link on wider screens, and the date eyebrow, epigraph and attribution use body ink. Mobile body text starts higher. Calendar: whole titles in body ink with no truncation, controls that match the entry row (small-caps Today, bare chevrons), borderless out-of-month days, and darker liked-list text.
+
+Consensus fixes for the next round:
+
+1. Make the entry action row read as separate, higher-contrast controls: day navigation apart from like and copy, larger labels and 44px touch targets (3/3).
+2. Add a quiet site header on every page: a small-caps wordmark that links to today, plus a Today link on past entries (3/3: Opus wordmark, GPT Today link, Gemini both).
+3. Add one restrained ink accent, such as oxblood, for the drop cap, the liked heart and the today marker (3/3: Opus, Gemini; GPT calls the palette anonymous).
+4. Close the desktop calendar grid: bring back borders on out-of-month cells with faded numbers, so the grid is one clean rectangle (2/3: Opus, Gemini).
+5. Give the mobile calendar grid a tappable look and label the title list beneath it (2/3: Opus, GPT).
+6. Tune mobile hyphenation to avoid short breaks like 'or-der', for example with hyphenate-limit-chars, without turning it off (2/3: GPT, Gemini).
+7. Keep a visible Copy label at 390px (2/3: GPT, Gemini).
+8. Share one container width and alignment between the archive and entry pages (2/3: Opus, Gemini).
+9. Bugs: fix the 'They order' typo in september/21, and use curly apostrophes in calendar titles such as 'Philosopher's'.
+
+Backlog (outliers):
+
+- Gemini: add a Jan-Dec month strip and month navigation at the bottom of the archive.
+- Gemini: add a saved view for liked entries.
+- Gemini: narrow the desktop measure to 60-65ch.
+- Gemini: balance the mobile prev/next footer, which stacks diagonally.
+- Opus: prev and next appear twice on each entry, in the action row and the footer.
 
 ## Subject scores (1-10)
 

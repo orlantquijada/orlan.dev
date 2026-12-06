@@ -1652,6 +1652,772 @@
           "Capture caveat: /september is not the current month and the capture has no likes, so judges can't see the today marker or the liked hearts in the archive shots."
         ]
       }
+    },
+    {
+      "round": 2,
+      "label": "round 2",
+      "date": "2026-12-06",
+      "commit_sha": "7f987c6",
+      "subject_build": "local production build of this commit (light theme, animations disabled)",
+      "brief": "judge-brief.md",
+      "judges": [
+        {
+          "id": "opus",
+          "label": "Claude Opus 5.5",
+          "provider": "claudeB",
+          "model": "claude-opus-5-5",
+          "options": {
+            "effort": "high"
+          },
+          "executed_model": "claude-opus-5-5",
+          "status": "scored",
+          "note": "claudeC hit its usage limit; rerun on claudeB (same model, allowed provider)."
+        },
+        {
+          "id": "gpt",
+          "label": "GPT-6.2 Sol",
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "options": {
+            "reasoningEffort": "high"
+          },
+          "executed_model": "gpt-6.2-sol",
+          "status": "scored"
+        },
+        {
+          "id": "gemini",
+          "label": "Gemini 4 Neon",
+          "provider": "antigravity",
+          "model": "gemini-4-neon",
+          "options": {
+            "thought_level": "high"
+          },
+          "executed_model": "gemini-4-neon-high",
+          "status": "scored"
+        }
+      ],
+      "scores": {
+        "opus": {
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 7.8,
+              "typography": 8.6,
+              "spacing_layout_rhythm": 7.7,
+              "color_contrast": 7.0,
+              "components_consistency": 7.4,
+              "polish_detail": 7.3,
+              "mobile_responsive": 7.9,
+              "originality_personality": 7.1
+            },
+            "strengths": [
+              "Best-in-panel reading typography after Standard Ebooks: drop cap, indent-not-gap paragraphs, small-caps attribution, good measure",
+              "Clean, ad-free single-column focus that suits a daily meditation",
+              "Footer prev/next with italic entry titles is an elegant way to move between days",
+              "Mobile archive cleverly pairs a compact number calendar with a full titled list",
+              "Consistent small-caps label system across all pages"
+            ],
+            "weaknesses": [
+              {
+                "issue": "Action row is tiny, grey and dense; the calendar icon and month name crowd the date links, so it reads as one long string",
+                "where": "/ and /september/21, desktop and mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "Out-of-month days have no cell borders, so the grid's outer frame is ragged",
+                "where": "/september, desktop",
+                "severity": "medium"
+              },
+              {
+                "issue": "No site identity: no name, mark or home link on any page",
+                "where": "all pages",
+                "severity": "medium"
+              },
+              {
+                "issue": "Archive container is wider and left-aligned, unlike the narrow centered entry column",
+                "where": "/september vs /september/21, desktop",
+                "severity": "low"
+              },
+              {
+                "issue": "Prev/next appears twice on each entry (action row and footer)",
+                "where": "entry pages",
+                "severity": "low"
+              },
+              {
+                "issue": "Monochrome palette with low-contrast light-grey labels; no accent or state color",
+                "where": "all pages",
+                "severity": "low"
+              },
+              {
+                "issue": "Straight apostrophe in 'The Philosopher's School Is a Hospital'",
+                "where": "/september",
+                "severity": "low"
+              },
+              {
+                "issue": "On mobile, the divider sits right against the 'DEC 7 >' chevron; heart and link icons have no labels",
+                "where": "entry, mobile",
+                "severity": "low"
+              },
+              {
+                "issue": "Mobile calendar numbers give no hint that they can be tapped",
+                "where": "/september, mobile",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Simplify the entry action row: day prev/next on one side, like/copy on the other, raise label contrast to ~4.5:1, give the calendar link breathing room",
+              "Close the calendar grid: same borders with faded content for out-of-month cells, or one outer frame",
+              "Add a quiet masthead or wordmark linking to today",
+              "Introduce one restrained accent color (oxblood or bronze) for drop cap, liked heart and today marker",
+              "Unify archive and entry layouts (shared container width/alignment), and fix straight apostrophes in titles"
+            ],
+            "overall": 7.7
+          },
+          "references": {
+            "bible-votd": {
+              "scores": {
+                "visual_hierarchy": 7.5,
+                "typography": 6.0,
+                "spacing_layout_rhythm": 7.0,
+                "color_contrast": 7.5,
+                "components_consistency": 8.0,
+                "polish_detail": 8.0,
+                "mobile_responsive": 8.0,
+                "originality_personality": 6.0
+              },
+              "overall": 7.2
+            },
+            "poetry-foundation": {
+              "scores": {
+                "visual_hierarchy": 7.0,
+                "typography": 6.8,
+                "spacing_layout_rhythm": 6.8,
+                "color_contrast": 7.2,
+                "components_consistency": 7.0,
+                "polish_detail": 7.0,
+                "mobile_responsive": 7.2,
+                "originality_personality": 6.8
+              },
+              "overall": 7.0
+            },
+            "read-something-wonderful": {
+              "scores": {
+                "visual_hierarchy": 7.0,
+                "typography": 6.5,
+                "spacing_layout_rhythm": 7.0,
+                "color_contrast": 7.8,
+                "components_consistency": 7.0,
+                "polish_detail": 7.2,
+                "mobile_responsive": 6.0,
+                "originality_personality": 8.2
+              },
+              "overall": 7.2
+            },
+            "merriam-webster": {
+              "scores": {
+                "visual_hierarchy": 6.5,
+                "typography": 6.5,
+                "spacing_layout_rhythm": 5.5,
+                "color_contrast": 6.0,
+                "components_consistency": 6.8,
+                "polish_detail": 5.5,
+                "mobile_responsive": 5.5,
+                "originality_personality": 6.0
+              },
+              "overall": 5.8
+            },
+            "standard-ebooks": {
+              "scores": {
+                "visual_hierarchy": 7.5,
+                "typography": 8.8,
+                "spacing_layout_rhythm": 7.8,
+                "color_contrast": 6.5,
+                "components_consistency": 7.0,
+                "polish_detail": 7.8,
+                "mobile_responsive": 8.0,
+                "originality_personality": 7.5
+              },
+              "overall": 7.8
+            }
+          },
+          "calibration_note": "Sits at the top of the panel with Standard Ebooks; beats app-style references on reading typography but trails on identity, accent and component finish.",
+          "executed_model": "claude-opus-5-5"
+        },
+        "gpt": {
+          "executed_model": "gpt-6.2-sol",
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 8.6,
+              "typography": 8.8,
+              "spacing_layout_rhythm": 8.3,
+              "color_contrast": 7.8,
+              "components_consistency": 7.5,
+              "polish_detail": 7.8,
+              "mobile_responsive": 8.2,
+              "originality_personality": 7.9
+            },
+            "overall": 8.2,
+            "strengths": [
+              "The meditation gets first attention on both entry pages.",
+              "Serif typesetting gives the quote and commentary distinct voices.",
+              "The desktop archive shows a full month with entry titles in one view.",
+              "Footer navigation gives adjacent entries meaningful titles."
+            ],
+            "weaknesses": [
+              {
+                "issue": "Small gray date links and thin icons make navigation easy to miss; copy loses its label on mobile.",
+                "where": "/ and /september/21, both",
+                "severity": "medium"
+              },
+              {
+                "issue": "Archived entry has no visible Today link.",
+                "where": "/september/21, both",
+                "severity": "medium"
+              },
+              {
+                "issue": "Mobile archive repeats day numbers across a plain grid and a list without a label explaining how they relate.",
+                "where": "/september 390px",
+                "severity": "medium"
+              },
+              {
+                "issue": "Successive hyphenated word breaks make the first paragraph choppy.",
+                "where": "/september/21 390px",
+                "severity": "low"
+              },
+              {
+                "issue": "Closing paragraph reads 'They order and the peace'.",
+                "where": "/september/21",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Increase size and contrast of entry toolbar labels and icons; keep a visible Copy label at 390px.",
+              "Expose a Today link on past entries.",
+              "Give the mobile calendar grid clear date-link styling and label the title list beneath it.",
+              "Reduce automatic hyphenation in mobile commentary.",
+              "Correct 'They order' to 'The order' in the September 21 entry."
+            ]
+          },
+          "references": {
+            "bible-votd": {
+              "scores": {
+                "visual_hierarchy": 8.3,
+                "typography": 7.7,
+                "spacing_layout_rhythm": 7.4,
+                "color_contrast": 8.4,
+                "components_consistency": 8.7,
+                "polish_detail": 8.2,
+                "mobile_responsive": 7.4,
+                "originality_personality": 7.5
+              },
+              "overall": 8.0
+            },
+            "poetry-foundation": {
+              "scores": {
+                "visual_hierarchy": 8.4,
+                "typography": 9.0,
+                "spacing_layout_rhythm": 8.2,
+                "color_contrast": 9.0,
+                "components_consistency": 8.7,
+                "polish_detail": 8.5,
+                "mobile_responsive": 8.8,
+                "originality_personality": 8.7
+              },
+              "overall": 8.7
+            },
+            "read-something-wonderful": {
+              "scores": {
+                "visual_hierarchy": 8.4,
+                "typography": 7.1,
+                "spacing_layout_rhythm": 7.6,
+                "color_contrast": 7.2,
+                "components_consistency": 8.0,
+                "polish_detail": 8.2,
+                "mobile_responsive": 6.6,
+                "originality_personality": 9.3
+              },
+              "overall": 7.8
+            },
+            "merriam-webster": {
+              "scores": {
+                "visual_hierarchy": 8.3,
+                "typography": 8.4,
+                "spacing_layout_rhythm": 7.7,
+                "color_contrast": 8.5,
+                "components_consistency": 8.4,
+                "polish_detail": 7.8,
+                "mobile_responsive": 7.5,
+                "originality_personality": 7.8
+              },
+              "overall": 8.0
+            },
+            "standard-ebooks": {
+              "scores": {
+                "visual_hierarchy": 8.1,
+                "typography": 9.0,
+                "spacing_layout_rhythm": 7.8,
+                "color_contrast": 8.7,
+                "components_consistency": 7.5,
+                "polish_detail": 7.7,
+                "mobile_responsive": 7.1,
+                "originality_personality": 8.6
+              },
+              "overall": 8.2
+            }
+          },
+          "calibration_note": "Puts the reading first more decisively than Bible App or Poetry Foundation's landing; near Standard Ebooks typography. Poetry Foundation leads on visible controls and mobile finish; RSW has the most distinct identity."
+        },
+        "gemini": {
+          "executed_model": "gemini-4-neon-high",
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 7.8,
+              "typography": 8.3,
+              "spacing_layout_rhythm": 7.7,
+              "color_contrast": 6.9,
+              "components_consistency": 6.8,
+              "polish_detail": 7.2,
+              "mobile_responsive": 7.8,
+              "originality_personality": 7.5
+            },
+            "overall": 7.5,
+            "strengths": [
+              "Authentic book-style reading column",
+              "Calm light-paper presentation",
+              "Smart mobile archive adaptation",
+              "Bottom pagination previews adjacent titles"
+            ],
+            "weaknesses": [
+              {
+                "issue": "Entry action strip is low contrast, reads as one run-on string, cramped tap targets on mobile",
+                "where": "entry pages, both",
+                "severity": "high"
+              },
+              {
+                "issue": "No site header/identity and no Today link on past entries",
+                "where": "all pages",
+                "severity": "high"
+              },
+              {
+                "issue": "Out-of-month calendar cells unbordered, jagged grid edges",
+                "where": "/september desktop",
+                "severity": "medium"
+              },
+              {
+                "issue": "Monochrome palette with faint gray controls; links not distinguishable",
+                "where": "all pages",
+                "severity": "high"
+              },
+              {
+                "issue": "No 12-month quick jumper or bottom month nav",
+                "where": "/september",
+                "severity": "medium"
+              },
+              {
+                "issue": "Desktop measure ~75-80ch too wide; mobile hyphenation breaks like 'or-der'",
+                "where": "entry pages",
+                "severity": "medium"
+              },
+              {
+                "issue": "Heart has no saved view; mobile drops Copy link label",
+                "where": "entry pages",
+                "severity": "medium"
+              },
+              {
+                "issue": "Mobile footer prev/next stack diagonally",
+                "where": "entry mobile",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Consistent quiet top bar with wordmark/home link and Today link on non-today pages; separate nav from actions; 44px touch targets",
+              "Darken muted gray interactive text to WCAG AA and add one restrained ink accent for active states, today marker, affordances",
+              "Close the desktop calendar grid with muted bordered out-of-month cells; add a Jan-Dec month strip and bottom month nav",
+              "Tighten desktop measure to 60-65ch; tune hyphenation limits to avoid 2-letter breaks",
+              "Clarify the heart (saved view) and balance the mobile footer prev/next"
+            ]
+          },
+          "references": {
+            "bible-votd": {
+              "scores": {
+                "visual_hierarchy": 8.5,
+                "typography": 7.2,
+                "spacing_layout_rhythm": 7.8,
+                "color_contrast": 8.3,
+                "components_consistency": 8.6,
+                "polish_detail": 8.0,
+                "mobile_responsive": 8.4,
+                "originality_personality": 7.0
+              },
+              "overall": 8.0
+            },
+            "poetry-foundation": {
+              "scores": {
+                "visual_hierarchy": 8.2,
+                "typography": 8.6,
+                "spacing_layout_rhythm": 8.0,
+                "color_contrast": 8.5,
+                "components_consistency": 8.4,
+                "polish_detail": 8.2,
+                "mobile_responsive": 8.5,
+                "originality_personality": 8.7
+              },
+              "overall": 8.4
+            },
+            "read-something-wonderful": {
+              "scores": {
+                "visual_hierarchy": 7.8,
+                "typography": 6.8,
+                "spacing_layout_rhythm": 7.6,
+                "color_contrast": 7.0,
+                "components_consistency": 7.4,
+                "polish_detail": 7.7,
+                "mobile_responsive": 6.0,
+                "originality_personality": 9.0
+              },
+              "overall": 7.4
+            },
+            "merriam-webster": {
+              "scores": {
+                "visual_hierarchy": 7.5,
+                "typography": 7.4,
+                "spacing_layout_rhythm": 6.8,
+                "color_contrast": 7.6,
+                "components_consistency": 7.5,
+                "polish_detail": 6.4,
+                "mobile_responsive": 6.3,
+                "originality_personality": 7.2
+              },
+              "overall": 7.0
+            },
+            "standard-ebooks": {
+              "scores": {
+                "visual_hierarchy": 8.4,
+                "typography": 9.2,
+                "spacing_layout_rhythm": 8.7,
+                "color_contrast": 8.2,
+                "components_consistency": 7.6,
+                "polish_detail": 7.8,
+                "mobile_responsive": 7.5,
+                "originality_personality": 8.9
+              },
+              "overall": 8.5
+            }
+          },
+          "calibration_note": "Outperforms Merriam-Webster and RSW; to reach Bible App / Poetry Foundation / Standard Ebooks tier it needs cross-page navigation chrome, stronger contrast and affordances, a cleaner calendar grid and more editorial personality."
+        }
+      },
+      "consensus": {
+        "subject": {
+          "visual_hierarchy": {
+            "mean": 8.07,
+            "median": 7.8,
+            "n": 3
+          },
+          "typography": {
+            "mean": 8.57,
+            "median": 8.6,
+            "n": 3
+          },
+          "spacing_layout_rhythm": {
+            "mean": 7.9,
+            "median": 7.7,
+            "n": 3
+          },
+          "color_contrast": {
+            "mean": 7.23,
+            "median": 7.0,
+            "n": 3
+          },
+          "components_consistency": {
+            "mean": 7.23,
+            "median": 7.4,
+            "n": 3
+          },
+          "polish_detail": {
+            "mean": 7.43,
+            "median": 7.3,
+            "n": 3
+          },
+          "mobile_responsive": {
+            "mean": 7.97,
+            "median": 7.9,
+            "n": 3
+          },
+          "originality_personality": {
+            "mean": 7.5,
+            "median": 7.5,
+            "n": 3
+          },
+          "overall": {
+            "mean": 7.8,
+            "median": 7.7,
+            "n": 3
+          }
+        },
+        "references": {
+          "bible-votd": {
+            "visual_hierarchy": {
+              "mean": 8.1,
+              "median": 8.3,
+              "n": 3
+            },
+            "typography": {
+              "mean": 6.97,
+              "median": 7.2,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 7.4,
+              "median": 7.4,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.07,
+              "median": 8.3,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.43,
+              "median": 8.6,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.07,
+              "median": 8.0,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 7.93,
+              "median": 8.0,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 6.83,
+              "median": 7.0,
+              "n": 3
+            },
+            "overall": {
+              "mean": 7.73,
+              "median": 8.0,
+              "n": 3
+            }
+          },
+          "merriam-webster": {
+            "visual_hierarchy": {
+              "mean": 7.43,
+              "median": 7.5,
+              "n": 3
+            },
+            "typography": {
+              "mean": 7.43,
+              "median": 7.4,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 6.67,
+              "median": 6.8,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 7.37,
+              "median": 7.6,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 7.57,
+              "median": 7.5,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 6.57,
+              "median": 6.4,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 6.43,
+              "median": 6.3,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 7.0,
+              "median": 7.2,
+              "n": 3
+            },
+            "overall": {
+              "mean": 6.93,
+              "median": 7.0,
+              "n": 3
+            }
+          },
+          "poetry-foundation": {
+            "visual_hierarchy": {
+              "mean": 7.87,
+              "median": 8.2,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.13,
+              "median": 8.6,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 7.67,
+              "median": 8.0,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.23,
+              "median": 8.5,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.03,
+              "median": 8.4,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 7.9,
+              "median": 8.2,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.17,
+              "median": 8.5,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.07,
+              "median": 8.7,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.03,
+              "median": 8.4,
+              "n": 3
+            }
+          },
+          "read-something-wonderful": {
+            "visual_hierarchy": {
+              "mean": 7.73,
+              "median": 7.8,
+              "n": 3
+            },
+            "typography": {
+              "mean": 6.8,
+              "median": 6.8,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 7.4,
+              "median": 7.6,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 7.33,
+              "median": 7.2,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 7.47,
+              "median": 7.4,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 7.7,
+              "median": 7.7,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 6.2,
+              "median": 6.0,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.83,
+              "median": 9.0,
+              "n": 3
+            },
+            "overall": {
+              "mean": 7.47,
+              "median": 7.4,
+              "n": 3
+            }
+          },
+          "standard-ebooks": {
+            "visual_hierarchy": {
+              "mean": 8.0,
+              "median": 8.1,
+              "n": 3
+            },
+            "typography": {
+              "mean": 9.0,
+              "median": 9.0,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.1,
+              "median": 7.8,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 7.8,
+              "median": 8.2,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 7.37,
+              "median": 7.5,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 7.77,
+              "median": 7.8,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 7.53,
+              "median": 7.5,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.33,
+              "median": 8.6,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.17,
+              "median": 8.2,
+              "n": 3
+            }
+          }
+        }
+      },
+      "screenshots": {
+        "committed": false,
+        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them."
+      },
+      "synthesis": {
+        "shipped": "Entry: an end-of-entry block with the previous and next day and their titles, plus a link to the month. The action row now labels prev and next with dates, shows Copy link on wider screens, and the date eyebrow, epigraph and attribution use body ink. Mobile body text starts higher. Calendar: whole titles in body ink with no truncation, controls that match the entry row (small-caps Today, bare chevrons), borderless out-of-month days, and darker liked-list text.",
+        "consensus_fixes": [
+          "Make the entry action row read as separate, higher-contrast controls: day navigation apart from like and copy, larger labels and 44px touch targets (3/3).",
+          "Add a quiet site header on every page: a small-caps wordmark that links to today, plus a Today link on past entries (3/3: Opus wordmark, GPT Today link, Gemini both).",
+          "Add one restrained ink accent, such as oxblood, for the drop cap, the liked heart and the today marker (3/3: Opus, Gemini; GPT calls the palette anonymous).",
+          "Close the desktop calendar grid: bring back borders on out-of-month cells with faded numbers, so the grid is one clean rectangle (2/3: Opus, Gemini).",
+          "Give the mobile calendar grid a tappable look and label the title list beneath it (2/3: Opus, GPT).",
+          "Tune mobile hyphenation to avoid short breaks like 'or-der', for example with hyphenate-limit-chars, without turning it off (2/3: GPT, Gemini).",
+          "Keep a visible Copy label at 390px (2/3: GPT, Gemini).",
+          "Share one container width and alignment between the archive and entry pages (2/3: Opus, Gemini).",
+          "Bugs: fix the 'They order' typo in september/21, and use curly apostrophes in calendar titles such as 'Philosopher's'."
+        ],
+        "backlog": [
+          "Gemini: add a Jan-Dec month strip and month navigation at the bottom of the archive.",
+          "Gemini: add a saved view for liked entries.",
+          "Gemini: narrow the desktop measure to 60-65ch.",
+          "Gemini: balance the mobile prev/next footer, which stacks diagonally.",
+          "Opus: prev and next appear twice on each entry, in the action row and the footer."
+        ],
+        "judge_notes": "Opus ran on claudeB because claudeC hit its usage limit. It is the same model, and the brief allows that provider."
+      }
     }
   ]
 }
