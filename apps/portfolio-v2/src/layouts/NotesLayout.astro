@@ -16,7 +16,13 @@ const data = Astro.props;
 	ogType="article"
 	title={data.title}
 >
-	<div class="grid place-items-start gap-2">
+	<a
+		class="text-gray11 hover:text-gray12 text-sm transition-colors"
+		href="/notes"
+		>← Notes</a
+	>
+
+	<div class="mt-8 grid place-items-start gap-2">
 		<h1
 			class="font-family-redaction text-4xl text-balance italic"
 			style={`view-transition-name:${getViewTransitionName(data.title)}`}
