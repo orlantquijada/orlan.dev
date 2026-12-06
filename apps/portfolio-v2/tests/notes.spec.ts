@@ -88,7 +88,7 @@ test("the notes view toggle persists across reloads without a flash", async ({
 		});
 	});
 	await page.goto("/notes");
-	const grid = page.getByRole("button", { name: "Grid" });
+	const grid = page.getByRole("button", { name: "Grid view" });
 	await expect(grid).toHaveAttribute("aria-pressed", "false");
 	await grid.click();
 	await expect(grid).toHaveAttribute("aria-pressed", "true");
@@ -103,7 +103,7 @@ test("the notes view toggle persists across reloads without a flash", async ({
 		"avoid"
 	);
 
-	await page.getByRole("button", { name: "List" }).click();
+	await page.getByRole("button", { name: "List view" }).click();
 	await page.reload();
 	await expect(page.locator("html")).toHaveAttribute("data-notes-view", "list");
 });

@@ -1,11 +1,31 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
 <!-- List | Grid switch for /notes. The view lives on <html data-notes-view>,
      set before paint by the inline script in BaseLayout, so CSS alone picks
      the layout and the pill position: no flash, no hydration. -->
 <fieldset class="notes-view-toggle">
 	<legend class="sr-only">View</legend>
 	<span aria-hidden="true" class="pill"></span>
-	<button aria-pressed="true" data-view="list" type="button">List</button>
-	<button aria-pressed="false" data-view="grid" type="button">Grid</button>
+	<button
+		aria-label="List view"
+		aria-pressed="true"
+		data-view="list"
+		title="List view"
+		type="button"
+	>
+		<Icon name="list" />
+	</button>
+	<button
+		aria-label="Grid view"
+		aria-pressed="false"
+		data-view="grid"
+		title="Grid view"
+		type="button"
+	>
+		<Icon name="grid" />
+	</button>
 </fieldset>
 
 <script>
@@ -43,9 +63,9 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: 1fr 1fr;
+		/* Matches the tag chips: h-6, md:h-7. */
+		height: 1.5rem;
 		padding: 2px;
-		font-size: 0.75rem;
-		line-height: 1;
 		background: var(--chip-bg);
 		border: 1px solid var(--gray7);
 		border-radius: 999px;
@@ -56,9 +76,27 @@
 		border-color: var(--gray-a6);
 	}
 
+	button :global(svg) {
+		width: 12px;
+		height: 12px;
+	}
+
+	@media (min-width: 768px) {
+		.notes-view-toggle {
+			height: 1.75rem;
+		}
+
+		button :global(svg) {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
 	button {
 		position: relative;
-		padding: 5px 10px;
+		display: grid;
+		place-items: center;
+		padding: 0 8px;
 		color: var(--gray11);
 		cursor: pointer;
 		border-radius: 999px;
