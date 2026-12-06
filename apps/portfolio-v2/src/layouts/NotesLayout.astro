@@ -39,7 +39,7 @@ const data = Astro.props;
 			<Icon name="tag" slot="icon" />
 
 			<ul class="flex items-center">
-				{[...data.tags].map((tag) => (
+				{data.tags.map((tag) => (
 					<li class="tag">
 						<a
 							class="hover:underline"

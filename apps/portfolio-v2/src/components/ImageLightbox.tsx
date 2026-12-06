@@ -1,5 +1,5 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import type { MouseEvent, SyntheticEvent } from "react";
+import type { MouseEvent, ReactNode, SyntheticEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
 import ArrowRight from "@/icons/arrow-right.svg?react";
 import Close from "@/icons/cross.svg?react";
@@ -11,12 +11,6 @@ type ImageItem = {
 	placeholder?: string;
 	src: string;
 	width?: number;
-};
-
-type LightboxDialogProps = {
-	currentIndex: number | null;
-	images: ImageItem[];
-	onIndexChange: (index: number | null) => void;
 };
 
 function stopClickPropagation(event: MouseEvent) {
@@ -75,44 +69,36 @@ function LightboxImage({ image }: { image: ImageItem }) {
 	);
 }
 
-function LightboxDialog({
+// Wraps server-rendered thumbnails; a click on any `data-lightbox-index`
+// element opens the gallery at that image.
+export default function ImageLightbox({
 	images,
-	currentIndex,
-	onIndexChange,
-}: LightboxDialogProps) {
+	children,
+}: {
+	children: ReactNode;
+	images: ImageItem[];
+}) {
+	const [currentIndex, setCurrentIndex] = useState<number | null>(null);
 	const isOpen = currentIndex !== null;
-
-	const handleOpenChange = useCallback(
-		(open: boolean) => {
-			if (!open) {
-				onIndexChange(null);
-			}
-		},
-		[onIndexChange]
-	);
-
-	const handleContentClick = useCallback(
-		(event: MouseEvent) => {
-			if (event.target === event.currentTarget) {
-				onIndexChange(null);
-			}
-		},
-		[onIndexChange]
-	);
-
-	const goToPrevious = useCallback(() => {
-		if (currentIndex === null) {
-			return;
+	const handleOpenChange = useCallback((open: boolean) => {
+		if (!open) {
+			setCurrentIndex(null);
 		}
-		onIndexChange(currentIndex === 0 ? images.length - 1 : currentIndex - 1);
-	}, [currentIndex, images.length, onIndexChange]);
-
-	const goToNext = useCallback(() => {
-		if (currentIndex === null) {
-			return;
+	}, []);
+	const handleContentClick = useCallback((event: MouseEvent) => {
+		if (event.target === event.currentTarget) {
+			setCurrentIndex(null);
 		}
-		onIndexChange(currentIndex === images.length - 1 ? 0 : currentIndex + 1);
-	}, [currentIndex, images.length, onIndexChange]);
+	}, []);
+
+	// Steps through the images, wrapping around at either end.
+	const step = useCallback(
+		(delta: number) =>
+			setCurrentIndex((index) =>
+				index === null ? null : (index + delta + images.length) % images.length
+			),
+		[images.length]
+	);
 
 	useEffect(() => {
 		if (!isOpen) {
@@ -122,139 +108,102 @@ function LightboxDialog({
 		const handleKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "ArrowLeft") {
 				e.preventDefault();
-				goToPrevious();
+				step(-1);
 			} else if (e.key === "ArrowRight") {
 				e.preventDefault();
-				goToNext();
+				step(1);
 			}
 		};
 
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [isOpen, goToPrevious, goToNext]);
-
-	return (
-		<DialogPrimitive.Root onOpenChange={handleOpenChange} open={isOpen}>
-			<DialogPrimitive.Portal>
-				<DialogPrimitive.Overlay className="bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show fixed inset-0 z-40" />
-				<DialogPrimitive.Content
-					className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed inset-0 z-50 flex items-center justify-center"
-					onClick={handleContentClick}
-				>
-					<DialogPrimitive.Title className="sr-only">
-						Spaceduck image gallery
-					</DialogPrimitive.Title>
-					{currentIndex !== null && images[currentIndex] && (
-						<LightboxImage
-							image={images[currentIndex]}
-							key={`${currentIndex}-${images[currentIndex].src}`}
-						/>
-					)}
-
-					<NavButton
-						aria-label="Previous image"
-						direction="prev"
-						onClick={goToPrevious}
-					/>
-					<NavButton
-						aria-label="Next image"
-						direction="next"
-						onClick={goToNext}
-					/>
-
-					{/* biome-ignore lint/a11y/noStaticElementInteractions: stop-propagation wrapper only */}
-					{/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: stop-propagation wrapper only */}
-					{/* biome-ignore lint/a11y/useKeyWithClickEvents: stop-propagation wrapper only */}
-					<div
-						className={cn(
-							"fixed inset-x-0 top-0 z-10 flex items-center justify-end pt-4 pr-4"
-						)}
-						onClick={stopClickPropagation}
-					>
-						<DialogPrimitive.Close
-							aria-label="Close image gallery"
-							className={cn(
-								"bg-gray-a3 text-gray1 dark:text-gray12 grid size-12 cursor-pointer place-items-center rounded-xl active:opacity-75 motion-safe:transition-all motion-safe:active:scale-90 md:size-16"
-							)}
-						>
-							<Close />
-						</DialogPrimitive.Close>
-					</div>
-
-					{/* biome-ignore lint/a11y/noStaticElementInteractions: stop-propagation wrapper only */}
-					{/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: stop-propagation wrapper only */}
-					{/* biome-ignore lint/a11y/useKeyWithClickEvents: stop-propagation wrapper only */}
-					<div
-						className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/50 px-3 py-1.5 text-sm text-white"
-						onClick={stopClickPropagation}
-					>
-						{(currentIndex ?? 0) + 1} / {images.length}
-					</div>
-				</DialogPrimitive.Content>
-			</DialogPrimitive.Portal>
-		</DialogPrimitive.Root>
-	);
-}
-
-type ImageLightboxProps = {
-	children: React.ReactNode;
-	images: ImageItem[];
-};
-
-export default function ImageLightbox({
-	images,
-	children,
-}: ImageLightboxProps) {
-	const [currentIndex, setCurrentIndex] = useState<number | null>(null);
+	}, [isOpen, step]);
 
 	const handleClick = useCallback((e: MouseEvent) => {
-		const target = (e.target as HTMLElement).closest("[data-lightbox-index]");
-		if (target) {
-			const indexAttr = target.getAttribute("data-lightbox-index");
-			if (indexAttr !== null) {
-				setCurrentIndex(Number.parseInt(indexAttr, 10));
-			}
+		const index = (e.target as HTMLElement)
+			.closest("[data-lightbox-index]")
+			?.getAttribute("data-lightbox-index");
+		if (index) {
+			setCurrentIndex(Number.parseInt(index, 10));
 		}
 	}, []);
 
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: event delegation — children are interactive
 		// biome-ignore lint/a11y/noNoninteractiveElementInteractions: event delegation — children are interactive
-		// biome-ignore lint/a11y/useKeyWithClickEvents: keyboard events handled inside LightboxDialog
+		// biome-ignore lint/a11y/useKeyWithClickEvents: keyboard events handled by the dialog
 		<div onClick={handleClick}>
 			{children}
-			<LightboxDialog
-				currentIndex={currentIndex}
-				images={images}
-				onIndexChange={setCurrentIndex}
-			/>
+			<DialogPrimitive.Root onOpenChange={handleOpenChange} open={isOpen}>
+				<DialogPrimitive.Portal>
+					<DialogPrimitive.Overlay className="bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show fixed inset-0 z-40" />
+					<DialogPrimitive.Content
+						className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed inset-0 z-50 flex items-center justify-center"
+						onClick={handleContentClick}
+					>
+						<DialogPrimitive.Title className="sr-only">
+							Spaceduck image gallery
+						</DialogPrimitive.Title>
+						{currentIndex !== null && images[currentIndex] && (
+							<LightboxImage
+								image={images[currentIndex]}
+								key={`${currentIndex}-${images[currentIndex].src}`}
+							/>
+						)}
+
+						<NavButton direction={-1} onStep={step} />
+						<NavButton direction={1} onStep={step} />
+
+						{/* biome-ignore lint/a11y/noStaticElementInteractions: stop-propagation wrapper only */}
+						{/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: stop-propagation wrapper only */}
+						{/* biome-ignore lint/a11y/useKeyWithClickEvents: stop-propagation wrapper only */}
+						<div
+							className="fixed inset-x-0 top-0 z-10 flex items-center justify-end pt-4 pr-4"
+							onClick={stopClickPropagation}
+						>
+							<DialogPrimitive.Close
+								aria-label="Close image gallery"
+								className="bg-gray-a3 text-gray1 dark:text-gray12 grid size-12 cursor-pointer place-items-center rounded-xl active:opacity-75 motion-safe:transition-all motion-safe:active:scale-90 md:size-16"
+							>
+								<Close />
+							</DialogPrimitive.Close>
+						</div>
+
+						{/* biome-ignore lint/a11y/noStaticElementInteractions: stop-propagation wrapper only */}
+						{/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: stop-propagation wrapper only */}
+						{/* biome-ignore lint/a11y/useKeyWithClickEvents: stop-propagation wrapper only */}
+						<div
+							className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/50 px-3 py-1.5 text-sm text-white"
+							onClick={stopClickPropagation}
+						>
+							{(currentIndex ?? 0) + 1} / {images.length}
+						</div>
+					</DialogPrimitive.Content>
+				</DialogPrimitive.Portal>
+			</DialogPrimitive.Root>
 		</div>
 	);
 }
 
-type NavButtonProps = {
-	"aria-label": string;
-	direction: "prev" | "next";
-	onClick: () => void;
-};
-
 function NavButton({
 	direction,
-	onClick,
-	"aria-label": ariaLabel,
-}: NavButtonProps) {
-	const isPrev = direction === "prev";
+	onStep,
+}: {
+	direction: -1 | 1;
+	onStep: (delta: number) => void;
+}) {
+	const isPrev = direction === -1;
 	const handleClick = useCallback(
-		(e: MouseEvent<HTMLButtonElement>) => {
+		(e: MouseEvent) => {
 			e.stopPropagation();
-			onClick();
+			onStep(direction);
 		},
-		[onClick]
+		[direction, onStep]
 	);
 
 	return (
 		<button
-			aria-label={ariaLabel}
+			aria-label={isPrev ? "Previous image" : "Next image"}
 			className={cn(
 				"text-gray1 dark:text-gray12 bg-transparent",
 				"fixed top-1/2 z-10 grid -translate-y-1/2 cursor-pointer",

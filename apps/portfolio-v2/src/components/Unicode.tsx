@@ -1,3 +1,5 @@
+// Load-bearing: on note pages this puts the global sheet ahead of the note
+// components' styles, so e.g. Pre's 12px radius beats .surface's 16px.
 import "../styles/global.css";
 
 import { useCopy } from "@/hooks/useCopy";

@@ -4,7 +4,6 @@ import { transitions } from "@repo/utils";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { twMerge } from "tailwind-merge";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useVideoControls } from "@/hooks/useVideoControls";
 import Close from "@/icons/cross.svg?react";
@@ -19,13 +18,11 @@ type Props = {
 	children: ReactNode;
 } & VideoProps;
 
-const btnClassName = twMerge(
-	buttonStyles({
-		className:
-			"inline-flex h-auto cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 leading-4.5 align-middle",
-		translucent: true,
-	})
-);
+const btnClassName = buttonStyles({
+	className:
+		"inline-flex h-auto cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 leading-4.5 align-middle",
+	translucent: true,
+});
 
 export default function VideoPreviewDialog({
 	children,
@@ -90,7 +87,7 @@ export default function VideoPreviewDialog({
 
 					<DialogPrimitive.Portal>
 						<DialogPrimitive.Overlay className="bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show fixed inset-0 z-40" />
-						<DialogPrimitive.Content className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed top-1/2 left-1/2 isolate z-50 grid w-fit -translate-1/2 place-items-center overflow-hidden rounded-xl shadow-sm md:w-fit">
+						<DialogPrimitive.Content className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed top-1/2 left-1/2 isolate z-50 grid w-fit -translate-1/2 place-items-center overflow-hidden rounded-xl shadow-sm">
 							<DialogPrimitive.Title className="sr-only">
 								{children} video preview
 							</DialogPrimitive.Title>

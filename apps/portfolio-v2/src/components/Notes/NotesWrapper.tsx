@@ -38,7 +38,7 @@ export default function NotesWrapper({ notes, tags, tagsGraph }: Props) {
 					tags={tags}
 					tagsGraph={tagsGraph}
 				/>
-				<NotesList className="mt-8 md:mt-14" notes={notes} />
+				<NotesList notes={notes} />
 			</LayoutGroup>
 		</MotionConfig>
 	);

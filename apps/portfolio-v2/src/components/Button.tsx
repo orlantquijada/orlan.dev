@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { twMerge } from "tailwind-merge";
 import styles from "./Button.module.css";
 
-export const buttonStyles = cva(
+const variants = cva(
 	[
 		"border-gray7 bg-gray1 dark:border-gray6 h-10 cursor-pointer rounded-lg border px-3",
 		styles.button,
@@ -18,45 +18,37 @@ export const buttonStyles = cva(
 			},
 		],
 		defaultVariants: {
-			motionSafe: true,
 			translucent: false,
 			withAnimations: true,
 		},
 		variants: {
-			motionSafe: {
-				true: "transition-all ease-out",
-			},
 			translucent: {
 				false: "dark:bg-gray3",
 				true: "bg-chip-bg dark:bg-gray-a3",
 			},
 			withAnimations: {
-				true: "hover:bg-gray1 hover:dark:bg-gray5 active:scale-97 active:opacity-75",
+				true: "hover:bg-gray1 hover:dark:bg-gray5 transition-all ease-out active:scale-97 active:opacity-75",
 			},
 		},
 	}
 );
 
-type ButtonProps = ComponentProps<"button"> & VariantProps<typeof buttonStyles>;
+type ButtonVariants = VariantProps<typeof variants> & {
+	className?: string | undefined;
+};
 
-export function Button(props: ButtonProps) {
-	const {
-		className,
-		children,
-		withAnimations,
-		motionSafe,
-		translucent = null,
-		..._props
-	} = props;
+export const buttonStyles = (props: ButtonVariants) => twMerge(variants(props));
 
+export function Button({
+	className,
+	translucent,
+	withAnimations,
+	...props
+}: ComponentProps<"button"> & ButtonVariants) {
 	return (
 		<button
-			{..._props}
-			className={twMerge(
-				buttonStyles({ className, motionSafe, translucent, withAnimations })
-			)}
-		>
-			{children}
-		</button>
+			{...props}
+			className={buttonStyles({ className, translucent, withAnimations })}
+		/>
 	);
 }

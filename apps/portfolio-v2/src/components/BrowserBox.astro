@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 import { footageButtonClass } from "./Video.tsx";
 
 type Props = {
-	href?: string;
+	href: string;
 	title: string;
 };
 
@@ -28,20 +28,18 @@ const { href, title } = Astro.props;
 		<slot />
 	</div>
 
-	{href ? (
-		<a
-			class:list={[
-				footageButtonClass,
-				"absolute bottom-4 left-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100",
-			]}
-			href={href}
-			rel="noopener noreferrer"
-			target="_blank"
-		>
-			<Icon name="arrow-top-right" />
-			<span class="sr-only">Open {title} in a new tab</span>
-		</a>
-	) : null}
+	<a
+		href={href}
+		rel="noopener noreferrer"
+		target="_blank"
+		class:list={[
+			footageButtonClass,
+			"absolute bottom-4 left-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100",
+		]}
+	>
+		<Icon name="arrow-top-right" />
+		<span class="sr-only">Open {title} in a new tab</span>
+	</a>
 </div>
 
 <style>

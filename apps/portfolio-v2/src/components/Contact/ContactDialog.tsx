@@ -1,7 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { cva } from "cva";
 import type { ComponentProps, ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
 import { useCopy } from "@/hooks/useCopy";
 
 import Check from "@/icons/check.svg?react";
@@ -32,17 +30,15 @@ export default function ContactDialog({ children }: { children: ReactNode }) {
 							<ContactDetail description={EMAIL} title="Email">
 								<div className="flex gap-2">
 									<a
-										className={twMerge(
-											buttonStyles({
-												className: "flex items-center gap-2",
-												translucent: true,
-											})
-										)}
+										className={buttonStyles({
+											className: "flex items-center gap-2",
+											translucent: true,
+										})}
 										href={`mailto:${EMAIL}`}
 										rel="noopener noreferrer"
 										target="_blank"
 									>
-										<Send className={iconStyles()} />
+										<Send className={smallIcon} />
 										Compose
 									</a>
 									<Button
@@ -51,9 +47,9 @@ export default function ContactDialog({ children }: { children: ReactNode }) {
 										translucent
 									>
 										{copied ? (
-											<Check className={iconStyles()} />
+											<Check className={smallIcon} />
 										) : (
-											<Copy className={iconStyles()} />
+											<Copy className={smallIcon} />
 										)}
 										Copy
 									</Button>
@@ -68,11 +64,11 @@ export default function ContactDialog({ children }: { children: ReactNode }) {
 							>
 								<div className="flex gap-4">
 									<Social href="https://github.com/orlantquijada">
-										<GitHub className={iconStyles({ size: "md" })} />
+										<GitHub className={mediumIcon} />
 										GitHub
 									</Social>
 									<Social href="https://twitter.com/orlantquijada">
-										<Twitter className={iconStyles({ size: "md" })} />
+										<Twitter className={mediumIcon} />
 										Twitter
 									</Social>
 								</div>
@@ -114,14 +110,5 @@ function Social(props: ComponentProps<"a">) {
 	);
 }
 
-const iconStyles = cva([styles.icon], {
-	defaultVariants: {
-		size: "sm",
-	},
-	variants: {
-		size: {
-			md: "h-6 w-6",
-			sm: "h-4 w-4",
-		},
-	},
-});
+const smallIcon = `${styles.icon} h-4 w-4`;
+const mediumIcon = `${styles.icon} h-6 w-6`;

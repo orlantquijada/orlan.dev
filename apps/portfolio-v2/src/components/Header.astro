@@ -1,5 +1,4 @@
 ---
-import { twMerge } from "tailwind-merge";
 import { buttonStyles } from "./Button";
 import { Menu } from "./Menu/Menu";
 
@@ -11,14 +10,11 @@ const { class: className } = Astro.props;
 const { pathname } = Astro.url;
 
 // One pill: page links on desktop, then the menu (contact, socials, theme).
-const groupClass = twMerge(
-	buttonStyles({
-		className: "flex items-stretch p-0 md:text-sm",
-		motionSafe: false,
-		translucent: true,
-		withAnimations: false,
-	})
-);
+const groupClass = buttonStyles({
+	className: "flex items-stretch p-0 md:text-sm",
+	translucent: true,
+	withAnimations: false,
+});
 ---
 
 <header

@@ -1,7 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Icon } from "astro-icon/components";
-import { styles } from "./heading.styles";
 
 type Props = HTMLAttributes<"h3">;
 
@@ -10,8 +9,8 @@ const { id, ...props } = Astro.props;
 
 <h3
 	{...props}
+	class="group relative mt-8 mb-6 flex scroll-mt-28 items-center text-xl font-medium"
 	id={id}
-	class:list={[styles({ tag: "h3" }), "group flex items-center"]}
 >
 	<slot />
 	<a aria-label={`Link to ${id}`} href={`#${id}`}>

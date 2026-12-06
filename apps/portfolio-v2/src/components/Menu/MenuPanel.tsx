@@ -1,6 +1,4 @@
-import { cva } from "cva";
 import type { ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
 import ArrowRight from "@/icons/arrow-right.svg?react";
 import ArrowTopRight from "@/icons/arrow-top-right.svg?react";
 import FileDownload from "@/icons/file-download.svg?react";
@@ -44,10 +42,7 @@ export function MenuPanel({ onNavigate }: { onNavigate: () => void }) {
 			</div>
 
 			<button
-				className={menuItemStyles({
-					className:
-						"cursor-pointer text-left text-sm motion-safe:transition-all motion-safe:hover:translate-x-1",
-				})}
+				className={`${menuItemClass} cursor-pointer py-1 text-left text-sm motion-safe:transition-all motion-safe:hover:translate-x-1`}
 				data-theme-toggle
 				type="button"
 			>
@@ -57,28 +52,16 @@ export function MenuPanel({ onNavigate }: { onNavigate: () => void }) {
 				Toggle Theme
 			</button>
 
-			<SendButton />
+			<ContactDialog>
+				<button
+					className={`${menuItemClass} border-gray7 hover:bg-gray-a3 -mx-8 cursor-pointer border-t px-8 py-6 text-left transition-colors`}
+					type="button"
+				>
+					<span className={`${bulletClass} bg-accent`} />
+					Send me a message
+				</button>
+			</ContactDialog>
 		</div>
-	);
-}
-
-function SendButton() {
-	return (
-		<ContactDialog>
-			<button
-				className={twMerge(
-					menuItemStyles({
-						className:
-							"-mx-8 cursor-pointer border-gray7 border-t px-8 text-left transition-colors hover:bg-gray-a3",
-						intent: "sendBtn",
-					})
-				)}
-				type="button"
-			>
-				<span className={`${bulletClass} bg-accent`} />
-				Send me a message
-			</button>
-		</ContactDialog>
 	);
 }
 
@@ -87,10 +70,7 @@ function MenuItem(props: { Icon: ReactNode; children: ReactNode }) {
 
 	return (
 		<div
-			className={menuItemStyles({
-				className:
-					"group/menu motion-safe:transition-transform motion-safe:hover:translate-x-1 motion-safe:focus-within:translate-x-1",
-			})}
+			className={`${menuItemClass} group/menu py-1 motion-safe:transition-transform motion-safe:focus-within:translate-x-1 motion-safe:hover:translate-x-1`}
 		>
 			{children}
 			<div className="-mx-2 opacity-0 group-focus-within/menu:opacity-100 group-hover/menu:opacity-100 motion-safe:transition-all motion-safe:group-focus-within/menu:translate-x-1 motion-safe:group-hover/menu:translate-x-1">
@@ -152,18 +132,5 @@ function Nav({ onNavigate }: { onNavigate: () => void }) {
 	);
 }
 
-const menuItemStyles = cva(
-	["grid grid-cols-[1.25rem_auto_1fr] items-center gap-2"],
-	{
-		defaultVariants: {
-			intent: "default",
-		},
-		variants: {
-			intent: {
-				default: "py-1",
-				sendBtn: "py-6",
-			},
-		},
-	}
-);
+const menuItemClass = "grid grid-cols-[1.25rem_auto_1fr] items-center gap-2";
 const bulletClass = "h-2 w-2 justify-self-center rounded-full";

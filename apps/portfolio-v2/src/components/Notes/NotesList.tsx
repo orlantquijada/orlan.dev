@@ -1,52 +1,34 @@
 import { useStore } from "@nanostores/react";
 import { LayoutGroup } from "motion/react";
-import { twMerge } from "tailwind-merge";
 import type { NoteFrontmatter } from "@/lib/notes";
 import { $selectedTags } from "@/stores/notes";
 import { MotionNoteCard } from "../NoteCard/NoteCard";
 
-type Note = NoteFrontmatter & { selected: boolean; href: string };
 type Props = {
-	className?: string;
-	notes: Omit<Note, "selected">[];
+	notes: Array<NoteFrontmatter & { href: string }>;
 };
 
-export default function NotesList(props: Props) {
-	const { notes, className } = props;
+export default function NotesList({ notes }: Props) {
 	const _selectedTags = useStore($selectedTags);
-
 	const isSelecting = Boolean(_selectedTags.length);
+	const isMatch = (note: NoteFrontmatter) =>
+		isSelecting && _selectedTags.every((tag) => note.tags.includes(tag));
 
-	const filtered: Note[] = [];
-	const rest: Note[] = [];
-	for (const note of notes) {
-		if (
-			isSelecting &&
-			_selectedTags.every((selectedTag) => note.tags.includes(selectedTag))
-		) {
-			filtered.push({ ...note, selected: true });
-		} else {
-			rest.push({ ...note, selected: false });
-		}
-	}
+	// Matching notes move to the top.
+	const sorted = [
+		...notes.filter(isMatch),
+		...notes.filter((note) => !isMatch(note)),
+	];
 
 	return (
-		<div
-			className={twMerge("divide-gray-a4 flex flex-col divide-y", className)}
-		>
+		<div className="divide-gray-a4 mt-8 flex flex-col divide-y md:mt-14">
 			<LayoutGroup>
-				{filtered.map((note) => (
+				{sorted.map((note) => (
 					<MotionNoteCard
 						{...note}
 						isSelecting={isSelecting}
 						key={note.title}
-					/>
-				))}
-				{rest.map((note) => (
-					<MotionNoteCard
-						{...note}
-						isSelecting={isSelecting}
-						key={note.title}
+						selected={isMatch(note)}
 					/>
 				))}
 			</LayoutGroup>
