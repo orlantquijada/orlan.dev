@@ -58,7 +58,7 @@ export default async function MonthPage({ params }: Props) {
 
   return (
     <main
-      className={`${styles.main} mx-auto flex min-h-screen max-w-(--content-max-width) flex-col items-center gap-6 px-(--content-padding-x) pt-(--content-padding-y)`}
+      className={`${styles.main} mx-auto flex min-h-screen max-w-(--content-max-width) flex-col items-center gap-6 px-(--content-padding-x)`}
     >
       <Suspense>
         <DailyCalendar titles={await getTitles()} />
