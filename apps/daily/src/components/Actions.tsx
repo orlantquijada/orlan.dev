@@ -19,9 +19,10 @@ import type { DailyDate } from "@/lib/like";
 import { cn, toDate } from "@/lib/utils";
 
 export const buttonStyles =
-  "text-olive-11 hover:text-olive-12 hover:bg-olive-3 focus-visible:outline-olive-8 flex h-10 min-w-10 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-md px-1.5 transition-colors focus-visible:outline-2";
+  "text-olive-11 hover:text-olive-12 hover:bg-olive-3 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-md px-1.5 transition-colors focus-visible:outline-2";
 
-const labelStyles = "tracking-[0.08em] [font-variant-caps:all-small-caps]";
+const labelStyles =
+  "text-xl font-medium tracking-[0.08em] [font-variant-caps:all-small-caps]";
 
 type Props = DailyDate & { prev: DailyDate; next: DailyDate };
 
@@ -44,64 +45,54 @@ export default function Actions({ day, month, prev, next }: Props) {
   };
 
   return (
-    <nav
-      aria-label="Entry"
-      className="mt-3 flex items-center text-base sm:mt-4 sm:text-lg"
-    >
-      <AdjacentLink date={prev} direction="Previous" />
-      <Link
-        aria-label={`All of ${monthName}`}
-        className={buttonStyles}
-        href={`/${month}`}
-        title={`All of ${monthName}`}
-      >
-        <CalendarIcon className="size-4" />
-        <span className={labelStyles}>{monthName}</span>
-      </Link>
-      <AdjacentLink date={next} direction="Next" />
-
-      <span aria-hidden className="bg-olive-6 mx-1 h-4 w-px sm:mx-3" />
-
-      <button
-        aria-label={isLiked ? "Unlike" : "Like"}
-        aria-pressed={isLiked}
-        className={buttonStyles}
-        onClick={toggleLiked}
-        title={isLiked ? "Unlike" : "Like"}
-        type="button"
-      >
-        <motion.span
-          animate={isLiked ? { scale: [0.8, 1.3, 1] } : { scale: 1 }}
-          className="grid"
-          whileTap={{ scale: 0.8 }}
+    <div className="mt-3 flex w-full flex-col items-center sm:mt-5 sm:flex-row sm:justify-between">
+      <nav aria-label="Days" className="flex items-center">
+        <AdjacentLink date={prev} direction="Previous" />
+        <Link
+          aria-label={`All of ${monthName}`}
+          className={buttonStyles}
+          href={`/${month}`}
+          title={`All of ${monthName}`}
         >
-          {isLiked ? (
-            <HeartFilledIcon className="text-liked size-[1.125rem]" />
+          <CalendarIcon className="size-4" />
+          <span className={labelStyles}>{monthName}</span>
+        </Link>
+        <AdjacentLink date={next} direction="Next" />
+      </nav>
+
+      <div className="flex items-center">
+        <button
+          aria-pressed={isLiked}
+          className={buttonStyles}
+          onClick={toggleLiked}
+          type="button"
+        >
+          <motion.span
+            animate={isLiked ? { scale: [0.8, 1.3, 1] } : { scale: 1 }}
+            className="grid"
+            whileTap={{ scale: 0.8 }}
+          >
+            {isLiked ? (
+              <HeartFilledIcon className="text-liked size-[1.125rem]" />
+            ) : (
+              <HeartIcon className="size-[1.125rem]" />
+            )}
+          </motion.span>
+          <span className={labelStyles}>{isLiked ? "Liked" : "Like"}</span>
+        </button>
+        <button className={buttonStyles} onClick={copyLink} type="button">
+          {copied ? (
+            <CheckIcon className="size-[1.125rem]" />
           ) : (
-            <HeartIcon className="size-[1.125rem]" />
+            <Link2Icon className="size-[1.125rem]" />
           )}
-        </motion.span>
-      </button>
-      <button
-        aria-label="Copy link"
-        className={buttonStyles}
-        onClick={copyLink}
-        title={copied ? "Link copied" : "Copy link"}
-        type="button"
-      >
-        {copied ? (
-          <CheckIcon className="size-[1.125rem]" />
-        ) : (
-          <Link2Icon className="size-[1.125rem]" />
-        )}
-        <span className={cn(labelStyles, "hidden sm:inline")}>
-          {copied ? "Copied" : "Copy link"}
+          <span className={labelStyles}>{copied ? "Copied" : "Copy link"}</span>
+        </button>
+        <span className="sr-only" role="status">
+          {copied ? "Link copied" : ""}
         </span>
-      </button>
-      <span className="sr-only" role="status">
-        {copied ? "Link copied" : ""}
-      </span>
-    </nav>
+      </div>
+    </div>
   );
 }
 
