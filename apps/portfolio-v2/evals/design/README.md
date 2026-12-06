@@ -5,12 +5,12 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 
 ## Council
 
-| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 | Round 4 |
-| ----------------------------------------------- | ------- | ------- | ------- | ------- | ------- |
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     | 7.5     |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     | 8.0     |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     | 7.4     |
-| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** | **7.6** |
+| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
+| ----------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     | 7.5     | 7.1     |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     | 8.0     | 8.0     |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     | 7.4     | 7.8     |
+| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** | **7.6** | **7.6** |
 
 <!-- rounds:start -->
 ## Rounds
@@ -24,17 +24,18 @@ Each round after the baseline ships consensus fixes, recaptures the same pages a
 | 2 ([PR](https://github.com/orlantquijada/orlan.dev/pull/117)) | `63a39fb` | 6.7  | 7.6 | 6.4    | **6.90**  | +0.27       |
 | 3 ([PR](https://github.com/orlantquijada/orlan.dev/pull/120)) | `b9aaac8` | 6.9  | 7.6 | 7.1    | **7.20**  | +0.57       |
 | 4                                                             | `f86494a` | 7.5  | 8.0 | 7.4    | **7.63**  | +1.00       |
+| 5                                                             | `e545e50` | 7.1  | 8.0 | 7.8    | **7.63**  | +1.00       |
 
-| Criterion (mean)        | R0  | R1  | R2  | R3  | R4  |
-| ----------------------- | --- | --- | --- | --- | --- |
-| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 | 7.8 |
-| typography              | 7.2 | 7.0 | 7.4 | 7.6 | 8.0 |
-| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 | 7.3 |
-| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 | 7.7 |
-| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 | 7.8 |
-| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 | 7.2 |
-| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 | 7.4 |
-| originality personality | 7.4 | 7.4 | 7.5 | 7.4 | 7.8 |
+| Criterion (mean)        | R0  | R1  | R2  | R3  | R4  | R5  |
+| ----------------------- | --- | --- | --- | --- | --- | --- |
+| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 | 7.8 | 7.7 |
+| typography              | 7.2 | 7.0 | 7.4 | 7.6 | 8.0 | 7.8 |
+| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 | 7.3 | 7.4 |
+| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 | 7.7 | 7.6 |
+| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 | 7.8 | 7.8 |
+| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 | 7.2 | 7.5 |
+| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 | 7.4 | 7.2 |
+| originality personality | 7.4 | 7.4 | 7.5 | 7.4 | 7.8 | 7.7 |
 
 ### Round 1
 
@@ -111,6 +112,21 @@ Notes:
 - The orchestrator thread hit a Claude usage limit mid-round and resumed on another Claude Code instance; no judge output was lost.
 - All three judges left the checkout clean.
 
+### Round 5
+
+Consensus fixes:
+
+- /work: the Spaceduck phone fans stay inside their cards.
+- /work: the gallery splits into labeled Screens and Design system grids with no gaps; color swatches stack as rows on mobile.
+- Cleanup (no visual change intended): deleted unreferenced videos and SVGs from public; one shared useCopy hook; Dialog and ContactDetail folded into ContactDialog; unused Chip, Menu and MenuPanel variants dropped; BrowserIconButton inlined into BrowserBox; one shared card surface class; unused icons, CSS tokens, exports and the duck sprite with a background removed.
+
+Notes:
+
+- Built in an isolated worktree while round 4 was judged, then cherry-picked onto the round 4 log commit unchanged (src/public/tests identical to the judged tree).
+- The orchestrator hit a Claude usage limit mid-round and resumed on another Claude Code instance (claudeC). The Opus judge ran on claudeC; GPT on codex; Gemini on antigravity (reported gemini-4-neon-high).
+- Opus scored every reference 0.3-1.4 lower than in round 4, so part of its subject drop (7.5 to 7.1) is calibration drift.
+- All three judges left the checkout clean.
+
 ### Backlog (non-consensus or human-only)
 
 - Replace or tone down the pastel wash with flat near-white (Opus only; GPT and Gemini credit the wash as personality).
@@ -120,6 +136,10 @@ Notes:
 - Tone down the cyan/violet glow on the Spaceduck device shots (Gemini; baked into the assets).
 - Footer: drop the '● •' glyphs and 'Open Sourced!' copy, use X instead of Twitter (Opus).
 - Move earlier-career bio paragraphs below Spaceduck on mobile (GPT; copy order is Orlan's call).
+- Side Projects: replace the macOS browser frame around the iOS Money Manager capture with phone framing and drop the duplicated titlebar names (Gemini; needs new assets).
+- /work: remove the stray 11/23/21 badges and neon glows baked into the Spaceduck screens (Gemini; asset change).
+- Add previous/next note links on note pages (Gemini).
+- Reconcile hero social links (GitHub, LinkedIn, Email) with footer links (Twitter, GitHub) (Gemini; Orlan's call).
 
 <!-- rounds:end -->
 
