@@ -25,6 +25,10 @@
 
   @media (width < 48rem) {
     hyphens: auto;
+    /* biome-ignore lint/suspicious/useBaseline: Break only words of 7+ letters, leaving 4+ before and 3+ after; other browsers hyphenate as before. */
+    hyphenate-limit-chars: 7 4 3;
+    -webkit-hyphenate-limit-before: 4;
+    -webkit-hyphenate-limit-after: 3;
   }
 
   & > p:first-child:first-letter {
@@ -34,5 +38,6 @@
     font-size: 325%;
     font-style: initial;
     line-height: 85%;
+    color: var(--accent);
   }
 }
