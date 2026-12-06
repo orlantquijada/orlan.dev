@@ -1,6 +1,8 @@
 ---
 import { getImage, Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { Icon } from "astro-icon/components";
+import { buttonStyles } from "@/components/Button";
 import ImageLightbox from "@/components/ImageLightbox";
 import Layout from "@/layouts/Layout.astro";
 
@@ -54,6 +56,24 @@ const spaceduckImages = await Promise.all(
 		};
 	})
 );
+
+// The demo videos from the home page lead the hero gallery.
+const spaceduckVideos = [
+	{
+		alt: "Spaceduck AI assistant demo",
+		height: 870,
+		poster: "/posters/ai-assistant.webp",
+		src: "/ai-assistant2.mp4",
+		width: 400,
+	},
+	{
+		alt: "Spaceduck real-time multiplayer editor demo",
+		height: 1080,
+		poster: "/posters/collab-notes.webp",
+		src: "/collab-notes3.mp4",
+		width: 496,
+	},
+];
 
 const showcaseGroups = ["Screens", "Design system"] as const;
 
@@ -209,13 +229,16 @@ const lightboxPreviewsToPreload = [
 
 		<div class="project-workspace surface">
 			<div class="shine"></div>
-			<ImageLightbox images={spaceduckImages} client:visible>
+			<ImageLightbox
+				images={[...spaceduckVideos, ...spaceduckImages]}
+				client:visible
+			>
 				<div class="hero-gallery">
 					{heroImages.slice(0, 5).map((src, index) => (
 						<button
 							aria-label={`View Spaceduck app screenshot ${index + 1}`}
 							class="hero-card"
-							data-lightbox-index={index}
+							data-lightbox-index={spaceduckVideos.length + index}
 							type="button"
 						>
 							<Image
@@ -228,6 +251,20 @@ const lightboxPreviewsToPreload = [
 							/>
 						</button>
 					))}
+				</div>
+				<div class="mt-8 flex justify-center">
+					<button
+						class={buttonStyles({
+							className:
+								"inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm",
+							translucent: true,
+						})}
+						data-lightbox-index="0"
+						type="button"
+					>
+						<Icon aria-hidden="true" class="size-2.5" name="play" />
+						Watch demos
+					</button>
 				</div>
 			</ImageLightbox>
 

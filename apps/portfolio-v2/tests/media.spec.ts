@@ -261,3 +261,35 @@ test("work lightbox keeps the matching preview when full images cannot load", as
 		)
 		.toBeGreaterThan(0);
 });
+
+test("work lightbox plays demos, steps with arrows and returns focus", async ({
+	page,
+}) => {
+	await installMediaProbe(page, false);
+	await page.goto("/work");
+	await page
+		.locator('astro-island[component-url*="ImageLightbox"]:not([ssr])')
+		.first()
+		.waitFor();
+	const trigger = page.getByRole("button", { name: "Watch demos" });
+	await trigger.click();
+
+	const dialog = page.getByRole("dialog", { name: "Spaceduck gallery" });
+	const counter = dialog.getByRole("status");
+	await expect(counter).toHaveText("1 of 12");
+	const video = dialog.getByLabel("Spaceduck AI assistant demo");
+	await expect(video).toHaveAttribute("controls");
+
+	await page.keyboard.press("ArrowRight");
+	await expect(counter).toHaveText("2 of 12");
+	await expect(
+		dialog.getByLabel("Spaceduck real-time multiplayer editor demo")
+	).toBeVisible();
+	await page.keyboard.press("ArrowLeft");
+	await page.keyboard.press("ArrowLeft");
+	await expect(counter).toHaveText("12 of 12");
+
+	await page.keyboard.press("Escape");
+	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
+});
