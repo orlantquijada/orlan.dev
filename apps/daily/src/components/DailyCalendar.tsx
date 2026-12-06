@@ -1,6 +1,10 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartFilledIcon,
+} from "@radix-ui/react-icons";
 import { addMonths, format } from "date-fns";
 import type { PanInfo } from "motion/react";
 import { motion, useMotionValue, useTransform } from "motion/react";
@@ -9,7 +13,6 @@ import { usePathname } from "next/navigation";
 import type { DragEvent, MouseEvent as ReactMouseEvent } from "react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { getMonthDays } from "@/components/Calendar";
-import HeartSvg from "@/icons/HeartSvg";
 import type { Titles } from "@/lib/content";
 import type { Month } from "@/lib/like";
 import { getAllLikedDates, monthSchema, monthSubjectsMap } from "@/lib/like";
@@ -220,7 +223,9 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
 }
 
 function Liked() {
-  return <HeartSvg aria-hidden className="text-liked size-2.5 shrink-0" />;
+  return (
+    <HeartFilledIcon aria-hidden className="text-liked size-2.5 shrink-0" />
+  );
 }
 
 function DayCell({ day }: { day: Day }) {
