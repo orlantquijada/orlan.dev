@@ -19,7 +19,9 @@ import type { DailyDate } from "@/lib/like";
 import { cn, toDate } from "@/lib/utils";
 
 export const buttonStyles =
-  "text-olive-11 hover:text-olive-12 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm px-2 transition-colors focus-visible:outline-2";
+  "text-olive-11 hover:text-olive-12 hover:bg-olive-3 focus-visible:outline-olive-8 flex h-10 min-w-10 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-md px-1.5 transition-colors focus-visible:outline-2";
+
+const labelStyles = "tracking-[0.08em] [font-variant-caps:all-small-caps]";
 
 type Props = DailyDate & { prev: DailyDate; next: DailyDate };
 
@@ -42,22 +44,23 @@ export default function Actions({ day, month, prev, next }: Props) {
   };
 
   return (
-    <nav aria-label="Entry" className="mt-4 flex items-center text-lg">
+    <nav
+      aria-label="Entry"
+      className="mt-3 flex items-center text-base sm:mt-4 sm:text-lg"
+    >
       <AdjacentLink date={prev} direction="Previous" />
       <Link
-        aria-label={`Back to the ${monthName} calendar`}
+        aria-label={`All of ${monthName}`}
         className={buttonStyles}
         href={`/${month}`}
-        title={`Back to the ${monthName} calendar`}
+        title={`All of ${monthName}`}
       >
         <CalendarIcon className="size-4" />
-        <span className="tracking-[0.08em] [font-variant-caps:all-small-caps]">
-          {monthName}
-        </span>
+        <span className={labelStyles}>{monthName}</span>
       </Link>
       <AdjacentLink date={next} direction="Next" />
 
-      <span aria-hidden className="bg-olive-6 mx-3 h-4 w-px" />
+      <span aria-hidden className="bg-olive-6 mx-1 h-4 w-px sm:mx-3" />
 
       <button
         aria-label={isLiked ? "Unlike" : "Like"}
@@ -91,6 +94,9 @@ export default function Actions({ day, month, prev, next }: Props) {
         ) : (
           <Link2Icon className="size-[1.125rem]" />
         )}
+        <span className={cn(labelStyles, "hidden sm:inline")}>
+          {copied ? "Copied" : "Copy link"}
+        </span>
       </button>
       <span className="sr-only" role="status">
         {copied ? "Link copied" : ""}
@@ -107,16 +113,21 @@ function AdjacentLink({
   direction: "Previous" | "Next";
 }) {
   const label = `${direction} day, ${format(toDate(date), "LLLL do")}`;
-  const Icon = direction === "Previous" ? ChevronLeftIcon : ChevronRightIcon;
+  const isPrevious = direction === "Previous";
+  const Icon = isPrevious ? ChevronLeftIcon : ChevronRightIcon;
 
   return (
     <Link
       aria-label={label}
-      className={cn(buttonStyles, "px-0")}
+      className={cn(
+        buttonStyles,
+        isPrevious ? "pl-0.5" : "flex-row-reverse pr-0.5"
+      )}
       href={`/${date.month}/${date.day}`}
       title={label}
     >
-      <Icon className="size-5" />
+      <Icon className="size-4" />
+      <span className={labelStyles}>{format(toDate(date), "MMM d")}</span>
     </Link>
   );
 }
