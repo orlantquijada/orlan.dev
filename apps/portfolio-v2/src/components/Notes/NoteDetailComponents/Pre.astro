@@ -37,39 +37,25 @@ const html = await Astro.slots.render("default");
 		border-bottom: 1px solid var(--color-gray-a4);
 	}
 
-	/* Long lines scroll sideways. The right padding is as wide as the fade,
-	   so the fade only covers text that runs past the edge. Blocks that fit,
-	   and blocks scrolled to the end, show no fade. */
+	/* Long lines scroll sideways at every width, so indentation stays intact.
+	   The right padding is as wide as the static fade, so the fade only covers
+	   text that runs past the edge: blocks that fit show no fade. */
 	pre {
-		padding: 12px 40px 16px 16px;
+		--fade: 40px;
+		padding: 12px var(--fade) 16px 16px;
 		overflow-x: auto;
 		font-size: 13px;
 		line-height: 1.5;
 		white-space: pre;
 		background: transparent !important;
-		mask-image: linear-gradient(to left, transparent, #000 40px);
+		mask-image: linear-gradient(to left, transparent, #000 var(--fade));
 	}
 
-	/* Phones wrap long lines instead. A wrapped line hangs 2ch past its own
-	   indent (--indent, set per line in astro.config.ts), after the 2.5rem
-	   line number. */
+	/* Phones trim the padding to fit more code. */
 	@media (width < 48rem) {
 		pre {
-			padding-right: 16px;
-			white-space: pre-wrap;
-			mask-image: none;
-		}
-
-		pre :global(.line) {
-			display: inline-block;
-			width: 100%;
-			padding-left: calc(2.5rem + var(--indent, 0ch) + 2ch);
-			text-indent: calc(-2.5rem - var(--indent, 0ch) - 2ch);
-			overflow-wrap: anywhere;
-		}
-
-		pre :global(.line::before) {
-			text-indent: 0;
+			--fade: 32px;
+			padding-left: 12px;
 		}
 	}
 
