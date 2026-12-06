@@ -33,7 +33,11 @@ export default function NotesWrapper({ notes, tags, tagsGraph }: Props) {
 			    for elements it hydrated from server HTML, so the first chip clicks
 			    after a page load would jump instead of slide. */}
 			<LayoutGroup key={hasMounted ? "client" : "server"}>
-				<NoteTagsList tags={tags} tagsGraph={tagsGraph} />
+				<NoteTagsList
+					hasRemounted={hasMounted}
+					tags={tags}
+					tagsGraph={tagsGraph}
+				/>
 				<NotesList className="mt-14" notes={notes} />
 			</LayoutGroup>
 		</MotionConfig>
