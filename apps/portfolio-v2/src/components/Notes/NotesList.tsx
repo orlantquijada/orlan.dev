@@ -21,7 +21,7 @@ export default function NotesList({ notes }: Props) {
 	];
 
 	return (
-		<div className="divide-gray-a4 mt-8 flex flex-col divide-y md:mt-14">
+		<div className="divide-gray-a4 mt-6 flex flex-col divide-y md:mt-10">
 			<LayoutGroup>
 				{sorted.map((note) => (
 					<MotionNoteCard
