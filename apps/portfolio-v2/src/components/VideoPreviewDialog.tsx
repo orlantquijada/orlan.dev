@@ -22,7 +22,7 @@ type Props = {
 const btnClassName = twMerge(
 	buttonStyles({
 		className:
-			"inline-flex h-auto cursor-pointer items-center justify-center gap-1.5 px-2 align-middle",
+			"inline-flex h-auto cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 leading-4.5 align-middle",
 		translucent: true,
 	})
 );
