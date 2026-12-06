@@ -65,7 +65,16 @@ export function Menu() {
 							variants={buttonVariants}
 						>
 							<MenuIcon />
-							{open ? "Close" : "Menu"}
+							{/* Desktop shows the page links inline, so the menu only adds
+							    contact links and the theme toggle there. */}
+							{open ? (
+								"Close"
+							) : (
+								<>
+									<span className="md:hidden">Menu</span>
+									<span className="hidden md:inline">Contact</span>
+								</>
+							)}
 						</motion.button>
 					</PopoverPrimitive.Trigger>
 					<PopoverPrimitive.Anchor asChild>
@@ -138,7 +147,10 @@ function MenuIcon() {
 	);
 
 	return (
-		<svg className="stroke-gray10 h-[1em] w-[1em]" viewBox="0 0 24 24">
+		<svg
+			className="stroke-gray10 h-[1em] w-[1em] md:hidden"
+			viewBox="0 0 24 24"
+		>
 			<title>Menu Icon</title>
 			<motion.path
 				d="M1 8H23"

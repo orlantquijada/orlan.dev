@@ -129,7 +129,7 @@ const links: Array<{
 
 function Nav({ onNavigate }: { onNavigate: () => void }) {
 	return (
-		<nav>
+		<nav className="md:hidden">
 			<ul className="flex flex-col">
 				{links.map((link) => (
 					<li key={link.label}>
