@@ -30,16 +30,13 @@ export type MotionNoteCardProps = NoteCardProps & {
 // ! temp solution cause i dont want a motion component wrapper div
 // e.g. <motion.div><NoteCard/></motion.div>
 export function MotionNoteCard(props: MotionNoteCardProps) {
-	const { title, description, href, selected, isSelecting, wip } = props;
+	const { title, description, href, selected, isSelecting } = props;
 
 	return (
 		<motion.a
 			animate={isSelecting ? { opacity: selected ? 1 : 0.3 } : {}}
 			className={twMerge(
-				noteCardStyles({
-					className: "will-change-[opacity,transform]",
-					stripes: wip,
-				})
+				noteCardStyles({ className: "will-change-[opacity,transform]" })
 			)}
 			href={href}
 			layoutId={title}

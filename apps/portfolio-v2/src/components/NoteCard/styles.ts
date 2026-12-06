@@ -6,14 +6,10 @@ export const noteCardStyles = cva(
 	{
 		defaultVariants: {
 			color: "gray",
-			stripes: false,
 			transluscent: true,
 		},
 		variants: {
 			color: { gray: "border-gray3 bg-gray1 text-gray11" },
-			stripes: {
-				true: styles.stripes,
-			},
 			transluscent: {
 				false:
 					"text-gray12 dark:border-gray3 dark:bg-gray3 dark:hover:bg-gray4",
