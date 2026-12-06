@@ -31,36 +31,7 @@ catalogs:
     react-dom: ^19.3.1
 
 minimumReleaseAgeExclude:
-  - "@clack/core@1.4.0"
-  - "@clack/prompts@1.5.0"
   - date-fns@4.4.0
-  - next-mdx-remote-client@2.1.11
-  - '@astrojs/markdown-satteri@0.4.2'
-  - '@astrojs/mdx@8.0.2'
-  - '@astrojs/react@7.0.0'
-  - '@astrojs/vercel@11.0.11'
-  - '@next/env@16.3.6'
-  - '@next/mdx@16.3.6'
-  - '@next/swc-darwin-arm64@16.3.6'
-  - '@next/swc-darwin-x64@16.3.6'
-  - '@next/swc-linux-arm64-gnu@16.3.6'
-  - '@next/swc-linux-arm64-musl@16.3.6'
-  - '@next/swc-linux-x64-gnu@16.3.6'
-  - '@next/swc-linux-x64-musl@16.3.6'
-  - '@next/swc-win32-arm64-msvc@16.3.6'
-  - '@next/swc-win32-x64-msvc@16.3.6'
-  - '@turbo/darwin-64@2.11.3'
-  - '@turbo/darwin-arm64@2.11.3'
-  - '@turbo/linux-64@2.11.3'
-  - '@turbo/linux-arm64@2.11.3'
-  - '@turbo/windows-64@2.11.3'
-  - '@turbo/windows-arm64@2.11.3'
-  - astro@7.3.4
-  - framer-motion@13.4.1
-  - motion-dom@13.4.1
-  - motion@13.4.1
-  - next@16.3.6
-  - turbo@2.11.3
 
 onlyBuiltDependencies:
   - "@biomejs/biome"
