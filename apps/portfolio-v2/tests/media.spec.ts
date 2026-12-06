@@ -293,3 +293,50 @@ test("work lightbox plays demos, steps with arrows and returns focus", async ({
 	await expect(dialog).toBeHidden();
 	await expect(trigger).toBeFocused();
 });
+
+test("side project demos open in the lightbox from the keyboard", async ({
+	page,
+}) => {
+	await installMediaProbe(page, false);
+	await page.goto("/");
+	const trigger = page.getByRole("button", { name: "Open Daily Stoic demo" });
+	await trigger.scrollIntoViewIfNeeded();
+	await page
+		.locator('astro-island[component-url*="ImageLightbox"]:not([ssr])')
+		.waitFor();
+	await trigger.focus();
+	await page.keyboard.press("Enter");
+
+	const dialog = page.getByRole("dialog", { name: "Side project demos" });
+	await expect(dialog.getByLabel("Daily Stoic demo")).toBeVisible();
+	await expect(dialog.getByRole("status")).toHaveText("1 of 2");
+	await page.keyboard.press("ArrowRight");
+	await expect(dialog.getByLabel("Money Manager demo")).toBeVisible();
+
+	await page.keyboard.press("Escape");
+	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
+});
+
+test("side project play/pause and title link do not open the lightbox", async ({
+	page,
+}) => {
+	await installMediaProbe(page, false);
+	await page.goto("/");
+	const project = page.locator("#daily");
+	await project.scrollIntoViewIfNeeded();
+	await page
+		.locator('astro-island[component-url*="ImageLightbox"]:not([ssr])')
+		.waitFor();
+	await page.locator("#daily astro-island:not([ssr])").waitFor();
+	await project.hover();
+	await project.getByRole("button", { name: "Pause video" }).click();
+	await expect(
+		project.getByRole("button", { name: "Play video" })
+	).toBeVisible();
+	await expect(page.getByRole("dialog")).toHaveCount(0);
+	// The title bar link stays on top: a trial click fails if anything covers it.
+	const link = project.getByRole("link", { exact: true, name: "Daily Stoic" });
+	await expect(link).toHaveAttribute("href", "https://daily.orlan.dev");
+	await link.click({ trial: true });
+});

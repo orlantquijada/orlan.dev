@@ -63,7 +63,7 @@ export default function Video({
 				aria-label={state === "playing" ? "Pause video" : "Play video"}
 				className={cn(
 					footageButtonClass,
-					"absolute right-4 bottom-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 motion-safe:transition-all motion-reduce:transition-none",
+					"absolute right-4 bottom-4 z-10 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 motion-safe:transition-all motion-reduce:transition-none",
 					state === "paused" && "translate-y-0 opacity-100"
 				)}
 				onClick={toggle}

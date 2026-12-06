@@ -231,6 +231,7 @@ const lightboxPreviewsToPreload = [
 			<div class="shine"></div>
 			<ImageLightbox
 				images={[...spaceduckVideos, ...spaceduckImages]}
+				title="Spaceduck gallery"
 				client:visible
 			>
 				<div class="hero-gallery">
@@ -268,7 +269,11 @@ const lightboxPreviewsToPreload = [
 				</div>
 			</ImageLightbox>
 
-			<ImageLightbox images={showcaseItemsForLightbox} client:visible>
+			<ImageLightbox
+				images={showcaseItemsForLightbox}
+				title="Spaceduck gallery"
+				client:visible
+			>
 				{showcaseGroups.map((group) => (
 					<>
 						<h3 class="font-family-redaction mt-12 mb-4 text-xl italic">

@@ -112,9 +112,11 @@ function LightboxVideo({ video }: { video: VideoItem }) {
 export default function ImageLightbox({
 	images,
 	children,
+	title,
 }: {
 	children: ReactNode;
 	images: MediaItem[];
+	title: string;
 }) {
 	// The index outlives `open`, so the media stays put while the dialog fades out.
 	const [view, setView] = useState({ direction: 1, index: 0, open: false });
@@ -214,7 +216,7 @@ export default function ImageLightbox({
 						ref={contentRef}
 					>
 						<DialogPrimitive.Title className="sr-only">
-							Spaceduck gallery
+							{title}
 						</DialogPrimitive.Title>
 						{item && (
 							<div className={styles.media} key={view.index}>
