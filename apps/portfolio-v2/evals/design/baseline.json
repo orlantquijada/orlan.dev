@@ -3650,6 +3650,899 @@
         "Footer: drop the '\u25cf \u2022' glyphs and 'Open Sourced!' copy, use X instead of Twitter (Opus).",
         "Move earlier-career bio paragraphs below Spaceduck on mobile (GPT)."
       ]
+    },
+    {
+      "round": 4,
+      "label": "round 4",
+      "date": "2026-12-06",
+      "commit_sha": "f86494a",
+      "subject_build": "local production build of this commit (light theme, animations disabled)",
+      "brief": "judge-brief.md",
+      "judges": [
+        {
+          "id": "opus",
+          "label": "Claude Opus 5.5",
+          "provider": "claudeC",
+          "model": "claude-opus-5-5",
+          "options": {
+            "effort": "high"
+          },
+          "executed_model": "claude-opus-5-5",
+          "status": "scored"
+        },
+        {
+          "id": "gpt",
+          "label": "GPT-6.2 Sol",
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "options": {
+            "reasoningEffort": "high"
+          },
+          "executed_model": "gpt-6.2-sol",
+          "status": "scored"
+        },
+        {
+          "id": "gemini",
+          "label": "Gemini 4 Neon",
+          "provider": "antigravity",
+          "model": "gemini-4-neon",
+          "options": {
+            "thought_level": "high"
+          },
+          "executed_model": "gemini-4-neon",
+          "status": "scored"
+        }
+      ],
+      "scores": {
+        "opus": {
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 7.6,
+              "typography": 7.8,
+              "spacing_layout_rhythm": 7.2,
+              "color_contrast": 7.6,
+              "components_consistency": 7.8,
+              "polish_detail": 7.1,
+              "mobile_responsive": 7.5,
+              "originality_personality": 7.3
+            },
+            "overall": 7.5,
+            "rationale": {
+              "visual_hierarchy": "On every page the italic serif title clearly comes first, then prose, then the section headings. On home, though, the hero line is only medium-sized and the large mockup images pull focus from it, and on /work a huge phone fan takes over the page before the reader learns anything about the project.",
+              "typography": "Pairing an italic serif for titles with Inter for body text is tasteful and used the same way everywhere, and line lengths (about 60 to 70 characters) read well. But all the section titles (Work, Side Projects, Notes) are small and the same weight, so the type scale feels flat between the h1 and the body.",
+              "spacing_layout_rhythm": "The single narrow column and the note rows have a calm, even rhythm. But the /work bento grid has ragged edges and leaves an empty bottom-right corner, the phone fans spill past the card and column edges, and the gap between the hero title and the bio on home is larger than the gaps around it.",
+              "color_contrast": "The soft blue and pink aurora background adds warmth without hurting legibility, and the muted grey descriptions and dates still have enough contrast. But the site has almost no accent color, so links and the current page depend only on underlines and grey fills.",
+              "components_consistency": "The header pill with its active-page fill, the note rows, the chips, the bordered buttons and the wavy footer are the same on every page. The one exception is the browser-chrome mockup frames for side projects, which look different from the bordered Spaceduck card.",
+              "polish_detail": "Good details include the copy button and line numbers on the code block, the play buttons on the media and the inline disclosure pills. Rough spots: the phone fans overflow their card on home and /work, the footer's \u25c9 \u2022 glyph pair is hard to read, the disclosure pills break awkwardly across lines, and the /work gallery images have no captions.",
+              "mobile_responsive": "On mobile the nav collapses cleanly to one Menu button, the note rows wrap well and the cards stack sensibly. But the filter chips on /notes are cut off at the right edge with no fade to show they scroll, the code on /notes/choice is clipped sideways, and /work turns into one long, same-looking run of tiles.",
+              "originality_personality": "The aurora background, the wavy footer rule, the italic serif voice and the media-rich case study give it more character than a template. Still, the overall structure (bio, project card, notes list) looks like the familiar design-engineer layout, and nothing on it is as memorable as Rauno's hero or Leerob's illustration."
+            },
+            "strengths": [
+              "A refined pairing of italic serif headings with Inter body text, used the same way on every page",
+              "Clean, scannable note rows with dates aligned to the right",
+              "A header pill that combines the nav links and the menu and marks the current page",
+              "Rich product media (phone fan, app mockups with play buttons) that suits a mobile engineer",
+              "A subtle aurora background that adds warmth without hurting legibility",
+              "A polished code block with line numbers, a language label and a copy button"
+            ],
+            "weaknesses": [
+              {
+                "issue": "The phone-fan image spills well past the card and the content column on both sides, which looks unintended rather than like a deliberate full-bleed image",
+                "where": "/work desktop 1440",
+                "severity": "high"
+              },
+              {
+                "issue": "The bento gallery has uneven tile sizes, ragged edges and an empty bottom-right area, and its images have no captions or story",
+                "where": "/work desktop 1440",
+                "severity": "medium"
+              },
+              {
+                "issue": "The Spaceduck card's phone fan breaks out of the card's right edge",
+                "where": "home desktop 1440",
+                "severity": "medium"
+              },
+              {
+                "issue": "The filter chips are cut off at the viewport edge (\"misc\" is clipped) with no scroll hint",
+                "where": "/notes mobile 390",
+                "severity": "medium"
+              },
+              {
+                "issue": "The code block is clipped sideways with no soft wrap and no fade to show it scrolls",
+                "where": "/notes/choice mobile 390",
+                "severity": "medium"
+              },
+              {
+                "issue": "The note page has only a code block and no prose, so it feels empty compared with the reference posts",
+                "where": "/notes/choice desktop + mobile",
+                "severity": "low"
+              },
+              {
+                "issue": "The section headings (Work, Side Projects, Notes) are too small and light to anchor their sections, and the hero headline is modest in size",
+                "where": "home desktop + mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "The inline disclosure pills wrap onto their own line, which breaks the sentence flow",
+                "where": "home desktop + mobile",
+                "severity": "low"
+              },
+              {
+                "issue": "The footer's \u25c9 \u2022 glyph pair is hard to understand, and it sits close to the footer links",
+                "where": "all pages footer",
+                "severity": "low"
+              },
+              {
+                "issue": "The /work gallery becomes one long, same-looking stack of tiles",
+                "where": "/work mobile 390",
+                "severity": "medium"
+              }
+            ],
+            "top_fixes": [
+              "Keep the phone fans inside their card: either clip them with overflow hidden and an inset, or make them a deliberate full-bleed band. Do this on home and on /work.",
+              "Rebuild the /work gallery on a strict 2-column grid that fills every row, and add short captions or a few lines of story between groups so it reads as a case study.",
+              "Make the section headings (Work, Side Projects, Notes) larger or add a small label with a rule above them, and increase the hero headline size a little so the levels are clearer.",
+              "On /notes mobile, add a right-edge fade to the chip row, or let it wrap to two lines. On note pages, soft-wrap the code or add a fade to show it scrolls.",
+              "Replace the footer's \u25c9 \u2022 glyphs with a clear status or theme control, and add a short intro paragraph above the code on snippet notes."
+            ]
+          },
+          "references": {
+            "rauno": {
+              "scores": {
+                "visual_hierarchy": 9.0,
+                "typography": 8.6,
+                "spacing_layout_rhythm": 8.4,
+                "color_contrast": 8.8,
+                "components_consistency": 8.3,
+                "polish_detail": 8.9,
+                "mobile_responsive": 7.4,
+                "originality_personality": 9.6
+              },
+              "overall": 8.8
+            },
+            "emilkowalski": {
+              "scores": {
+                "visual_hierarchy": 8.0,
+                "typography": 8.4,
+                "spacing_layout_rhythm": 8.6,
+                "color_contrast": 7.6,
+                "components_consistency": 8.4,
+                "polish_detail": 8.5,
+                "mobile_responsive": 8.6,
+                "originality_personality": 7.2
+              },
+              "overall": 8.2
+            },
+            "paco": {
+              "scores": {
+                "visual_hierarchy": 7.9,
+                "typography": 8.5,
+                "spacing_layout_rhythm": 8.6,
+                "color_contrast": 7.5,
+                "components_consistency": 8.3,
+                "polish_detail": 8.4,
+                "mobile_responsive": 7.6,
+                "originality_personality": 7.8
+              },
+              "overall": 8.1
+            },
+            "leerob": {
+              "scores": {
+                "visual_hierarchy": 8.0,
+                "typography": 8.2,
+                "spacing_layout_rhythm": 7.9,
+                "color_contrast": 8.3,
+                "components_consistency": 8.0,
+                "polish_detail": 7.9,
+                "mobile_responsive": 8.2,
+                "originality_personality": 8.0
+              },
+              "overall": 8.0
+            },
+            "jakub": {
+              "scores": {
+                "visual_hierarchy": 8.3,
+                "typography": 8.4,
+                "spacing_layout_rhythm": 8.5,
+                "color_contrast": 7.9,
+                "components_consistency": 8.5,
+                "polish_detail": 8.7,
+                "mobile_responsive": 8.5,
+                "originality_personality": 7.6
+              },
+              "overall": 8.3
+            },
+            "delba": {
+              "scores": {
+                "visual_hierarchy": 7.8,
+                "typography": 7.6,
+                "spacing_layout_rhythm": 7.6,
+                "color_contrast": 7.4,
+                "components_consistency": 7.7,
+                "polish_detail": 7.4,
+                "mobile_responsive": 7.9,
+                "originality_personality": 7.3
+              },
+              "overall": 7.6
+            }
+          },
+          "calibration_note": "The subject is competitive in typography and consistency, and on the notes pages it matches the quieter references. It falls behind the panel's top tier because of the overflowing phone fans, the uneven /work gallery and some rough mobile edges. It scores just above Delba and below Emil, Paco, Jakub and Lee Robinson, and Rauno stays well ahead on originality."
+        },
+        "gpt": {
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 8.1,
+              "typography": 8.3,
+              "spacing_layout_rhythm": 7.7,
+              "color_contrast": 8.0,
+              "components_consistency": 8.5,
+              "polish_detail": 7.8,
+              "mobile_responsive": 7.2,
+              "originality_personality": 8.3
+            },
+            "overall": 8.0,
+            "rationale": {
+              "visual_hierarchy": "The italic headline and clear page titles establish the reading order, but the featured project sits below the mobile home fold and the Work gallery gives major product features and supporting brand assets similar emphasis.",
+              "typography": "The italic serif headings pair well with the readable sans-serif body, though the inline video buttons interrupt the opening paragraph and the mobile date column squeezes longer note titles and descriptions.",
+              "spacing_layout_rhythm": "The shared content width and aligned note rows provide structure, but oversized gaps before the home bio and notes list slow the reading rhythm.",
+              "color_contrast": "Dark primary text and the solid selected filter read clearly against the pastel background, while inactive navigation and small gray metadata recede more than they need to.",
+              "components_consistency": "The shared header, active page marker, note rows and wave footer make the four pages feel related, while tags shift from pills in the index to plain metadata in the detail view.",
+              "polish_detail": "Browser-framed previews, labeled code panels and the fanned phone artwork show care, but the mobile overflow treatment makes important content look cut off.",
+              "mobile_responsive": "Project cards recompose into a workable single column and the lead artwork adapts well, while the Notes filters and Choice snippet lose visible content at 390px.",
+              "originality_personality": "The pastel wash, italic serif headings, wave divider and inline demo buttons give the site a recognizable identity, with the most distinctive composition concentrated in the Spaceduck artwork."
+            },
+            "strengths": [
+              "Fanned Spaceduck previews make the featured project immediately recognizable.",
+              "The shared typography, header and wave footer carry the same identity across all four pages.",
+              "Aligned titles and dates make the desktop Notes index easy to scan.",
+              "Browser-framed side projects pair recognizable previews with visible playback controls."
+            ],
+            "weaknesses": [
+              {
+                "issue": "The right edge fades out the ends of key code lines, and the initial view gives little indication that more of the snippet is available.",
+                "where": "/notes/choice, mobile 390px",
+                "severity": "high"
+              },
+              {
+                "issue": "The filter row ends at misc, leaving CSS, HTML, Vim and React outside the initial view with no distinct continuation cue.",
+                "where": "/notes, mobile 390px",
+                "severity": "medium"
+              },
+              {
+                "issue": "The headline-to-bio gap and three opening paragraphs push the Spaceduck card below the first screen.",
+                "where": "/, mobile 390px",
+                "severity": "medium"
+              },
+              {
+                "issue": "After the lead artwork, the gallery gives typography, icons, logos and shipped features similar treatment, making the project contribution hard to trace through the screenshots.",
+                "where": "/work, desktop 1440px and mobile 390px",
+                "severity": "medium"
+              },
+              {
+                "issue": "Right-aligned dates narrow the text column enough to wrap titles such as No Transition on Theme Change and stretch the Quotes description to four lines.",
+                "where": "/notes, mobile 390px",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Make the full snippet readable at 390px by allowing visual line wrapping or adding a visible horizontal scroll affordance.",
+              "Wrap the mobile Notes filters into a second row so every category is visible.",
+              "Bring the Spaceduck card higher on the mobile homepage by tightening the headline-to-bio gap and moving the career history below the featured work.",
+              "Group the Work gallery by shipped feature and add short captions that identify the author's contribution, with the type, palette and logo tiles grouped together.",
+              "Move dates below note titles at narrow widths to give titles and descriptions the full row."
+            ]
+          },
+          "references": {
+            "rauno": {
+              "scores": {
+                "visual_hierarchy": 9.1,
+                "typography": 9.1,
+                "spacing_layout_rhythm": 9.0,
+                "color_contrast": 8.8,
+                "components_consistency": 8.5,
+                "polish_detail": 9.0,
+                "mobile_responsive": 7.9,
+                "originality_personality": 9.8
+              },
+              "overall": 9.1
+            },
+            "emilkowalski": {
+              "scores": {
+                "visual_hierarchy": 8.2,
+                "typography": 9.3,
+                "spacing_layout_rhythm": 8.9,
+                "color_contrast": 8.8,
+                "components_consistency": 9.1,
+                "polish_detail": 9.1,
+                "mobile_responsive": 9.0,
+                "originality_personality": 8.2
+              },
+              "overall": 8.9
+            },
+            "paco": {
+              "scores": {
+                "visual_hierarchy": 8.0,
+                "typography": 9.0,
+                "spacing_layout_rhythm": 8.8,
+                "color_contrast": 8.9,
+                "components_consistency": 8.7,
+                "polish_detail": 8.6,
+                "mobile_responsive": 7.3,
+                "originality_personality": 8.4
+              },
+              "overall": 8.5
+            },
+            "leerob": {
+              "scores": {
+                "visual_hierarchy": 9.0,
+                "typography": 9.2,
+                "spacing_layout_rhythm": 8.8,
+                "color_contrast": 9.0,
+                "components_consistency": 8.8,
+                "polish_detail": 8.8,
+                "mobile_responsive": 9.2,
+                "originality_personality": 8.7
+              },
+              "overall": 9.0
+            },
+            "jakub": {
+              "scores": {
+                "visual_hierarchy": 8.5,
+                "typography": 8.9,
+                "spacing_layout_rhythm": 8.7,
+                "color_contrast": 8.2,
+                "components_consistency": 9.0,
+                "polish_detail": 9.4,
+                "mobile_responsive": 8.9,
+                "originality_personality": 8.9
+              },
+              "overall": 8.9
+            },
+            "delba": {
+              "scores": {
+                "visual_hierarchy": 8.7,
+                "typography": 9.0,
+                "spacing_layout_rhythm": 8.5,
+                "color_contrast": 9.0,
+                "components_consistency": 9.0,
+                "polish_detail": 8.6,
+                "mobile_responsive": 8.4,
+                "originality_personality": 8.0
+              },
+              "overall": 8.6
+            }
+          },
+          "calibration_note": "The subject has more visual character than several of the quieter references, and its shared navigation and dated note rows hold up well on desktop. Rauno makes the strongest visual impression, while Lee's reflowed dates and Jakub's stacked demos show where the subject gives up readability at 390px.",
+          "executed_model": "gpt-6.2-sol"
+        },
+        "gemini": {
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 7.6,
+              "typography": 7.8,
+              "spacing_layout_rhythm": 7.0,
+              "color_contrast": 7.5,
+              "components_consistency": 7.2,
+              "polish_detail": 6.8,
+              "mobile_responsive": 7.4,
+              "originality_personality": 7.9
+            },
+            "overall": 7.4,
+            "rationale": {
+              "visual_hierarchy": "Home and Notes establish a clear top-to-bottom scan order, but /work drops straight from a small heading into an unguided image collage and inline bio pills distract from the hero copy.",
+              "typography": "The editorial italic serif display type pairs attractively with clean sans prose and ligature-enabled monospace code, though inline pill buttons break bio line rhythm and /work headings feel under-scaled.",
+              "spacing_layout_rhythm": "The centered single-column rhythm works well on Home and Notes, but /work breaks its own frame with overflowing hero phones and an unresolved empty bottom-right hole in the bento grid.",
+              "color_contrast": "The pastel mesh backdrop feels calm and primary text reads crisply, yet secondary metadata, note subtitles, footer links, and the light swatch on /work run low-contrast while cyan-glowing dark mockups clash with the palette.",
+              "components_consistency": "Header, wavy divider, and footer stay cohesive across pages, but the desktop nav redundantly includes a Menu button beside all links, social links diverge between hero and footer, and an iOS screen sits inside macOS window chrome.",
+              "polish_detail": "Thoughtful touches like the wavy rule and syntax-highlighted code card are undercut by the incomplete /work bento grid, clipped Side Project previews, heavy cyan drop shadows, and mobile overflow clipping.",
+              "mobile_responsive": "Core layouts stack cleanly at 390px with a tidy collapsed header, but /notes clips tag pills at the right edge and /notes/choice cuts off half of a 6-line code snippet.",
+              "originality_personality": "The soft iridescent wash, italic serif titles, wavy divider, and inline video pills give the site a distinct, warm point of view rather than a bare template."
+            },
+            "strengths": [
+              "Distinctive, warm visual atmosphere from the subtle pastel radial wash and italic serif display headings",
+              "Consistent header pill navigation with clear active states and a charming wavy-divider footer across all pages",
+              "Clean, well-structured /notes/choice code card with language label, copy action, line numbers, and ligatures",
+              "Scannable Home overview that introduces role, featured work, side projects, and recent notes in a calm flow"
+            ],
+            "weaknesses": [
+              {
+                "issue": "Bento showcase grid leaves a large empty hole in the bottom-right quadrant while the 5-phone hero collage abruptly overflows past the top and side edges of its rounded card container",
+                "where": "/work desktop",
+                "severity": "high"
+              },
+              {
+                "issue": "Money Manager displays an iOS mobile screenshot (with 9:49 status bar) cropped inside a macOS desktop browser window frame with traffic lights, mixing device metaphors",
+                "where": "/ desktop & mobile",
+                "severity": "high"
+              },
+              {
+                "issue": "Tag filter pill row clips 'misc' at the right edge and hides remaining tags (css, html, vim, react) without wrapping or clear scroll affordance",
+                "where": "/notes mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "Short 6-line TypeScript snippet clips mid-word on three lines at the right edge due to generous padding, gutter width, and code font size",
+                "where": "/notes/choice mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "Desktop pill navigation displays a redundant '= Menu' button right beside all three top-level links (Work, Notes, Daily)",
+                "where": "All pages desktop",
+                "severity": "medium"
+              },
+              {
+                "issue": "Strong cyan/violet glow halos around dark Spaceduck device screenshots clash with the site's quiet editorial palette and soft pastel canvas",
+                "where": "/work desktop & mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "Inline video-trigger pills inside the bio paragraph interrupt vertical line rhythm on desktop and wrap awkwardly on mobile",
+                "where": "/ desktop & mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "Secondary text (note subtitles, dates, back link, footer colophon, and 'Surface Five' swatch label) has borderline contrast against the tinted light surface",
+                "where": "All pages desktop & mobile",
+                "severity": "low"
+              },
+              {
+                "issue": "Social links are inconsistent between the hero (GitHub, LinkedIn, Email) and footer (Twitter, GitHub), and the featured Spaceduck phone fan slightly bleeds past its card border on desktop",
+                "where": "/ desktop & mobile",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Rebuild the /work Spaceduck showcase grid so the hero collage aligns cleanly with the container width, remove the cyan glow halos in favor of crisp neutral elevation, close the empty bottom-right bento quadrant, and add brief role/outcome context.",
+              "Replace the macOS browser chrome on Home Side Projects cards with clean, device-accurate framing (especially removing desktop traffic lights from the Money Manager iOS screenshot and fixing its bottom crop).",
+              "Fix 390px overflow on /notes and /notes/choice by wrapping the tag filter pills (or adding a full-bleed scroll strip with a clean edge fade) and reducing mobile code-card padding/font size so short snippets read without horizontal clipping.",
+              "Remove the redundant '= Menu' button from the desktop nav pill (or replace it with a distinct command-palette icon like \u2318K if it opens a modal) and align social links consistently between hero and footer.",
+              "Darken muted secondary text tokens by 1-2 steps for stronger WCAG legibility and streamline the inline bio video triggers (lighter inline link-badge styling) so they preserve smooth paragraph leading."
+            ]
+          },
+          "references": {
+            "rauno": {
+              "scores": {
+                "visual_hierarchy": 8.5,
+                "typography": 8.3,
+                "spacing_layout_rhythm": 8.2,
+                "color_contrast": 8.4,
+                "components_consistency": 8.3,
+                "polish_detail": 7.8,
+                "mobile_responsive": 7.6,
+                "originality_personality": 9.7
+              },
+              "overall": 8.7
+            },
+            "emilkowalski": {
+              "scores": {
+                "visual_hierarchy": 8.8,
+                "typography": 9.4,
+                "spacing_layout_rhythm": 9.4,
+                "color_contrast": 8.9,
+                "components_consistency": 9.1,
+                "polish_detail": 9.2,
+                "mobile_responsive": 9.2,
+                "originality_personality": 7.8
+              },
+              "overall": 9.0
+            },
+            "paco": {
+              "scores": {
+                "visual_hierarchy": 8.6,
+                "typography": 9.3,
+                "spacing_layout_rhythm": 8.7,
+                "color_contrast": 8.8,
+                "components_consistency": 9.0,
+                "polish_detail": 8.8,
+                "mobile_responsive": 7.3,
+                "originality_personality": 8.7
+              },
+              "overall": 8.7
+            },
+            "leerob": {
+              "scores": {
+                "visual_hierarchy": 8.4,
+                "typography": 8.5,
+                "spacing_layout_rhythm": 8.5,
+                "color_contrast": 8.5,
+                "components_consistency": 7.9,
+                "polish_detail": 8.2,
+                "mobile_responsive": 8.4,
+                "originality_personality": 8.5
+              },
+              "overall": 8.4
+            },
+            "jakub": {
+              "scores": {
+                "visual_hierarchy": 9.0,
+                "typography": 9.0,
+                "spacing_layout_rhythm": 9.3,
+                "color_contrast": 8.8,
+                "components_consistency": 9.5,
+                "polish_detail": 9.6,
+                "mobile_responsive": 9.4,
+                "originality_personality": 8.6
+              },
+              "overall": 9.3
+            },
+            "delba": {
+              "scores": {
+                "visual_hierarchy": 8.1,
+                "typography": 7.8,
+                "spacing_layout_rhythm": 7.8,
+                "color_contrast": 8.3,
+                "components_consistency": 7.5,
+                "polish_detail": 7.0,
+                "mobile_responsive": 7.9,
+                "originality_personality": 7.6
+              },
+              "overall": 7.7
+            }
+          },
+          "calibration_note": "The subject (7.4) already has more visual personality than Delba (7.7) and a warmer atmospheric direction than Emil (9.0), but structural and detail blemishes on /work, Side Projects framing, and mobile clipping place it just below Delba and roughly 1.3-1.9 points behind the top craft benchmarks (Jakub 9.3, Emil 9.0, Rauno 8.7, Paco 8.7). Fixing those targeted layout and polish issues would realistically move it into the mid-8s alongside LeeRob and the upper panel."
+        }
+      },
+      "consensus": {
+        "subject": {
+          "visual_hierarchy": {
+            "mean": 7.77,
+            "median": 7.6,
+            "n": 3
+          },
+          "typography": {
+            "mean": 7.97,
+            "median": 7.8,
+            "n": 3
+          },
+          "spacing_layout_rhythm": {
+            "mean": 7.3,
+            "median": 7.2,
+            "n": 3
+          },
+          "color_contrast": {
+            "mean": 7.7,
+            "median": 7.6,
+            "n": 3
+          },
+          "components_consistency": {
+            "mean": 7.83,
+            "median": 7.8,
+            "n": 3
+          },
+          "polish_detail": {
+            "mean": 7.23,
+            "median": 7.1,
+            "n": 3
+          },
+          "mobile_responsive": {
+            "mean": 7.37,
+            "median": 7.4,
+            "n": 3
+          },
+          "originality_personality": {
+            "mean": 7.83,
+            "median": 7.9,
+            "n": 3
+          },
+          "overall": {
+            "mean": 7.63,
+            "median": 7.5,
+            "n": 3
+          }
+        },
+        "references": {
+          "delba": {
+            "visual_hierarchy": {
+              "mean": 8.2,
+              "median": 8.1,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.13,
+              "median": 7.8,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 7.97,
+              "median": 7.8,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.23,
+              "median": 8.3,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.07,
+              "median": 7.7,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 7.67,
+              "median": 7.4,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.07,
+              "median": 7.9,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 7.63,
+              "median": 7.6,
+              "n": 3
+            },
+            "overall": {
+              "mean": 7.97,
+              "median": 7.7,
+              "n": 3
+            }
+          },
+          "emilkowalski": {
+            "visual_hierarchy": {
+              "mean": 8.33,
+              "median": 8.2,
+              "n": 3
+            },
+            "typography": {
+              "mean": 9.03,
+              "median": 9.3,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.97,
+              "median": 8.9,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.43,
+              "median": 8.8,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.87,
+              "median": 9.1,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.93,
+              "median": 9.1,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.93,
+              "median": 9.0,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 7.73,
+              "median": 7.8,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.7,
+              "median": 8.9,
+              "n": 3
+            }
+          },
+          "jakub": {
+            "visual_hierarchy": {
+              "mean": 8.6,
+              "median": 8.5,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.77,
+              "median": 8.9,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.83,
+              "median": 8.7,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.3,
+              "median": 8.2,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 9.0,
+              "median": 9.0,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 9.23,
+              "median": 9.4,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.93,
+              "median": 8.9,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.37,
+              "median": 8.6,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.83,
+              "median": 8.9,
+              "n": 3
+            }
+          },
+          "leerob": {
+            "visual_hierarchy": {
+              "mean": 8.47,
+              "median": 8.4,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.63,
+              "median": 8.5,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.4,
+              "median": 8.5,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.6,
+              "median": 8.5,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.23,
+              "median": 8.0,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.3,
+              "median": 8.2,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.6,
+              "median": 8.4,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.4,
+              "median": 8.5,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.47,
+              "median": 8.4,
+              "n": 3
+            }
+          },
+          "paco": {
+            "visual_hierarchy": {
+              "mean": 8.17,
+              "median": 8.0,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.93,
+              "median": 9.0,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.7,
+              "median": 8.7,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.4,
+              "median": 8.8,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.67,
+              "median": 8.7,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.6,
+              "median": 8.6,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 7.4,
+              "median": 7.3,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.3,
+              "median": 8.4,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.43,
+              "median": 8.5,
+              "n": 3
+            }
+          },
+          "rauno": {
+            "visual_hierarchy": {
+              "mean": 8.87,
+              "median": 9.0,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.67,
+              "median": 8.6,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.53,
+              "median": 8.4,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.67,
+              "median": 8.8,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.37,
+              "median": 8.3,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.57,
+              "median": 8.9,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 7.63,
+              "median": 7.6,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 9.7,
+              "median": 9.7,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.87,
+              "median": 8.8,
+              "n": 3
+            }
+          }
+        }
+      },
+      "screenshots": {
+        "committed": false,
+        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them.",
+        "boards_url": ""
+      },
+      "consensus_fixes": [
+        "The code scroll fade is static, so it shows without animation (round 3's scroll-driven fade vanished under reduced motion).",
+        "Header links and Menu merge into one pill that marks the current page.",
+        "/notes lists notes newest first as rows (title, description, date) instead of cards.",
+        "Note tags stay on one row.",
+        "Video and link buttons get a light backdrop that reads on any footage.",
+        "Notes and note pages share one muted subtitle style."
+      ],
+      "notes": [
+        "The Opus judge ran on the claudeAgent provider (same model, effort high) because claudeC was rate-limited.",
+        "The GPT judge was first blocked by the Codex usage limit; it ran on codex after the reset, same model and brief. It is the only provider used for GPT.",
+        "Antigravity reported gemini-4-neon-high for the Gemini judge (plain Gemini 4 Neon, high thought level).",
+        "The orchestrator thread hit a Claude usage limit mid-round and resumed on another Claude Code instance; no judge output was lost.",
+        "All three judges left the checkout clean."
+      ],
+      "backlog": [
+        "Replace or tone down the pastel wash with flat near-white (Opus only; GPT and Gemini credit the wash as personality).",
+        "Add prose context to note pages like /notes/choice (Opus; needs Orlan's copy).",
+        "/work case-study captions: problem, role, outcome (all judges; needs Orlan's copy).",
+        "Re-capture the Daily Stoic video without the browser URL tooltip, and frame Money Manager in phone chrome (Gemini; needs new assets).",
+        "Tone down the cyan/violet glow on the Spaceduck device shots (Gemini; baked into the assets).",
+        "Footer: drop the '\u25cf \u2022' glyphs and 'Open Sourced!' copy, use X instead of Twitter (Opus).",
+        "Move earlier-career bio paragraphs below Spaceduck on mobile (GPT; copy order is Orlan's call)."
+      ]
     }
   ]
 }
