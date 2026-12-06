@@ -39,8 +39,11 @@ export default function NoteTagsList(props: Props) {
 
 	return (
 		<LayoutGroup>
+			{/* One row: it scrolls sideways to the screen edge on phones (the
+			    right padding is as wide as the fade) and fits the column on
+			    desktop. */}
 			<div
-				className="mt-6 flex flex-wrap justify-start gap-2 sm:max-w-[85%] md:gap-y-3"
+				className="-mx-6 mt-5 flex [scrollbar-width:none] gap-2 overflow-x-auto [mask-image:linear-gradient(to_left,transparent,#000_2.5rem)] px-6 py-1 pr-10 md:mx-0 md:flex-wrap md:gap-1.5 md:overflow-visible md:[mask-image:none] md:px-0"
 				data-tags-ready={hasRemounted && hasMounted}
 			>
 				<AnimatePresence mode="popLayout">

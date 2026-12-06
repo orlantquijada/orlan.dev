@@ -2,7 +2,7 @@ import { cva } from "cva";
 
 export const chipStyles = cva(
 	[
-		"grid cursor-pointer place-items-center rounded-full border leading-none transition-colors",
+		"grid shrink-0 cursor-pointer place-items-center rounded-full border leading-none transition-colors",
 	],
 	{
 		compoundVariants: [
@@ -32,7 +32,7 @@ export const chipStyles = cva(
 				lg: "h-8 px-4",
 				md: "h-7 min-w-12 px-3 text-sm",
 				responsive:
-					"h-6 min-w-10 px-2 text-xs md:h-7 md:min-w-12 md:px-3 md:text-sm",
+					"h-6 min-w-10 px-2 text-xs md:h-7 md:min-w-12 md:px-2.5 md:text-sm",
 				sm: "h-6 min-w-10 px-2 text-xs",
 			},
 			transluscent: {
