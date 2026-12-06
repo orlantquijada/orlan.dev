@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { DragEvent, MouseEvent as ReactMouseEvent } from "react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { buttonStyles } from "@/components/Actions";
 import { getMonthDays } from "@/components/Calendar";
 import type { Titles } from "@/lib/content";
 import type { Month } from "@/lib/like";
@@ -22,8 +23,6 @@ import styles from "./DailyCalendar.module.css";
 const Months = monthSchema.options;
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const NAVIGATION_OFFSET = 100;
-const controlClassName =
-  "flex h-9 min-w-9 items-center justify-center rounded-sm border border-olive-6 px-2 text-olive-12 transition-colors hover:border-olive-8 hover:bg-olive-3 focus-visible:outline-2 focus-visible:outline-olive-8 focus-visible:outline-offset-2";
 
 function toMonth(date: Date) {
   return Months[date.getMonth()];
@@ -143,10 +142,13 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
             {format(monthDate, "MMMM y")}
           </p>
 
-          <nav aria-label="Months" className="flex items-center gap-1.5">
+          <nav aria-label="Months" className="flex items-center text-lg">
             {todayKey && !isThisMonth ? (
               <Link
-                className={cn(controlClassName, "px-3 text-base")}
+                className={cn(
+                  buttonStyles,
+                  "tracking-[0.08em] [font-variant-caps:all-small-caps]"
+                )}
                 href={`/${toMonth(new Date())}`}
                 title="Go to this month"
               >
@@ -155,19 +157,19 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
             ) : null}
             <Link
               aria-label={`Previous month, ${format(previousDate, "MMMM")}`}
-              className={controlClassName}
+              className={cn(buttonStyles, "px-0")}
               href={`/${toMonth(previousDate)}`}
               title={format(previousDate, "MMMM")}
             >
-              <ChevronLeftIcon height={18} width={18} />
+              <ChevronLeftIcon className="size-5" />
             </Link>
             <Link
               aria-label={`Next month, ${format(nextDate, "MMMM")}`}
-              className={controlClassName}
+              className={cn(buttonStyles, "px-0")}
               href={`/${toMonth(nextDate)}`}
               title={format(nextDate, "MMMM")}
             >
-              <ChevronRightIcon height={18} width={18} />
+              <ChevronRightIcon className="size-5" />
             </Link>
           </nav>
         </div>

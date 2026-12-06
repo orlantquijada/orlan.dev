@@ -18,7 +18,7 @@ import { BASE_URL } from "@/lib/constants";
 import type { DailyDate } from "@/lib/like";
 import { cn, toDate } from "@/lib/utils";
 
-const buttonStyles =
+export const buttonStyles =
   "text-olive-11 hover:text-olive-12 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm px-2 transition-colors focus-visible:outline-2";
 
 type Props = DailyDate & { prev: DailyDate; next: DailyDate };
