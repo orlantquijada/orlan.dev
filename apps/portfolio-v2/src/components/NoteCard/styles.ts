@@ -9,11 +9,11 @@ export const noteCardStyles = cva(
 			transluscent: true,
 		},
 		variants: {
-			color: { gray: "border-gray3 bg-gray1 text-gray11" },
+			color: { gray: "border-gray6 bg-gray1 text-gray11" },
 			transluscent: {
 				false:
 					"text-gray12 dark:border-gray3 dark:bg-gray3 dark:hover:bg-gray4",
-				true: "text-gray12 dark:border-gray-a3 dark:bg-gray-a3 dark:hover:bg-gray-a4 bg-[hsla(0,0%,99%,0.4)]",
+				true: "text-gray12 dark:border-gray-a3 dark:bg-gray-a3 dark:hover:bg-gray-a4 bg-chip-bg",
 			},
 		},
 	}
