@@ -46,6 +46,28 @@ const previewUrl = new URL(previewImage, Astro.site).href;
 		<Font cssVariable="--font-jetbrains-mono" preload />
 		<Fonts />
 		<ThemeToggle />
+		<!-- /notes list or grid view, set before paint. It also runs on every page
+		     and on client navigation (before-swap), so arriving on /notes never
+		     flashes the other view. -->
+		<script is:inline>
+			(() => {
+				const apply = (doc) => {
+					try {
+						doc.documentElement.dataset.notesView =
+							localStorage.getItem("notes-view") === "grid" ? "grid" : "list";
+					} catch {
+						// Storage can be blocked; the list view is the default.
+					}
+				};
+				apply(document);
+				if (!window.notesViewOnSwap) {
+					window.notesViewOnSwap = true;
+					document.addEventListener("astro:before-swap", (event) =>
+						apply(event.newDocument)
+					);
+				}
+			})();
+		</script>
 	</head>
 	<body>
 		<slot />

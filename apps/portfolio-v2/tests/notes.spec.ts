@@ -4,6 +4,7 @@ const DEDUPED_URL = /\/notes\?tags=css$/u;
 const CSS_SELECTED_URL = /tags=css/u;
 const WORK_URL = /\/work/u;
 const NOTES_URL = /\/notes$/u;
+const AUTO_FILL_TITLE = /auto-fill vs auto-fit/u;
 
 test("draft notes have no public route while published notes remain reachable", async ({
 	page,
@@ -71,4 +72,52 @@ test("returning to notes via client navigation hydrates without errors", async (
 	await expect(page).toHaveURL(NOTES_URL);
 	await expect(cssTag).toHaveAttribute("aria-pressed", "false");
 	expect(errors).toEqual([]);
+});
+
+type FirstFrame = Window & { firstFrameView?: string | undefined };
+
+test("the notes view toggle persists across reloads without a flash", async ({
+	page,
+}) => {
+	// Record the view at the first frame, before any module script runs.
+	await page.addInitScript(() => {
+		requestAnimationFrame(() => {
+			(window as FirstFrame).firstFrameView =
+				document.documentElement.dataset.notesView;
+		});
+	});
+	await page.goto("/notes");
+	const grid = page.getByRole("button", { name: "Grid" });
+	await expect(grid).toHaveAttribute("aria-pressed", "false");
+	await grid.click();
+	await expect(grid).toHaveAttribute("aria-pressed", "true");
+
+	await page.reload();
+	expect(await page.evaluate(() => (window as FirstFrame).firstFrameView)).toBe(
+		"grid"
+	);
+	await expect(grid).toHaveAttribute("aria-pressed", "true");
+	await expect(page.locator("main a[href='/notes/choice']")).toHaveCSS(
+		"break-inside",
+		"avoid"
+	);
+
+	await page.getByRole("button", { name: "List" }).click();
+	await page.reload();
+	await expect(page.locator("html")).toHaveAttribute("data-notes-view", "list");
+});
+
+test("tag filters still work in the grid view", async ({ page }) => {
+	await page.addInitScript(() => localStorage.setItem("notes-view", "grid"));
+	await page.goto("/notes");
+	await expect(page.locator("html")).toHaveAttribute("data-notes-view", "grid");
+	await page
+		.locator('[data-tags-ready="true"]')
+		.getByRole("button", { exact: true, name: "css" })
+		.click();
+	await expect(page).toHaveURL(CSS_SELECTED_URL);
+	// Matching notes move to the top of the masonry.
+	await expect(page.locator("main a[href^='/notes/']").first()).toHaveText(
+		AUTO_FILL_TITLE
+	);
 });

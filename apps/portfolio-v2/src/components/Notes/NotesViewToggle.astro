@@ -1,0 +1,91 @@
+<!-- List | Grid switch for /notes. The view lives on <html data-notes-view>,
+     set before paint by the inline script in BaseLayout, so CSS alone picks
+     the layout and the pill position: no flash, no hydration. -->
+<fieldset class="notes-view-toggle">
+	<legend class="sr-only">View</legend>
+	<span aria-hidden="true" class="pill"></span>
+	<button aria-pressed="true" data-view="list" type="button">List</button>
+	<button aria-pressed="false" data-view="grid" type="button">Grid</button>
+</fieldset>
+
+<script>
+	const sync = () => {
+		const view = document.documentElement.dataset.notesView ?? "list";
+		for (const button of document.querySelectorAll<HTMLButtonElement>(
+			".notes-view-toggle [data-view]"
+		)) {
+			button.setAttribute("aria-pressed", String(button.dataset.view === view));
+		}
+	};
+
+	document.addEventListener("click", (event) => {
+		const view =
+			event.target instanceof Element
+				? event.target.closest<HTMLElement>(".notes-view-toggle [data-view]")
+						?.dataset.view
+				: undefined;
+		if (!view) {
+			return;
+		}
+		document.documentElement.dataset.notesView = view;
+		try {
+			localStorage.setItem("notes-view", view);
+		} catch {
+			// Storage can be blocked; the choice still applies to this page.
+		}
+		sync();
+	});
+	document.addEventListener("astro:page-load", sync);
+</script>
+
+<style>
+	.notes-view-toggle {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		padding: 2px;
+		font-size: 0.75rem;
+		line-height: 1;
+		background: var(--chip-bg);
+		border: 1px solid var(--gray7);
+		border-radius: 999px;
+	}
+
+	:global(html.dark) .notes-view-toggle {
+		background: var(--gray-a3);
+		border-color: var(--gray-a6);
+	}
+
+	button {
+		position: relative;
+		padding: 5px 10px;
+		color: var(--gray11);
+		cursor: pointer;
+		border-radius: 999px;
+		transition: color 150ms;
+	}
+
+	button:hover,
+	button[aria-pressed="true"] {
+		color: var(--gray12);
+	}
+
+	/* One pill that glides between the two halves. */
+	.pill {
+		position: absolute;
+		inset: 2px auto 2px 2px;
+		width: calc(50% - 2px);
+		background: var(--gray-a4);
+		border-radius: 999px;
+	}
+
+	:global([data-notes-view="grid"]) .pill {
+		translate: 100% 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.pill {
+			transition: translate 220ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+</style>
