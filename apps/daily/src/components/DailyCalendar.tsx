@@ -203,7 +203,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
           ))}
         </div>
 
-        <div className="md:border-olive-5 grid grid-cols-7 md:border-t md:border-l">
+        <div className="grid grid-cols-7 md:pt-px md:pl-px">
           {days.map((day) => (
             <DayCell day={day} key={day.href} />
           ))}
@@ -236,8 +236,11 @@ function DayCell({ day }: { day: Day }) {
       aria-label={day.label}
       className={cn(
         styles.day,
-        "hover:bg-olive-3 focus-visible:outline-olive-8 relative flex h-12 flex-col items-center justify-center gap-0.5 transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
-        "md:border-olive-5 md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:border-r md:border-b md:p-2.5",
+        "hover:bg-olive-3 focus-visible:outline-olive-8 relative flex h-13 flex-col items-center justify-center gap-0.5 transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
+        "md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:p-2.5",
+        // Overlapping borders on in-month cells only, so the month reads as one block.
+        day.isInCurrentMonth &&
+          "md:border-olive-5 md:-mt-px md:-ml-px md:border",
         day.isToday && "md:bg-olive-2"
       )}
       href={day.href}
@@ -247,8 +250,8 @@ function DayCell({ day }: { day: Day }) {
       <span className="flex items-center gap-1.5">
         <span
           className={cn(
-            "grid size-7 place-items-center rounded-full text-base leading-none tabular-nums md:-ml-1.5",
-            day.isInCurrentMonth ? "text-olive-12" : "text-olive-10",
+            "grid size-7 place-items-center rounded-full text-base leading-none tabular-nums md:-ml-1.5 md:font-medium",
+            day.isInCurrentMonth ? "text-olive-12" : "text-olive-9",
             day.isToday && "bg-olive-12 text-olive-1"
           )}
         >
@@ -261,12 +264,12 @@ function DayCell({ day }: { day: Day }) {
         ) : null}
       </span>
       {day.isLiked ? (
-        <span className="absolute bottom-0.5 md:hidden">
+        <span className="absolute bottom-0 md:hidden">
           <Liked />
         </span>
       ) : null}
       {day.title ? (
-        <span className="text-olive-11 hidden text-[0.9375rem] leading-snug md:line-clamp-3">
+        <span className="text-olive-12 hidden text-[0.9375rem] leading-[1.3] md:block">
           {day.title}
         </span>
       ) : null}
