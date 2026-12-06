@@ -1,0 +1,35 @@
+import { test } from "@playwright/test";
+const label = process.env.LABEL ?? "x";
+for (const net of ["fast", "slow3g"] as const) {
+	test(`measure ${net}`, async ({ page }) => {
+		const cdp = await page.context().newCDPSession(page);
+		await page.goto("/");
+		await page.locator('astro-island[component-url*="VideoPreviewDialog"]:not([ssr])').first().waitFor();
+		await cdp.send("Network.enable");
+		await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+		if (net === "slow3g")
+			await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 400, downloadThroughput: (500 * 1024) / 8, uploadThroughput: (500 * 1024) / 8 });
+		await page.evaluate(() => {
+			const w = window as any; w.marks = {};
+			new MutationObserver(() => {
+				const c = document.querySelector("[data-radix-popper-content-wrapper]");
+				if (c && !w.marks.card) w.marks.card = performance.now();
+				if (c?.querySelector("[role=status]") && !w.marks.spinner) w.marks.spinner = performance.now();
+				const v = c?.querySelector("video");
+				if (v && !w.marks.hooked) { w.marks.hooked = 1;
+					const img = new Image(); img.onload = () => (w.marks.poster ??= performance.now()); img.src = v.poster;
+					v.addEventListener("canplay", () => (w.marks.canplay ??= performance.now()));
+					v.addEventListener("playing", () => (w.marks.playing ??= performance.now()));
+				}
+			}).observe(document.body, { childList: true, subtree: true });
+		});
+		const t0 = await page.evaluate(() => performance.now());
+		await page.getByRole("button", { name: "AI assistant" }).hover();
+		await page.waitForTimeout(400);
+		await page.screenshot({ path: `../../plans/evidence/video-preview-hover/${label}-${net}-400ms.png`, clip: { x: 0, y: 0, width: 900, height: 700 } });
+		await page.waitForFunction(() => (window as any).marks.playing, null, { timeout: 60_000 }).catch(() => {});
+		const m = await page.evaluate(() => (window as any).marks);
+		const rel = Object.fromEntries(Object.entries(m).filter(([k]) => k !== "hooked").map(([k, v]) => [k, Math.round((v as number) - t0)]));
+		console.log(label, net, JSON.stringify(rel));
+	});
+}
