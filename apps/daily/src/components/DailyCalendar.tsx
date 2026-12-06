@@ -191,7 +191,10 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
         <div aria-hidden className="grid grid-cols-7 pb-2">
           {weekdays.map((weekday) => (
             <span
-              className="text-olive-11 text-center text-sm md:px-2.5 md:text-left md:text-base"
+              className={cn(
+                labelStyles,
+                "text-olive-11 text-center text-base font-medium md:px-2.5 md:text-left md:text-lg"
+              )}
               key={weekday}
             >
               {weekday}
@@ -247,7 +250,9 @@ function DayCell({ day }: { day: Day }) {
       <span className="flex items-center gap-1.5">
         <span
           className={cn(
-            "grid size-8 place-items-center rounded-full text-base leading-none tabular-nums transition-colors md:-ml-1.5 md:size-7 md:font-medium",
+            "grid size-8 place-items-center rounded-full text-base leading-none tabular-nums transition-colors md:size-7 md:text-lg md:font-semibold",
+            // Numbers sit flush with the title; only today's disc overhangs.
+            day.isToday ? "md:-ml-1.5" : "md:justify-items-start",
             day.isInCurrentMonth ? "text-olive-12" : "text-olive-8",
             // A soft disc makes each mobile day read as a button.
             day.isInCurrentMonth &&
@@ -270,7 +275,7 @@ function DayCell({ day }: { day: Day }) {
         </span>
       ) : null}
       {day.title ? (
-        <span className="text-olive-12 hidden text-[0.9375rem] leading-[1.3] md:block">
+        <span className="text-olive-11 hidden text-[0.9375rem] leading-snug text-pretty md:block">
           {day.title}
         </span>
       ) : null}
