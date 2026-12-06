@@ -1,21 +1,17 @@
 ---
 import { Icon } from "astro-icon/components";
-import BrowserIconButton from "./BrowserIconButton/BrowserIconButton.astro";
+import { footageButtonClass } from "./Video.tsx";
 
 type Props = {
-	className?: string;
 	href?: string;
 	title: string;
 };
 
-const { className, href, title } = Astro.props;
+const { href, title } = Astro.props;
 ---
 
 <div
-	class:list={[
-		"group border-gray5 relative w-full overflow-hidden rounded-lg border shadow-[0px_3px_10px_rgba(0,0,0,0.15)] shadow-black/15 transition-transform hover:-translate-y-1",
-		className,
-	]}
+	class="group border-gray5 relative w-full overflow-hidden rounded-lg border shadow-[0px_3px_10px_rgba(0,0,0,0.15)] shadow-black/15 transition-transform hover:-translate-y-1"
 >
 	<a
 		class="titlebar bg-gray2 flex h-6 items-center justify-center"
@@ -33,15 +29,18 @@ const { className, href, title } = Astro.props;
 	</div>
 
 	{href ? (
-		<BrowserIconButton
-			class="absolute bottom-4 left-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100"
+		<a
+			class:list={[
+				footageButtonClass,
+				"absolute bottom-4 left-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100",
+			]}
 			href={href}
-			label={`Open ${title} in a new tab`}
 			rel="noopener noreferrer"
 			target="_blank"
 		>
 			<Icon name="arrow-top-right" />
-		</BrowserIconButton>
+			<span class="sr-only">Open {title} in a new tab</span>
+		</a>
 	) : null}
 </div>
 

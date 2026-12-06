@@ -4,7 +4,11 @@ import { useEffect } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useVideoControls } from "@/hooks/useVideoControls";
 import { cn } from "@/lib/general";
-import { browserIconButtonStyles } from "./BrowserIconButton/styles";
+
+// The video and link buttons sit on footage, not on the page, so they keep
+// one light look in both themes and read on light and dark frames alike.
+export const footageButtonClass =
+	"grid aspect-square h-10 place-items-center rounded-full bg-white/90 text-neutral-800 shadow-[0_1px_4px_rgb(0_0_0/0.25)] backdrop-blur-sm transition-all duration-300 hover:bg-white hover:duration-150";
 
 type Props = {
 	children?: ReactNode;
@@ -58,7 +62,7 @@ export default function Video({
 			<button
 				aria-label={state === "playing" ? "Pause video" : "Play video"}
 				className={cn(
-					browserIconButtonStyles(),
+					footageButtonClass,
 					"absolute right-4 bottom-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 motion-safe:transition-all motion-reduce:transition-none",
 					state === "paused" && "translate-y-0 opacity-100"
 				)}
