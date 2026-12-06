@@ -12,6 +12,38 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 | Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 5.3     |
 | **Consensus (mean)**                            | **6.4** |
 
+## Rounds
+
+Each round rescored the stacked branch with the same frozen brief, rubric, references and viewports as round 0. Each round's fixes and backlog are in `rounds[].synthesis` in [`baseline.json`](baseline.json).
+
+| Round | Commit    | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Consensus | Boards                                                                                |
+| ----- | --------- | --------------- | ----------- | ------------- | --------- | ------------------------------------------------------------------------------------- |
+| 0     | `67c1cd5` | 6.3             | 7.7         | 5.3           | **6.43**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922) |
+| 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | —                                                                                     |
+
+### Round 1
+
+Shipped: Calendar archive: entry titles in desktop cells, a title list on mobile, a today marker, liked hearts, a theme heading and labeled controls. Entry page: an inline action row at load (prev and next day, month, like, copy link) replaces the floating rail, plus a larger title, a small-caps date, an inset italic epigraph, curly quotes in frontmatter and hyphenation on mobile.
+
+Consensus fixes for the next round:
+
+1. End the entry with a quiet block: previous and next day with their titles, plus a link to the month (3/3).
+2. Make the action row explicit: label prev and next with the adjacent date, make the month link read as a link to the archive, and label copy link (3/3).
+3. Darken muted text: the epigraph, attribution, date eyebrow and calendar titles (3/3).
+4. Stop truncating desktop calendar titles: taller cells or more lines, set in body ink (3/3).
+5. Unify control styles across pages: the calendar's bordered buttons and the entry's bare icons (3/3).
+6. Add a quiet wordmark or site header that links to today (2/3: Opus, Gemini).
+7. Add one restrained accent, such as warm paper or an oxblood drop cap, heart and today marker (2/3: Opus, Gemini).
+
+Backlog (outliers):
+
+- Gemini: turn off hyphenation on mobile. This conflicts with the Standard Ebooks direction, so it waits for a second vote.
+- Gemini: narrow the desktop measure from ~80ch to 64-68ch and give the drop cap more clearance.
+- Gemini: add a Jan-Dec month strip, a saved/favorites view, and 44px touch targets.
+- GPT: tighten the mobile spacing between the action row, epigraph and body.
+- Opus: fade or drop the borders on out-of-month calendar cells. The mobile number grid marks nothing.
+- Capture caveat: /september is not the current month and the capture has no likes, so judges can't see the today marker or the liked hearts in the archive shots.
+
 ## Subject scores (1-10)
 
 | Criterion               | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean | Median |
