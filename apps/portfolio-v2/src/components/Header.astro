@@ -1,4 +1,5 @@
 ---
+import { twMerge } from "tailwind-merge";
 import { buttonStyles } from "./Button";
 import { Menu } from "./Menu/Menu";
 
@@ -7,12 +8,17 @@ type Props = {
 };
 
 const { class: className } = Astro.props;
+const { pathname } = Astro.url;
 
-const navClass = buttonStyles({
-	className: "hidden items-center gap-5 text-sm md:flex",
-	translucent: true,
-	withAnimations: false,
-});
+// One pill: page links on desktop, then the menu (contact, socials, theme).
+const groupClass = twMerge(
+	buttonStyles({
+		className: "flex items-stretch p-0 md:text-sm",
+		motionSafe: false,
+		translucent: true,
+		withAnimations: false,
+	})
+);
 ---
 
 <header
@@ -29,28 +35,60 @@ const navClass = buttonStyles({
 			Orlan Quijada
 		</span>
 	</a>
-	<div class="flex items-center gap-2">
-		<nav aria-label="Main" class={navClass}>
-			<a href="/work">Work</a>
-			<a href="/notes">Notes</a>
+	<div class={groupClass}>
+		<nav aria-label="Main" class="hidden items-center gap-1 pl-1.5 md:flex">
+			{["/work", "/notes"].map((href) => (
+				<a
+					aria-current={pathname.startsWith(href) ? "page" : undefined}
+					href={href}
+				>
+					{href === "/work" ? "Work" : "Notes"}
+				</a>
+			))}
 			<a
 				href="https://daily.orlan.dev"
 				rel="noopener noreferrer"
 				target="_blank"
 				>Daily</a
 			>
+			<span aria-hidden="true" class="bg-gray-a5 ml-1.5 h-4 w-px"></span>
 		</nav>
 		<Menu client:idle />
 	</div>
 </header>
 
+<script>
+	// The header persists across client navigation, so keep the current page
+	// marked here as well.
+	document.addEventListener("astro:page-load", () => {
+		for (const link of document.querySelectorAll<HTMLAnchorElement>(
+			"header nav a[href^='/']"
+		)) {
+			if (location.pathname.startsWith(link.pathname)) {
+				link.setAttribute("aria-current", "page");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		}
+	});
+</script>
+
 <style>
 	nav a {
+		padding: 4px 8px;
 		color: var(--gray11);
-		transition: color 150ms;
+		border-radius: 6px;
+		transition:
+			color 150ms,
+			background-color 150ms;
 	}
 
-	nav a:hover {
+	nav a:hover,
+	nav a[aria-current="page"] {
 		color: var(--gray12);
+	}
+
+	nav a[aria-current="page"] {
+		background: var(--gray-a4);
 	}
 </style>

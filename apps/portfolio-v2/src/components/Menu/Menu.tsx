@@ -52,7 +52,7 @@ export function Menu() {
 							animate={open ? "open" : "closed"}
 							className={twMerge(
 								buttonStyles({
-									className: "z-10 flex items-center gap-3",
+									className: "z-10 flex h-auto items-center gap-3",
 									motionSafe: false,
 									withAnimations: false,
 								})
@@ -71,14 +71,7 @@ export function Menu() {
 					</PopoverPrimitive.Trigger>
 					<PopoverPrimitive.Anchor asChild>
 						<div
-							className={twMerge(
-								buttonStyles({
-									className: "absolute inset-0",
-									motionSafe: false,
-									translucent: true,
-									withAnimations: false,
-								})
-							)}
+							className="absolute -inset-px"
 							id="portal-container"
 							ref={containerRef as RefObject<HTMLDivElement>}
 						/>
