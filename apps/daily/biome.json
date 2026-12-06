@@ -8,7 +8,15 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**", "*.ts", "*.tsx", "*.js", "*.json", "!!public"]
+    "includes": [
+      "src/**",
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.json",
+      "!!public",
+      "!!evals"
+    ]
   },
   "css": {
     "parser": {
