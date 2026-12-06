@@ -15,7 +15,7 @@ const recentNotes = notesData
 ---
 
 <section data-animate style="--stagger: 8;">
-	<h2 class="text-gray11 mb-6 text-sm">Notes</h2>
+	<h2 class="font-family-redaction mb-4 text-xl italic">Notes</h2>
 	<div class="notes-grid">
 		{recentNotes.map((note) => <NoteCard {...note} />)}
 		<a class="view-all-card" href="/notes">

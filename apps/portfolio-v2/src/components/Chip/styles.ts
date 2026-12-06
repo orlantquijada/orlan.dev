@@ -25,7 +25,7 @@ export const chipStyles = cva(
 		},
 		variants: {
 			color: {
-				gray: "border-gray6 bg-gray1 text-gray11 focus-within:border-gray7 focus-within:bg-gray3 hover:border-gray7 hover:bg-gray3",
+				gray: "border-gray7 bg-gray1 text-gray12 focus-within:border-gray8 focus-within:bg-gray3 hover:border-gray8 hover:bg-gray3",
 				primary: "border-gray12 bg-gray12 text-gray1 focus-visible:bg-gray-a11",
 			},
 			size: {
@@ -37,7 +37,7 @@ export const chipStyles = cva(
 			},
 			transluscent: {
 				false: "dark:border-gray3",
-				true: "dark:border-gray-a4 dark:hover:border-gray-a10 dark:focus-within:border-gray-a10",
+				true: "dark:border-gray-a6 dark:hover:border-gray-a10 dark:focus-within:border-gray-a10",
 			},
 		},
 	}
