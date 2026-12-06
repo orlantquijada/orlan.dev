@@ -5,12 +5,12 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 
 ## Council
 
-| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 |
-| ----------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     | 7.5     | 7.1     | 7.5     | 7.1     |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     | 8.0     | 8.0     | 8.0     | 7.9     |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     | 7.4     | 7.8     | 7.2     | 7.4     |
-| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** | **7.6** | **7.6** | **7.6** | **7.5** |
+| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 | Round 8 |
+| ----------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     | 7.5     | 7.1     | 7.5     | 7.1     | 7.1     |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     | 8.0     | 8.0     | 8.0     | 7.9     | 7.9     |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     | 7.4     | 7.8     | 7.2     | 7.4     | 7.4     |
+| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** | **7.6** | **7.6** | **7.6** | **7.5** | **7.5** |
 
 <!-- rounds:start -->
 ## Rounds
@@ -27,17 +27,18 @@ Each round after the baseline ships consensus fixes, recaptures the same pages a
 | 5 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `e545e50` | 7.1  | 8.0 | 7.8    | **7.63**  | +1.00       |
 | 6 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `1260873` | 7.5  | 8.0 | 7.2    | **7.57**  | +0.94       |
 | 7 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `d68130f` | 7.1  | 7.9 | 7.4    | **7.47**  | +0.84       |
+| 8 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `5e26701` | 7.1  | 7.9 | 7.4    | **7.47**  | +0.84       |
 
-| Criterion (mean)        | R0  | R1  | R2  | R3  | R4  | R5  | R6  | R7  |
-| ----------------------- | --- | --- | --- | --- | --- | --- | --- | --- |
-| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 | 7.8 | 7.7 | 7.6 | 7.6 |
-| typography              | 7.2 | 7.0 | 7.4 | 7.6 | 8.0 | 7.8 | 7.7 | 7.9 |
-| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 | 7.3 | 7.4 | 7.4 | 7.4 |
-| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 | 7.7 | 7.6 | 7.6 | 7.3 |
-| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 | 7.8 | 7.8 | 7.6 | 7.6 |
-| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 | 7.2 | 7.5 | 7.2 | 7.3 |
-| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 | 7.4 | 7.2 | 7.5 | 7.4 |
-| originality personality | 7.4 | 7.4 | 7.5 | 7.4 | 7.8 | 7.7 | 7.7 | 7.3 |
+| Criterion (mean)        | R0  | R1  | R2  | R3  | R4  | R5  | R6  | R7  | R8  |
+| ----------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 | 7.8 | 7.7 | 7.6 | 7.6 | 7.5 |
+| typography              | 7.2 | 7.0 | 7.4 | 7.6 | 8.0 | 7.8 | 7.7 | 7.9 | 7.8 |
+| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 | 7.3 | 7.4 | 7.4 | 7.4 | 7.4 |
+| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 | 7.7 | 7.6 | 7.6 | 7.3 | 7.4 |
+| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 | 7.8 | 7.8 | 7.6 | 7.6 | 7.9 |
+| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 | 7.2 | 7.5 | 7.2 | 7.3 | 7.2 |
+| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 | 7.4 | 7.2 | 7.5 | 7.4 | 7.2 |
+| originality personality | 7.4 | 7.4 | 7.5 | 7.4 | 7.8 | 7.7 | 7.7 | 7.3 | 7.6 |
 
 ### Round 1
 
@@ -181,8 +182,24 @@ Notes:
 - Opus on claudeC, GPT on codex, Gemini on antigravity (reported gemini-4-neon-high). All judges left the checkout clean.
 - Plateau: rounds 5-7 moved 0.00, -0.06 and -0.10. The judge-driven climb stops here; remaining consensus asks need new assets or Orlan's copy.
 
+### Round 8
+
+Consensus fixes:
+
+- Owner ask, not a judge fix: /work gets a Watch demos button and a gallery lightbox that plays videos. The backdrop and shell fade and blur in, only the media scales (0.97 to 1), the counter rolls vertically, and Esc, arrow keys, a focus trap and focus return all work.
+- Owner ask: the header nav pill glides between pages with a view transition, and the selected /notes tag glides with a Motion layoutId spring. Both respect reduced motion.
+- Owner ask: /notes gets a List | Grid (masonry) toggle. List is the default; the choice persists in localStorage, and an inline head script sets data-notes-view before paint, so the layout never flashes.
+
+Notes:
+
+- Round 8 ships only Orlan's three owner asks. The judges saw the same frozen brief and were not told about the asks.
+- Captures run with reduced motion, so the judges see the toggle and the Watch demos button but none of the motion.
+- Opus on claudeC, GPT on codex, Gemini on antigravity (reported gemini-4-neon-high). All judges left the checkout clean.
+- Stop: consensus 7.47 equals round 7. Rounds 5-8 moved 0.00, -0.06, -0.10 and 0.00, and the remaining consensus asks need Orlan's copy or new assets.
+
 ### Backlog (non-consensus or human-only)
 
+- /work: drop the outer card around Spaceduck and give the project its own header, so 'Work' and 'Spaceduck' stop competing (Opus, Gemini; the next code-only candidate).
 - Replace or tone down the pastel wash with flat near-white (Opus only; GPT and Gemini credit the wash as personality).
 - Add prose context to note pages like /notes/choice (Opus; needs Orlan's copy).
 - /work case-study captions: problem, role, outcome (all judges; needs Orlan's copy).
@@ -194,10 +211,12 @@ Notes:
 - /work: remove the stray 11/23/21 badges and neon glows baked into the Spaceduck screens (Gemini; asset change).
 - Add previous/next note links on note pages (Gemini).
 - Reconcile hero social links (GitHub, LinkedIn, Email) with footer links (Twitter, GitHub) (Gemini; Orlan's call).
-- Pin the footer near the bottom on short pages like /notes/choice (Opus).
 - /work Design system icon tile: re-export icons.webp with lighter strokes (Gemini, Opus; asset).
 - Unify page canvas colour between / and /work vs /notes (Gemini only; not verified).
 - Pick a Money Manager poster frame that doesn't cut through a form row (GPT; asset).
+- Raise the selected fill and label contrast of the List | Grid switch (GPT).
+- Taller /notes tag pills on mobile, about 36px touch height (Gemini).
+- Mobile code: wrap vs scroll has no stable consensus. GPT and Gemini have each flipped between rounds; round 7 went back to scroll after all three marked the wrap down.
 
 <!-- rounds:end -->
 
