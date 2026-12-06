@@ -23,6 +23,7 @@ import styles from "./DailyCalendar.module.css";
 const Months = monthSchema.options;
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const NAVIGATION_OFFSET = 100;
+const labelStyles = "tracking-[0.08em] [font-variant-caps:all-small-caps]";
 
 function toMonth(date: Date) {
   return Months[date.getMonth()];
@@ -104,6 +105,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
       };
     }
   );
+  const entries = days.filter((day) => day.isInCurrentMonth);
   const isThisMonth = todayKey?.startsWith(format(monthDate, "yyyy-MM"));
 
   const x = useMotionValue(0);
@@ -136,50 +138,49 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
 
   return (
     <>
-      <header className="flex w-full flex-col gap-1">
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-olive-11 text-sm tracking-[0.14em] uppercase md:text-base">
-            {format(monthDate, "MMMM y")}
-          </p>
-
-          <nav aria-label="Months" className="flex items-center text-lg">
-            {todayKey && !isThisMonth ? (
-              <Link
-                className={cn(
-                  buttonStyles,
-                  "tracking-[0.08em] [font-variant-caps:all-small-caps]"
-                )}
-                href={`/${toMonth(new Date())}`}
-                title="Go to this month"
-              >
-                Today
-              </Link>
-            ) : null}
-            <Link
-              aria-label={`Previous month, ${format(previousDate, "MMMM")}`}
-              className={cn(buttonStyles, "px-0")}
-              href={`/${toMonth(previousDate)}`}
-              title={format(previousDate, "MMMM")}
-            >
-              <ChevronLeftIcon className="size-5" />
-            </Link>
-            <Link
-              aria-label={`Next month, ${format(nextDate, "MMMM")}`}
-              className={cn(buttonStyles, "px-0")}
-              href={`/${toMonth(nextDate)}`}
-              title={format(nextDate, "MMMM")}
-            >
-              <ChevronRightIcon className="size-5" />
-            </Link>
-          </nav>
-        </div>
-
+      <header className="flex flex-col items-center text-center">
+        <p className="text-olive-12 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
+          {format(monthDate, "MMMM y")}
+        </p>
         <motion.h1
-          className="text-olive-12 text-[2rem] leading-tight font-medium md:text-[2.75rem]"
+          className="text-olive-12 mt-1 text-4xl leading-tight font-medium text-balance md:text-5xl"
           style={{ opacity }}
         >
           {monthSubjectsMap[month]}
         </motion.h1>
+
+        <nav
+          aria-label="Months"
+          className="mt-3 flex items-center text-base sm:mt-4 sm:text-lg"
+        >
+          <Link
+            aria-label={`Previous month, ${format(previousDate, "MMMM")}`}
+            className={cn(buttonStyles, "pl-0.5")}
+            href={`/${toMonth(previousDate)}`}
+            title={format(previousDate, "MMMM")}
+          >
+            <ChevronLeftIcon className="size-4" />
+            <span className={labelStyles}>{format(previousDate, "MMM")}</span>
+          </Link>
+          {todayKey && !isThisMonth ? (
+            <Link
+              className={cn(buttonStyles, labelStyles)}
+              href={`/${toMonth(new Date())}`}
+              title="Go to this month"
+            >
+              Today
+            </Link>
+          ) : null}
+          <Link
+            aria-label={`Next month, ${format(nextDate, "MMMM")}`}
+            className={cn(buttonStyles, "flex-row-reverse pr-0.5")}
+            href={`/${toMonth(nextDate)}`}
+            title={format(nextDate, "MMMM")}
+          >
+            <ChevronRightIcon className="size-4" />
+            <span className={labelStyles}>{format(nextDate, "MMM")}</span>
+          </Link>
+        </nav>
       </header>
 
       <motion.div
@@ -210,16 +211,19 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
         </div>
       </motion.div>
 
-      <ol
-        aria-label={`${format(monthDate, "MMMM")} entries`}
-        className="w-full list-none p-0 md:hidden"
-      >
-        {days
-          .filter((day) => day.isInCurrentMonth)
-          .map((day) => (
+      <section aria-labelledby="entries" className="w-full md:hidden">
+        <h2
+          className="text-olive-11 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]"
+          id="entries"
+        >
+          All {entries.length} entries
+        </h2>
+        <ol className="list-none p-0">
+          {entries.map((day) => (
             <DayRow day={day} key={day.href} />
           ))}
-      </ol>
+        </ol>
+      </section>
     </>
   );
 }
@@ -236,11 +240,9 @@ function DayCell({ day }: { day: Day }) {
       aria-label={day.label}
       className={cn(
         styles.day,
-        "hover:bg-olive-3 focus-visible:outline-olive-8 relative flex h-13 flex-col items-center justify-center gap-0.5 transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
-        "md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:p-2.5",
-        // Overlapping borders on in-month cells only, so the month reads as one block.
-        day.isInCurrentMonth &&
-          "md:border-olive-5 md:-mt-px md:-ml-px md:border",
+        "group focus-visible:outline-olive-8 relative flex h-14 flex-col items-center justify-center transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
+        // Overlapping borders on every cell, so the grid reads as one rectangle.
+        "md:border-olive-5 md:hover:bg-olive-3 md:-mt-px md:-ml-px md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:border md:p-2.5",
         day.isToday && "md:bg-olive-2"
       )}
       href={day.href}
@@ -250,9 +252,13 @@ function DayCell({ day }: { day: Day }) {
       <span className="flex items-center gap-1.5">
         <span
           className={cn(
-            "grid size-7 place-items-center rounded-full text-base leading-none tabular-nums md:-ml-1.5 md:font-medium",
-            day.isInCurrentMonth ? "text-olive-12" : "text-olive-9",
-            day.isToday && "bg-olive-12 text-olive-1"
+            "grid size-8 place-items-center rounded-full text-base leading-none tabular-nums transition-colors md:-ml-1.5 md:size-7 md:font-medium",
+            day.isInCurrentMonth ? "text-olive-12" : "text-olive-8",
+            // A soft disc makes each mobile day read as a button.
+            day.isInCurrentMonth &&
+              !day.isToday &&
+              "max-md:bg-olive-3 max-md:group-hover:bg-olive-4 max-md:group-active:bg-olive-5",
+            day.isToday && "bg-accent text-olive-1"
           )}
         >
           {format(day.date, "d")}

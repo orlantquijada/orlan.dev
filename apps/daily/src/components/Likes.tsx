@@ -30,7 +30,9 @@ export function Likes() {
         initial={{ opacity: 0 }}
         key={month}
       >
-        <h2 className="text-olive-11 text-xl font-bold md:text-2xl">Liked</h2>
+        <h2 className="text-olive-11 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
+          Liked
+        </h2>
 
         <ol className="list-none p-0">
           {sortedLikes.map((like) => (
