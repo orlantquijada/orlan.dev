@@ -1,0 +1,884 @@
+{
+  "project": "daily",
+  "schema_version": 1,
+  "method": {
+    "name": "design council (hill climbing)",
+    "source": "Theo, 'Agents Sucked At UI (Until Today)' (youtube xq0eB8vxeqk); github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md",
+    "rules": [
+      "3 read-only judges, one strong model per provider, high reasoning",
+      "subject judged side by side with reference screenshots; references scored for calibration",
+      "no target score is ever shown to judges",
+      "one full review pass = one round; append each round to `rounds`"
+    ],
+    "viewports": {
+      "desktop": [1440, 900],
+      "mobile": [390, 844]
+    }
+  },
+  "rubric": [
+    "visual_hierarchy",
+    "typography",
+    "spacing_layout_rhythm",
+    "color_contrast",
+    "components_consistency",
+    "polish_detail",
+    "mobile_responsive",
+    "originality_personality",
+    "overall"
+  ],
+  "references": [
+    {
+      "name": "Bible App \u2014 Verse of the Day",
+      "urls": ["https://www.bible.com/verse-of-the-day"],
+      "why_chosen": "Closest product analog: one dated passage per day, a share action, and a 'read more' CTA, in clean app chrome on desktop and mobile."
+    },
+    {
+      "name": "Poetry Foundation \u2014 Poem of the Day",
+      "urls": [
+        "https://www.poetryfoundation.org/poems/poem-of-the-day",
+        "https://www.poetryfoundation.org/poems/43199/color-56d221e6ec8fc"
+      ],
+      "why_chosen": "Editorial daily-text page and a single-entry page. Shows title/byline hierarchy, line rhythm, and a share button on a literary serif page."
+    },
+    {
+      "name": "Read Something Wonderful",
+      "urls": ["https://www.readsomethingwonderful.com"],
+      "why_chosen": "One featured reading at a time with an archive list rail and per-entry color theming. The reading is chosen at random each load, so desktop and mobile show different entries. Inner pages scroll in a container, so -full equals the viewport."
+    },
+    {
+      "name": "Merriam-Webster \u2014 Word of the Day",
+      "urls": [
+        "https://www.merriam-webster.com/word-of-the-day",
+        "https://www.merriam-webster.com/word-of-the-day/calendar"
+      ],
+      "why_chosen": "Canonical calendar-of-days archive (month tabs plus a grid of dated entries) and a daily entry page. Use it for the calendar and date-navigation pattern only. Ignore the ads and chrome."
+    },
+    {
+      "name": "Standard Ebooks \u2014 Meditations (Marcus Aurelius)",
+      "urls": [
+        "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long",
+        "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long/text/book-1"
+      ],
+      "why_chosen": "Same subject matter (Stoic text) set with excellent book typography: measure, hyphenation, indent-not-gap paragraphs, small caps. A ceiling reference for the reading column."
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "label": "baseline",
+      "date": "2026-12-06",
+      "commit_sha": "67c1cd5",
+      "subject_build": "local production build of this commit (light theme, animations disabled)",
+      "brief": "judge-brief.md",
+      "judges": [
+        {
+          "id": "opus",
+          "label": "Claude Opus 5.5",
+          "provider": "claudeC",
+          "model": "claude-opus-5-5",
+          "options": {
+            "effort": "high"
+          },
+          "executed_model": "claude-opus-5-5",
+          "status": "scored"
+        },
+        {
+          "id": "gpt",
+          "label": "GPT-6.2 Sol",
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "options": {
+            "reasoningEffort": "high"
+          },
+          "executed_model": "gpt-6.2-sol",
+          "status": "scored"
+        },
+        {
+          "id": "gemini",
+          "label": "Gemini 4 Neon",
+          "provider": "antigravity",
+          "model": "gemini-4-neon",
+          "options": {
+            "thought_level": "high"
+          },
+          "executed_model": "gemini-4-neon-high",
+          "status": "scored"
+        }
+      ],
+      "scores": {
+        "opus": {
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 6.0,
+              "typography": 7.3,
+              "spacing_layout_rhythm": 6.6,
+              "color_contrast": 6.2,
+              "components_consistency": 5.9,
+              "polish_detail": 5.7,
+              "mobile_responsive": 6.7,
+              "originality_personality": 6.0
+            },
+            "overall": 6.3,
+            "rationale": {
+              "visual_hierarchy": "On the entry page the reading order is clear (date, title, epigraph, body). But the title is only a little larger than the 19px body. The epigraph uses the same size, weight and color as the body, so the page reads as one even grey block. The calendar has no focal point at all.",
+              "typography": "A well-chosen Garamond-style serif, a ~70-75 character measure, generous leading, a true drop cap and indented paragraphs with no gap between them all come close to Standard Ebooks. The score drops for straight apostrophes in the epigraphs next to curly ones in the body, an undersized title, and no hyphenation in the ragged-right column.",
+              "spacing_layout_rhythm": "The centered reading column has calm, even vertical rhythm. But the desktop action rail floats at mid-height, with nothing lining it up to the text. The calendar uses 88x100px empty cells that leave about a third of the viewport blank. The weekday labels sit off the cell padding, so they don't line up with the date numbers.",
+              "color_contrast": "Near-black on white reads very well. But the palette has no accent at all, the reset/prev/next controls and the date eyebrow are faint grey, and the calendar grid lines nearly disappear.",
+              "components_consistency": "The line icons share one style. But the pages share no nav or header. The entry page uses a vertical icon rail and the archive uses a separate tiny icon group. The filled grey heart beside outline icons gives mixed signals.",
+              "polish_detail": "Visible rough edges: the straight and curly quote mix, a filled heart with an unclear state, uneven gaps in the icon rail, and calendar cells with no titles, no today marker and no read or favorite state. Next to the references, the pages look unfinished.",
+              "mobile_responsive": "The 390px reading view is good: a 16px gutter, comfortable size and leading, and a drop cap that scales well. The mobile calendar adapts cleanly to a compact grid. But the like/link/back/more actions are missing from the mobile entry page, so a reader there has no navigation and no share option.",
+              "originality_personality": "The restraint (a book-like column, a Meditations epigraph, an italic monthly theme) shows a quiet point of view. But with no mark, no color and no layout gesture, it reads closer to a clean template than to a product with an identity."
+            },
+            "strengths": [
+              "Strong book typography in the reading column: serif, measure, leading, drop cap, indented paragraphs",
+              "Calm, distraction-free entry page with no ads or chrome",
+              "Epigraph with a right-aligned source citation adds Stoic context",
+              "Monthly theme subtitle on the calendar gives the archive a voice",
+              "Clean, readable mobile entry layout with a correct 16px gutter"
+            ],
+            "weaknesses": [
+              {
+                "issue": "Calendar cells show only day numbers: no entry titles, no today marker, no read or favorite state, so the archive doesn't work as an archive and days don't look clickable",
+                "where": "/september, desktop and mobile",
+                "severity": "high"
+              },
+              {
+                "issue": "Entry actions (like, copy link, back, more) don't appear at all; the page has no path to the archive or to the previous or next day",
+                "where": "/ and /september/21, mobile",
+                "severity": "high"
+              },
+              {
+                "issue": "Weak type scale: the title is barely larger than the body, and the epigraph looks the same as the body text",
+                "where": "/ and /september/21, desktop and mobile",
+                "severity": "medium"
+              },
+              {
+                "issue": "Straight apostrophes in the epigraph quotes next to curly apostrophes in the body",
+                "where": "/ and /september/21, all viewports",
+                "severity": "medium"
+              },
+              {
+                "issue": "The action rail floats at mid-viewport, lined up with nothing in the text column, with uneven gaps and a filled grey heart that reads as both active and disabled",
+                "where": "/ and /september/21, desktop",
+                "severity": "medium"
+              },
+              {
+                "issue": "Large empty grid cells and a blank lower third make the month view look like a placeholder date picker",
+                "where": "/september, desktop",
+                "severity": "medium"
+              },
+              {
+                "issue": "No site identity, header or shared nav; the pages share no common chrome",
+                "where": "all pages, all viewports",
+                "severity": "low"
+              },
+              {
+                "issue": "The calendar's reset/prev/next controls are tiny and very low contrast",
+                "where": "/september, desktop and mobile",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Put each day's entry title (a truncated serif line) in its calendar cell. Mark today with a filled or outlined state, and mark favorited or read days with a small dot, so the month view reads as an archive the way M-W's calendar does.",
+              "Show the entry actions on mobile: a sticky bottom bar or an inline row under the attribution with like, copy link, back to month and previous/next day.",
+              "Make the entry hierarchy clear: raise the title to ~32-36px desktop and ~28px mobile, style the date as a small-caps eyebrow, and set the epigraph in italic or a slightly smaller indented block with a muted color.",
+              "Run smart-quote normalization over the content (straight to curly apostrophes and quotes), and turn on `hyphens: auto` for the body column.",
+              "Add one quiet accent color, for example a deep ink red on the drop cap, the today marker and the active heart. Pin the desktop action rail to the top of the text column with even spacing."
+            ]
+          },
+          "references": {
+            "bible-votd": {
+              "scores": {
+                "visual_hierarchy": 7.6,
+                "typography": 6.4,
+                "spacing_layout_rhythm": 7.2,
+                "color_contrast": 7.5,
+                "components_consistency": 8.2,
+                "polish_detail": 8.0,
+                "mobile_responsive": 7.6,
+                "originality_personality": 6.0
+              },
+              "overall": 7.3
+            },
+            "poetry-foundation": {
+              "scores": {
+                "visual_hierarchy": 7.6,
+                "typography": 7.4,
+                "spacing_layout_rhythm": 7.2,
+                "color_contrast": 7.6,
+                "components_consistency": 7.8,
+                "polish_detail": 7.4,
+                "mobile_responsive": 8.0,
+                "originality_personality": 7.4
+              },
+              "overall": 7.5
+            },
+            "read-something-wonderful": {
+              "scores": {
+                "visual_hierarchy": 7.6,
+                "typography": 6.8,
+                "spacing_layout_rhythm": 7.6,
+                "color_contrast": 7.8,
+                "components_consistency": 7.6,
+                "polish_detail": 8.0,
+                "mobile_responsive": 7.0,
+                "originality_personality": 9.0
+              },
+              "overall": 7.8
+            },
+            "merriam-webster": {
+              "scores": {
+                "visual_hierarchy": 7.0,
+                "typography": 7.4,
+                "spacing_layout_rhythm": 6.0,
+                "color_contrast": 6.6,
+                "components_consistency": 7.6,
+                "polish_detail": 5.4,
+                "mobile_responsive": 5.4,
+                "originality_personality": 6.4
+              },
+              "overall": 6.3
+            },
+            "standard-ebooks": {
+              "scores": {
+                "visual_hierarchy": 7.4,
+                "typography": 9.0,
+                "spacing_layout_rhythm": 7.6,
+                "color_contrast": 7.0,
+                "components_consistency": 7.4,
+                "polish_detail": 7.4,
+                "mobile_responsive": 7.0,
+                "originality_personality": 8.0
+              },
+              "overall": 7.8
+            }
+          },
+          "calibration_note": "The subject's reading column is close to Standard Ebooks on typography and cleaner than every other reference. But its thin chrome, missing mobile actions and content-free calendar put it below Bible App, Poetry Foundation, Read Something Wonderful and Standard Ebooks. It lands near Merriam-Webster, whose score suffers from ads rather than missing design."
+        },
+        "gpt": {
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 8.0,
+              "typography": 9.0,
+              "spacing_layout_rhythm": 8.0,
+              "color_contrast": 7.4,
+              "components_consistency": 6.8,
+              "polish_detail": 7.2,
+              "mobile_responsive": 7.0,
+              "originality_personality": 8.2
+            },
+            "overall": 7.7,
+            "rationale": {
+              "visual_hierarchy": "The date, title, epigraph and meditation form a clear reading sequence, while the archive gives its month label and theme nearly equal emphasis.",
+              "typography": "The serif face, comfortable line length, steady leading, indented paragraphs and carefully set drop caps give both entries the rhythm of a printed page.",
+              "spacing_layout_rhythm": "The desktop reading column and seven-column calendar are well aligned, though the gap before the meditation feels generous on mobile and the tall desktop calendar cells contain only a date.",
+              "color_contrast": "Dark prose on off-white is easy to read, while pale gray action icons, calendar arrows and neighboring-month numerals are easy to miss.",
+              "components_consistency": "Today and the dated entry share the same typography and desktop action rail, but neither mobile entry shows a visible counterpart and the archive uses a separate cluster of unlabeled arrows.",
+              "polish_detail": "The drop caps and right-aligned citations are carefully placed, while the detached desktop action rail and faint calendar controls feel less finished.",
+              "mobile_responsive": "The prose reflows comfortably and the calendar keeps all seven columns legible at 390 px, but neither full-page reading capture shows a visible action or archive link.",
+              "originality_personality": "The printed-page treatment and themed months suit a daily Stoic reading ritual, though the theme has little visual presence beyond the archive header."
+            },
+            "strengths": [
+              "The meditation appears immediately, with no promotional content competing for attention.",
+              "The epigraph, attribution and drop cap create a distinct transition into the reflection.",
+              "The mobile archive fits a full month at a glance."
+            ],
+            "weaknesses": [
+              {
+                "issue": "The full-page mobile captures show no visible archive, sharing or like controls, leaving readers without an obvious next action.",
+                "where": "/ and /september/21, mobile 390 px",
+                "severity": "high"
+              },
+              {
+                "issue": "The three unlabeled calendar icons are faint, and the curved arrow gives little indication of its destination.",
+                "where": "/september, desktop 1440 px and mobile 390 px",
+                "severity": "medium"
+              },
+              {
+                "issue": "The calendar contains only dates, so readers browsing for a topic have no clue which meditation a date opens.",
+                "where": "/september, desktop 1440 px and mobile 390 px",
+                "severity": "medium"
+              },
+              {
+                "issue": "The action rail starts well below the epigraph and extends toward the bottom edge, making it easy to overlook.",
+                "where": "/ and /september/21, desktop 1440 px",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Give both reading pages a visible Calendar link on mobile and put Like and Share in a compact row after the meditation.",
+              "Increase contrast on the calendar controls and label the curved arrow with its destination.",
+              "Use a compact list of dates and titles beneath the calendar to help readers choose a meditation by topic.",
+              "On desktop, group the reading actions beside the start of the meditation so they are easier to find."
+            ]
+          },
+          "references": {
+            "bible-votd": {
+              "scores": {
+                "visual_hierarchy": 8.8,
+                "typography": 7.8,
+                "spacing_layout_rhythm": 8.1,
+                "color_contrast": 8.6,
+                "components_consistency": 8.8,
+                "polish_detail": 8.4,
+                "mobile_responsive": 8.2,
+                "originality_personality": 7.9
+              },
+              "overall": 8.4
+            },
+            "poetry-foundation": {
+              "scores": {
+                "visual_hierarchy": 8.6,
+                "typography": 9.3,
+                "spacing_layout_rhythm": 8.9,
+                "color_contrast": 9.1,
+                "components_consistency": 8.8,
+                "polish_detail": 8.9,
+                "mobile_responsive": 8.8,
+                "originality_personality": 9.0
+              },
+              "overall": 8.9
+            },
+            "read-something-wonderful": {
+              "scores": {
+                "visual_hierarchy": 8.4,
+                "typography": 7.4,
+                "spacing_layout_rhythm": 8.0,
+                "color_contrast": 7.2,
+                "components_consistency": 7.7,
+                "polish_detail": 8.4,
+                "mobile_responsive": 6.7,
+                "originality_personality": 9.4
+              },
+              "overall": 7.9
+            },
+            "merriam-webster": {
+              "scores": {
+                "visual_hierarchy": 8.7,
+                "typography": 8.5,
+                "spacing_layout_rhythm": 8.0,
+                "color_contrast": 8.6,
+                "components_consistency": 8.6,
+                "polish_detail": 8.1,
+                "mobile_responsive": 7.6,
+                "originality_personality": 8.0
+              },
+              "overall": 8.3
+            },
+            "standard-ebooks": {
+              "scores": {
+                "visual_hierarchy": 8.4,
+                "typography": 9.6,
+                "spacing_layout_rhythm": 8.6,
+                "color_contrast": 9.0,
+                "components_consistency": 7.9,
+                "polish_detail": 8.3,
+                "mobile_responsive": 7.7,
+                "originality_personality": 8.8
+              },
+              "overall": 8.6
+            }
+          },
+          "calibration_note": "Daily comes close to Standard Ebooks in the quality of its reading column and gets readers to the text sooner than most of the panel. Poetry Foundation and the Bible App make reading actions easier to find, while Merriam-Webster's labeled month shortcuts and named entries make its archive easier to browse."
+        },
+        "gemini": {
+          "executed_model": "gemini-4-neon-high",
+          "subject": {
+            "scores": {
+              "visual_hierarchy": 5.5,
+              "typography": 6.8,
+              "spacing_layout_rhythm": 5.8,
+              "color_contrast": 6.2,
+              "components_consistency": 4.5,
+              "polish_detail": 5.0,
+              "mobile_responsive": 4.2,
+              "originality_personality": 5.4
+            },
+            "overall": 5.3,
+            "rationale": {
+              "visual_hierarchy": "Entry pages follow a calm top-to-bottom reading flow, but weak title-to-body scale, an undifferentiated epigraph quote, and empty day-number calendar cells leave both entry and archive hierarchy flat.",
+              "typography": "The classical book serif, comfortable measure, generous leading, first-line paragraph indents, and drop caps make the body prose pleasant to read, though the heading scale is timid and the quote lacks typographic separation from the commentary.",
+              "spacing_layout_rhythm": "Prose margins and paragraph rhythm feel poised, but the floating desktop icon rail sits detached beside the second paragraph, desktop calendar cells are roughly 90% empty void, and mobile /september leaves the lower half of the screen blank.",
+              "color_contrast": "Body ink on the light background is crisp and effortless to read, yet the stark achromatic palette lacks warm paper tone or accent color, while the floating icons and out-of-month calendar dates are overly faint.",
+              "components_consistency": "There is no shared header or navigation chrome across pages, the desktop rail mixes a solid filled heart with thin outline icons, mobile drops entry controls altogether, and /september switches grid styles between desktop and mobile.",
+              "polish_detail": "Thoughtful touches like smart punctuation, drop caps, and the italic monthly theme are undercut by cryptic unlabelled icons, no visible today or active-date indicator, and weekday headers slightly offset from padded cell numbers.",
+              "mobile_responsive": "Prose reads comfortably at 390px, but hiding the entire navigation and action rail traps mobile readers on entry pages with zero wayfinding, while /september crowds the month title and theme beside tiny right-aligned icons.",
+              "originality_personality": "The quiet Stoic chapbook direction is conceptually fitting, but without a masthead, warm paper materiality, or editorial framing it reads closer to an unstyled prototype than a finished literary publication."
+            },
+            "strengths": [
+              "Calm, distraction-free reading column with comfortable line length and generous leading",
+              "Tasteful bookish serif body typography with proper curly quotes, em-dashes, first-line indents, and drop caps",
+              "Monthly theme subtitle ('Fortitude and Resilience') adds meaningful editorial framing to the archive view",
+              "Clean, uncluttered prose legibility on 390px mobile entry pages"
+            ],
+            "weaknesses": [
+              {
+                "issue": "All navigation and entry actions (calendar/back, favorite, copy link, menu) disappear completely, stranding readers on a dead-end text page with no way to browse other days",
+                "where": "/ and /september/21 (mobile 390px)",
+                "severity": "high"
+              },
+              {
+                "issue": "Calendar cells display only tiny bare day numbers in huge empty boxes with no entry titles, excerpts, or today/read indicators, making the archive unusable for browsing",
+                "where": "/september (desktop 1440px and mobile 390px)",
+                "severity": "high"
+              },
+              {
+                "issue": "Floating left icon rail sits unanchored beside the lower body text with low-contrast, unlabelled, ambiguous icons (a solid filled heart mixed with outline icons, a bare back arrow with no forward counterpart, and an ellipsis)",
+                "where": "/ and /september/21 (desktop 1440px)",
+                "severity": "high"
+              },
+              {
+                "issue": "No persistent site identity, masthead, today indicator, or previous/next day navigation, making / (today) and /september/21 visually indistinguishable in context",
+                "where": "/, /september/21, and /september (desktop 1440px and mobile 390px)",
+                "severity": "high"
+              },
+              {
+                "issue": "Epigraph quote uses the same size, weight, roman style, and column width as body commentary, and the entry heading barely scales above body text (wrapping to an orphan word 'Control' on mobile)",
+                "where": "/ and /september/21 (desktop 1440px and mobile 390px)",
+                "severity": "medium"
+              },
+              {
+                "issue": "Archive header crowds 'Sep 2026' against 'Fortitude and Resilience' next to cramped icon tap targets, while the bottom half of the viewport is empty whitespace",
+                "where": "/september (mobile 390px)",
+                "severity": "medium"
+              },
+              {
+                "issue": "Out-of-month dates have very low contrast, weekday headers align to cell borders rather than cell numbers, and the calendar grid switches layout style entirely between desktop and mobile",
+                "where": "/september (desktop 1440px and mobile 390px)",
+                "severity": "medium"
+              },
+              {
+                "issue": "Stark neutral monochrome surface and wide diagonal gap beside the 'W' drop cap reduce editorial warmth and typographic finish",
+                "where": "/ and /september/21 (desktop 1440px and mobile 390px)",
+                "severity": "low"
+              }
+            ],
+            "top_fixes": [
+              "Add a minimal, consistent top navigation bar (and mobile-accessible action bar) across all pages with a subtle site wordmark/home link, a clear link to the month archive, and Today vs. archive context so mobile readers are never stranded.",
+              "Populate /september calendar cells with each day's short entry title (or switch mobile to a scannable dated list of titles below a compact calendar/month picker), highlight today's date, and add direct month switching.",
+              "Replace the detached left icon rail on entry pages with an anchored, labelled action and reading-navigation bar (previous/next day links, share/copy with clear icon+label or tooltip, and consistent stroke-weight favorite icon) that persists cleanly on both desktop and 390px mobile.",
+              "Strengthen entry typographic hierarchy by increasing title display scale (with balanced line-wrapping), styling the date/month as small-caps metadata linked to the archive, and visually distinguishing the Stoic epigraph (italicized or inset with a subtle vertical rule and muted tone).",
+              "Introduce warm paper-stone surface tones, one restrained editorial accent color for active/today states and interactive affordances, and raise contrast on muted icons and out-of-month calendar dates."
+            ]
+          },
+          "references": {
+            "bible-votd": {
+              "scores": {
+                "visual_hierarchy": 8.2,
+                "typography": 7.5,
+                "spacing_layout_rhythm": 8.0,
+                "color_contrast": 8.3,
+                "components_consistency": 8.7,
+                "polish_detail": 8.2,
+                "mobile_responsive": 8.6,
+                "originality_personality": 7.2
+              },
+              "overall": 8.1
+            },
+            "poetry-foundation": {
+              "scores": {
+                "visual_hierarchy": 8.8,
+                "typography": 9.1,
+                "spacing_layout_rhythm": 8.6,
+                "color_contrast": 8.9,
+                "components_consistency": 8.6,
+                "polish_detail": 8.5,
+                "mobile_responsive": 8.7,
+                "originality_personality": 8.9
+              },
+              "overall": 8.8
+            },
+            "read-something-wonderful": {
+              "scores": {
+                "visual_hierarchy": 8.0,
+                "typography": 7.4,
+                "spacing_layout_rhythm": 8.1,
+                "color_contrast": 7.6,
+                "components_consistency": 7.8,
+                "polish_detail": 8.2,
+                "mobile_responsive": 6.2,
+                "originality_personality": 9.2
+              },
+              "overall": 7.9
+            },
+            "merriam-webster": {
+              "scores": {
+                "visual_hierarchy": 7.6,
+                "typography": 7.7,
+                "spacing_layout_rhythm": 6.8,
+                "color_contrast": 7.8,
+                "components_consistency": 7.5,
+                "polish_detail": 6.4,
+                "mobile_responsive": 6.3,
+                "originality_personality": 7.0
+              },
+              "overall": 7.1
+            },
+            "standard-ebooks": {
+              "scores": {
+                "visual_hierarchy": 8.3,
+                "typography": 9.2,
+                "spacing_layout_rhythm": 8.4,
+                "color_contrast": 8.6,
+                "components_consistency": 7.7,
+                "polish_detail": 8.1,
+                "mobile_responsive": 7.4,
+                "originality_personality": 8.8
+              },
+              "overall": 8.4
+            }
+          },
+          "calibration_note": "The subject's prose column nods toward Standard Ebooks' calm bookish restraint, but trails the entire reference panel (7.1-8.8) because it lacks Poetry Foundation's typographic scale and editorial identity, Bible App's reliable cross-viewport navigation, and Merriam-Webster's content-bearing archive cells. Restoring mobile wayfinding, putting entry titles into the calendar, and sharpening title/quote hierarchy would quickly lift it from an early prototype into the upper tier of the panel."
+        }
+      },
+      "consensus": {
+        "subject": {
+          "visual_hierarchy": {
+            "mean": 6.5,
+            "median": 6.0,
+            "n": 3
+          },
+          "typography": {
+            "mean": 7.7,
+            "median": 7.3,
+            "n": 3
+          },
+          "spacing_layout_rhythm": {
+            "mean": 6.8,
+            "median": 6.6,
+            "n": 3
+          },
+          "color_contrast": {
+            "mean": 6.6,
+            "median": 6.2,
+            "n": 3
+          },
+          "components_consistency": {
+            "mean": 5.73,
+            "median": 5.9,
+            "n": 3
+          },
+          "polish_detail": {
+            "mean": 5.97,
+            "median": 5.7,
+            "n": 3
+          },
+          "mobile_responsive": {
+            "mean": 5.97,
+            "median": 6.7,
+            "n": 3
+          },
+          "originality_personality": {
+            "mean": 6.53,
+            "median": 6.0,
+            "n": 3
+          },
+          "overall": {
+            "mean": 6.43,
+            "median": 6.3,
+            "n": 3
+          }
+        },
+        "references": {
+          "bible-votd": {
+            "visual_hierarchy": {
+              "mean": 8.2,
+              "median": 8.2,
+              "n": 3
+            },
+            "typography": {
+              "mean": 7.23,
+              "median": 7.5,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 7.77,
+              "median": 8.0,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.13,
+              "median": 8.3,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.57,
+              "median": 8.7,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.2,
+              "median": 8.2,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.13,
+              "median": 8.2,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 7.03,
+              "median": 7.2,
+              "n": 3
+            },
+            "overall": {
+              "mean": 7.93,
+              "median": 8.1,
+              "n": 3
+            }
+          },
+          "merriam-webster": {
+            "visual_hierarchy": {
+              "mean": 7.77,
+              "median": 7.6,
+              "n": 3
+            },
+            "typography": {
+              "mean": 7.87,
+              "median": 7.7,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 6.93,
+              "median": 6.8,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 7.67,
+              "median": 7.8,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 7.9,
+              "median": 7.6,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 6.63,
+              "median": 6.4,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 6.43,
+              "median": 6.3,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 7.13,
+              "median": 7.0,
+              "n": 3
+            },
+            "overall": {
+              "mean": 7.23,
+              "median": 7.1,
+              "n": 3
+            }
+          },
+          "poetry-foundation": {
+            "visual_hierarchy": {
+              "mean": 8.33,
+              "median": 8.6,
+              "n": 3
+            },
+            "typography": {
+              "mean": 8.6,
+              "median": 9.1,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.23,
+              "median": 8.6,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.53,
+              "median": 8.9,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 8.4,
+              "median": 8.6,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.27,
+              "median": 8.5,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 8.5,
+              "median": 8.7,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.43,
+              "median": 8.9,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.4,
+              "median": 8.8,
+              "n": 3
+            }
+          },
+          "read-something-wonderful": {
+            "visual_hierarchy": {
+              "mean": 8.0,
+              "median": 8.0,
+              "n": 3
+            },
+            "typography": {
+              "mean": 7.2,
+              "median": 7.4,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 7.9,
+              "median": 8.0,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 7.53,
+              "median": 7.6,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 7.7,
+              "median": 7.7,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 8.2,
+              "median": 8.2,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 6.63,
+              "median": 6.7,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 9.2,
+              "median": 9.2,
+              "n": 3
+            },
+            "overall": {
+              "mean": 7.87,
+              "median": 7.9,
+              "n": 3
+            }
+          },
+          "standard-ebooks": {
+            "visual_hierarchy": {
+              "mean": 8.03,
+              "median": 8.3,
+              "n": 3
+            },
+            "typography": {
+              "mean": 9.27,
+              "median": 9.2,
+              "n": 3
+            },
+            "spacing_layout_rhythm": {
+              "mean": 8.2,
+              "median": 8.4,
+              "n": 3
+            },
+            "color_contrast": {
+              "mean": 8.2,
+              "median": 8.6,
+              "n": 3
+            },
+            "components_consistency": {
+              "mean": 7.67,
+              "median": 7.7,
+              "n": 3
+            },
+            "polish_detail": {
+              "mean": 7.93,
+              "median": 8.1,
+              "n": 3
+            },
+            "mobile_responsive": {
+              "mean": 7.37,
+              "median": 7.4,
+              "n": 3
+            },
+            "originality_personality": {
+              "mean": 8.53,
+              "median": 8.8,
+              "n": 3
+            },
+            "overall": {
+              "mean": 8.27,
+              "median": 8.4,
+              "n": 3
+            }
+          }
+        }
+      },
+      "screenshots": {
+        "committed": false,
+        "note": "Screenshots and comparison boards are kept out of the repo. Each round links the PR comment that hosts its boards.",
+        "boards_url": "https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922",
+        "viewports": {
+          "desktop": [1440, 900],
+          "mobile": [390, 844]
+        },
+        "subject_pages": ["/", "/september", "/september/21"]
+      },
+      "synthesis": {
+        "consensus_weaknesses": [
+          {
+            "issue": "The month calendar shows bare day numbers. There are no entry titles, no today marker and no read or liked state, so it doesn't work as an archive.",
+            "where": "/september, desktop + mobile",
+            "agree": "3/3"
+          },
+          {
+            "issue": "On mobile, entry pages show no actions or way back to the calendar at load.",
+            "where": "/, /september/21, mobile",
+            "agree": "3/3",
+            "caveat": "Partly a capture artifact. The actions sit in a fixed footer that only appears after the reader scrolls past an offset (`useShowActions`), and the full-page shot is taken at the top. Discoverability at load is still a real gap."
+          },
+          {
+            "issue": "The desktop action rail floats at mid-height, detached from the text column. Its icons are unlabeled, and a filled grey heart sits among outline icons.",
+            "where": "/, /september/21, desktop",
+            "agree": "3/3"
+          },
+          {
+            "issue": "Some elements have low contrast: calendar controls, out-of-month dates, and the action icons.",
+            "where": "/september, entry rail",
+            "agree": "3/3"
+          },
+          {
+            "issue": "The entry hierarchy is weak. The title is barely larger than the body text, and the epigraph is styled the same as the body.",
+            "where": "/, /september/21",
+            "agree": "2/3 (Opus, Gemini)"
+          },
+          {
+            "issue": "There is no shared identity or nav (wordmark, header) across pages, and no accent color.",
+            "where": "all pages",
+            "agree": "2/3 (Opus, Gemini)"
+          }
+        ],
+        "top_fixes": [
+          "Make the calendar an archive: put each day's title in its cell (or a list of titles under the grid on mobile), mark today, and add a small read or liked dot.",
+          "Make the entry actions visible on mobile at load: an inline row under the attribution (like, copy link, back to month, previous/next day), or keep the fixed bar visible.",
+          "Anchor the desktop action rail to the top of the text column with even gaps. Use one icon style, with the heart filled only when liked, and add tooltips or labels.",
+          "Strengthen the entry hierarchy: a larger title, a small-caps date eyebrow, and an epigraph in italic or inset with a muted tone.",
+          "Raise the contrast of the calendar controls, out-of-month dates and rail icons, and add one quiet accent for today and the active heart."
+        ],
+        "disagreements": [
+          "The overall spread is wide: GPT 7.7, Opus 6.3, Gemini 5.3. GPT weights the reading column heavily (typography 9.0). Gemini scores the missing chrome harshly (components 4.5, mobile 4.2).",
+          "Smart quotes: Opus flags straight apostrophes in the epigraphs, and Gemini says the quotes are curly. Opus is right. The frontmatter `quote` skips remark-smartypants, so epigraphs render `Don't` with a straight apostrophe. This is a cheap fix that belongs in the backlog.",
+          "Gemini alone suggests a warm paper background tone and flags that the calendar grid style differs between desktop and mobile. Both are taste calls, so they go to the backlog.",
+          "Reference calibration: Opus scores the whole panel about 0.8 lower than GPT and Gemini do (for example, Poetry Foundation 7.5 vs 8.9 and 8.8). All three still rank the subject below every reference except Merriam-Webster."
+        ],
+        "capture_caveats": [
+          "Screenshots are light theme only, with animations disabled, taken at the top of the page. Fixed or scroll-revealed UI (the mobile action footer) is missing.",
+          "`/` shows the entry for the capture date (Dec 6), so its content changes daily."
+        ]
+      }
+    }
+  ]
+}
