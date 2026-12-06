@@ -116,7 +116,7 @@ function EntryFooter({
       aria-label="More entries"
       className="border-olive-6 mt-16 flex flex-col gap-8 border-t pt-8"
     >
-      <div className="grid gap-6 sm:grid-cols-2 sm:gap-10">
+      <div className="grid grid-cols-2 gap-6 sm:gap-10">
         <AdjacentEntry date={prev} direction="Previous" />
         <AdjacentEntry date={next} direction="Next" />
       </div>
@@ -151,7 +151,7 @@ async function AdjacentEntry({
           ? `${format(toDate(date), "LLLL do")} ›`
           : `‹ ${format(toDate(date), "LLLL do")}`}
       </span>
-      <span className="group-hover:decoration-olive-8 text-xl text-balance italic group-hover:underline group-hover:underline-offset-4 [&_em]:not-italic">
+      <span className="group-hover:decoration-olive-8 text-lg text-balance italic group-hover:underline group-hover:underline-offset-4 sm:text-xl [&_em]:not-italic">
         <MDXRemote
           components={inlineComponents}
           options={mdxOptions}
