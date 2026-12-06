@@ -35,13 +35,16 @@ const { title, description, previewImage, ogType, className } = Astro.props;
 		align-content: flex-start;
 		width: 100%;
 	}
+	/* A hero wash: it sits at the top of the page, scrolls with it and fades
+	   into the page background, so no edge shows however tall the page is. */
 	main::before,
 	main::after,
 	.gradient {
-		position: fixed;
-		inset: 0;
-		width: 100vw;
+		position: absolute;
+		inset: 0 0 auto;
 		height: 100vh;
+		pointer-events: none;
+		mask-image: linear-gradient(to bottom, #000 50%, transparent);
 	}
 	main::before {
 		z-index: -1;
@@ -61,9 +64,6 @@ const { title, description, previewImage, ogType, className } = Astro.props;
 
 	.gradient {
 		z-index: -3;
-		width: 100%;
-		height: 100%;
-		content: "";
 		background-image:
 			radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 1) 0px, transparent 50%),
 			radial-gradient(at 97% 21%, hsla(256, 98%, 72%, 1) 0px, transparent 50%),
