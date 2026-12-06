@@ -171,11 +171,11 @@ catalogs:
       specifier: 1.5.0
       version: 1.5.0
     '@pandacss/dev':
-      specifier: 1.12.1
-      version: 1.12.1
+      specifier: 1.12.3
+      version: 1.12.3
     '@pandacss/preset-panda':
-      specifier: 1.12.1
-      version: 1.12.1
+      specifier: 1.12.3
+      version: 1.12.3
     '@radix-ui/colors':
       specifier: ^3.0.0
       version: 3.0.0
@@ -221,9 +221,6 @@ catalogs:
       version: 19.3.1
 
 overrides:
-  browserslist@4.28.1: 4.29.0
-  postcss@8.5.14: 8.5.28
-  postcss-selector-parser@7.1.1: 7.1.6
   '@vercel/routing-utils>path-to-regexp': 6.3.0
 
 importers:
@@ -369,10 +366,10 @@ importers:
         version: 2.6.10
       '@pandacss/dev':
         specifier: 'catalog:'
-        version: 1.12.1(typescript@6.0.3)
+        version: 1.12.3(typescript@6.0.3)
       '@pandacss/preset-panda':
         specifier: 'catalog:'
-        version: 1.12.1
+        version: 1.12.3
       '@types/react':
         specifier: catalog:react19
         version: 19.3.3
@@ -500,10 +497,10 @@ importers:
         version: 2.6.10
       '@pandacss/dev':
         specifier: 'catalog:'
-        version: 1.12.1(typescript@6.0.3)
+        version: 1.12.3(typescript@6.0.3)
       '@pandacss/preset-panda':
         specifier: 'catalog:'
-        version: 1.12.1
+        version: 1.12.3
       '@tsconfig/strictest':
         specifier: 'catalog:'
         version: 2.0.9
@@ -527,10 +524,10 @@ importers:
         version: 2.6.10
       '@pandacss/dev':
         specifier: 'catalog:'
-        version: 1.12.1(typescript@6.0.3)
+        version: 1.12.3(typescript@6.0.3)
       '@pandacss/preset-panda':
         specifier: 'catalog:'
-        version: 1.12.1
+        version: 1.12.3
       '@radix-ui/colors':
         specifier: 'catalog:'
         version: 3.0.0
@@ -948,13 +945,13 @@ packages:
     resolution: {integrity: sha512-nWBE08nhO8uWl6kSAeCx4im7QfVko3zLrtgWZY4/bP87zrSPpSyN/3W3TDqz1jJuH+kbKOHXg5rJnK+ZVYcFFg==}
     engines: {node: '>=18'}
     peerDependencies:
-      postcss: 8.5.28
+      postcss: ^8.4
 
   '@csstools/selector-specificity@5.0.0':
     resolution: {integrity: sha512-PCqQV3c4CoVm3kdPhyeZ07VmBRdH2EpMFA/pd9OASpOEC3aXNGoqPDAZ80D0cLpMBxnmk0+yNhGsEx31hq7Gtw==}
     engines: {node: '>=18'}
     peerDependencies:
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: ^7.0.0
 
   '@cyberalien/svg-utils@1.2.19':
     resolution: {integrity: sha512-paDJoDu+LhuH5Ma1q0BDqBpg6d16Xk22cZZrlg/s/J9oB8KgnnpU/snaEETJu2G1pwYcWQINUz6WUqu0Wm9k6A==}
@@ -1771,81 +1768,81 @@ packages:
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
 
-  '@pandacss/config@1.12.1':
-    resolution: {integrity: sha512-9hPF1VnA4Tkv1ej2sZYYGi2qcpUN44cnB6ge33qyAzhKetT84w4qpjYH9UP8Yu2A2qgWrGkV1AREb/4vqOKluQ==}
+  '@pandacss/config@1.12.3':
+    resolution: {integrity: sha512-xF2vInE8fAfoj6CQVt0qUM9M2fn4uEIp/zEQWxD6wzFgjbvk9XeDjiRQQ2UKklSFyTinkdTz9b9VeuJT4/zMug==}
     engines: {node: '>=20'}
 
-  '@pandacss/core@1.12.1':
-    resolution: {integrity: sha512-8TKYLAC07vj3RNLcKJjujS1in87uCwixEsIUF8/ezwrx0H6BGPTuyK1aVPICvdmWzluyhQwDhj7lWj7GkBuPYw==}
+  '@pandacss/core@1.12.3':
+    resolution: {integrity: sha512-7TzYFvpqpTEl4ag8nFsOpZ/hD5/BG39twm8WaVhkQrUIxKDKVw6YY9mmBt4nMxkE4rJWl4EculzxV5Js0qDDcw==}
     engines: {node: '>=20'}
 
-  '@pandacss/dev@1.12.1':
-    resolution: {integrity: sha512-Zps8gLws3Ww+aON4gsw9zMQjVrpTosBRn/U97+EGhA54GbxlawubgS+vDK5x09tsUQilAGVxxMUgr38+LfPILA==}
+  '@pandacss/dev@1.12.3':
+    resolution: {integrity: sha512-RoZMHUnvVmAZD4E7XYpL1a+pbGGqSn6TEOwF8QD/YjrWpZmJZCfMhUKpGmaWHYnMhaPAbexp9Qg8Usb7z0Z6HQ==}
     engines: {node: '>=20.12.0'}
     hasBin: true
 
-  '@pandacss/extractor@1.12.1':
-    resolution: {integrity: sha512-uwxShJnbufOvQLEAjLIO7e9cdrFkMrF3QGTm2l+nbiqb5SBtewfoSScvf7MpFc7inOl8NVVnvHs7M8s9cJ7dQw==}
+  '@pandacss/extractor@1.12.3':
+    resolution: {integrity: sha512-F2Fwx3apZCTbRD5DW5vdNFZvvEI2WE6PQERkEmBNXVaZZCw5irmpcsZW2t1LY+THy1a4XOP1N7YeJitT2p4xcg==}
     engines: {node: '>=20'}
 
-  '@pandacss/generator@1.12.1':
-    resolution: {integrity: sha512-vLVM20YV/c1F4/FRktSwcbU/smFtd7ArJZ3M4+7oZw0Jx8B30fNk0zYl22ik/PmUOo8a7AdDQ6p3C8iE7+03dg==}
+  '@pandacss/generator@1.12.3':
+    resolution: {integrity: sha512-UlY+5zZUiwk7msi9lkX7QPRKzLD0UIOTPjuHHa1JK26gf4wC/6myfozWGdmJg99KVqs/1NGHXFWQ3LUqihGfyA==}
     engines: {node: '>=20'}
 
-  '@pandacss/is-valid-prop@1.12.1':
-    resolution: {integrity: sha512-JFmahiSKrpBE48NHl8NIsNO5e5y1SrOrOGvyle9h9rkNrYw+RJrm5CLeGimmyhg2FIymsmZE76sDnw5Zuu2LVA==}
+  '@pandacss/is-valid-prop@1.12.3':
+    resolution: {integrity: sha512-a8JnfG8kEauC2Ln+9QM1jy2yx3QS9Y5sM3Iwtz2eDJqxeuGdI+7T3lkuJowMIC+DihcTZT54kQqBtxsRon8eyg==}
     engines: {node: '>=20'}
 
-  '@pandacss/logger@1.12.1':
-    resolution: {integrity: sha512-PHpgSS3KubX9l+esHaGmDt4NJUsn8DDZB8+bQTcsOhvYjV/zF+EDNjcaNaTGGgst9o59ikzkBplqRc+3hVDXsQ==}
+  '@pandacss/logger@1.12.3':
+    resolution: {integrity: sha512-PI29M3RYYRIdByteTtbUxP8Nq1vkKJiOgpcXqQNEfBTlBau2ygCqBOPJPdAFZc8rQ219ofiSdOicUpaFDDcA+w==}
     engines: {node: '>=20'}
 
-  '@pandacss/node@1.12.1':
-    resolution: {integrity: sha512-pV1cGsLIdxYHdWI6GG04sVgbtuKR2RUnviYERa9+du1TXm+PfGkwepRtRf4gLa9qI4i4ZTVQY+lRp2KfnRnvkA==}
+  '@pandacss/node@1.12.3':
+    resolution: {integrity: sha512-Yq1nEsRQPLyP10ThwHTluQasPSzj3S9P4f5QYymUlQH9a07SiIdtxogjtauE9O7NpyiSvy3kFZL4QXmo4bR/Qg==}
     engines: {node: '>=20'}
 
-  '@pandacss/parser@1.12.1':
-    resolution: {integrity: sha512-yI5sOktnNi4zIw4ZfHBvyAoPUGWHsJ0fYZr+rQ5eTvsHh4894xr10w3+mDW3V/7two339wG1i6XaSD1hqKVJDw==}
+  '@pandacss/parser@1.12.3':
+    resolution: {integrity: sha512-Ryknh0SsR692RBkvwlpc92nCoWwZcHjIxoTb2gM63LX4vyVDpefDlN10PfNQ8aQNEKlw+Tl2MVtP37Seu03cMA==}
     engines: {node: '>=20'}
 
-  '@pandacss/plugin-lightningcss@1.12.1':
-    resolution: {integrity: sha512-3gkETbXuWtFq8QULctKl+6ZVxmA9dPDbb2G7P9ZOyW9+oVbc0PBXnxZKhArjjqWn6BObo4uOZ/wCHoR6sBUzgw==}
+  '@pandacss/plugin-lightningcss@1.12.3':
+    resolution: {integrity: sha512-Qwne+JEmkc1Qnlu2U2a/4sh1faRrHaskTd7oesHNBvbGHl2RxfChuIeQRUS36qKqPK6XRIRqTWwBsP6lIh7auA==}
     engines: {node: '>=20'}
 
-  '@pandacss/plugin-svelte@1.12.1':
-    resolution: {integrity: sha512-5pXFre70kRlAbSlQ8hSbnY5JSv5imufpLiNaLCByq4lcffK1rOOH1OjyxM/c5vPEXLGTwQZgqXaIfUnnF7BU1w==}
+  '@pandacss/plugin-svelte@1.12.3':
+    resolution: {integrity: sha512-Sm9fegsb7C1ITEdOON8sWk1Q9qQTiabTYArubjvERr9rZJPe4MijbMj65sUVwG2ZGib9Fe4gKQ4w6XVTJQlv4A==}
     engines: {node: '>=20'}
 
-  '@pandacss/plugin-vue@1.12.1':
-    resolution: {integrity: sha512-SJLXaeNMeo3+Sy5g5SRClNLzuPxvp4lO8oTIqV6wP4TK9BcwB84MyeZbEa8A0LYn631lmuE5aZ/isb0zvbLPKw==}
+  '@pandacss/plugin-vue@1.12.3':
+    resolution: {integrity: sha512-/Z35UWaHyD568iFejVeqwSd0Rt5VU/P0q6A/KaDgN5Ub9Nu9p7kH+SMssBaM6fZis9IObgZYCTdxYk1DnN+OJA==}
     engines: {node: '>=20'}
 
-  '@pandacss/postcss@1.12.1':
-    resolution: {integrity: sha512-4V2HfgGOl7tmOOrWXmx3CPN35uNUse/C8xdJULVVzaK9TXYPHewhntqjAn6S0Elq/qEUJv3lUNUkkBMMz7xhzg==}
+  '@pandacss/postcss@1.12.3':
+    resolution: {integrity: sha512-sm1bZF0aEbaWReTjcQpuggK6u5DsREMc+yIk6GBWPQ34ZPDScMXQdJM2e4aMU+TD6kIN3Gl0rDy8WwlVADVuzw==}
     engines: {node: '>=20'}
 
-  '@pandacss/preset-base@1.12.1':
-    resolution: {integrity: sha512-drG+Xif5rOqT/kZxmj0B/tFweQA+aJSlaxQRI3Xvb7jixmYdmZ9My5lNvberhPKcNPQKBv6QPTDxEBWJRSnUtA==}
+  '@pandacss/preset-base@1.12.3':
+    resolution: {integrity: sha512-P/iSndxvMsnQLOHqI6hBNmNat0Zblk04gvrtePM2wrc9ly9gppmUx2SER45PRB9cOoyY+pX0K3IGtdzauMgM0Q==}
     engines: {node: '>=20'}
 
-  '@pandacss/preset-panda@1.12.1':
-    resolution: {integrity: sha512-FSMN65X9255j3pI1+RuH/q8G0Q2d8X5G5c44wzavVnnpPKYnz8ZebypuPPJ0Kre+yw00soXx4Kd1rwEtdnMylg==}
+  '@pandacss/preset-panda@1.12.3':
+    resolution: {integrity: sha512-C4hGh0B77Gajuzu0S7Bu/IiZHgM9+j/VgofIce3C8FkK7Bu1+LdjvYD1pHZDEYwgoHiN+om6Cy9mqxSmY/2MOg==}
     engines: {node: '>=20'}
 
-  '@pandacss/reporter@1.12.1':
-    resolution: {integrity: sha512-Vg5ib3dy6B1rI/WT2GyQ9fqBVXhw1g+elSuZvjfCx/5U18N18lDNOq15SkncaFgfStMmpMvUloW669H75lk7Ag==}
+  '@pandacss/reporter@1.12.3':
+    resolution: {integrity: sha512-sDhJwWT/ycIePSUuSckhObSuZEJohHuIqY2mpOnsB40VcXg6EnhFHw9iQNvQ2uWXGq184Z6bF1XW23E7VqOa2w==}
     engines: {node: '>=20'}
 
-  '@pandacss/shared@1.12.1':
-    resolution: {integrity: sha512-tG1XHOh6G3sr+25dQ9yoiVMqv0fwoqN1tF7UCzD7yRmjX0SQn1kxlLGf1DCSxMuqI5vmVc0x5HTYLyNrPmJJWg==}
+  '@pandacss/shared@1.12.3':
+    resolution: {integrity: sha512-S/Q4vs9CBRlw8d+IQY9PfrpeEXEMU+GWyOMtN9HfyJulx6dE/lm1GjKOMEwZi+8CfqOtqB4PL/GY1p5FUfxBSw==}
     engines: {node: '>=20'}
 
-  '@pandacss/token-dictionary@1.12.1':
-    resolution: {integrity: sha512-Bwhu0wzthGccViypx/8hXIe+1XXCkNxxgWe5SB4naQPtYXwIdvNe3k0YABK9TXCxjxMvIdvhH2UrGrZP8SM50g==}
+  '@pandacss/token-dictionary@1.12.3':
+    resolution: {integrity: sha512-wlPjNpclOfs6sOZCG1/19axKO3MOiwwsAN77CjcHPJ31/7YFgSkGV18PQXkwEnMlSRtKGcnQMFXfzCIf7Jvs5w==}
     engines: {node: '>=20'}
 
-  '@pandacss/types@1.12.1':
-    resolution: {integrity: sha512-ucDQwuOrSKhXDuTFMB/VZsrH4zK1DtOvrkCMuzNL9brJiUS8+5IcGR4uP2/jNXm05/iI6zaBbWjwGhbRDsFicQ==}
+  '@pandacss/types@1.12.3':
+    resolution: {integrity: sha512-Jx7T0P7uZjnwW1/FqINay+ce9h8YLK+8GRPaLfNs5wqVUolSwlTjarrPV0EtAy/tC7oJKr92y1H91duzTgs8KQ==}
     engines: {node: '>=20'}
 
   '@playwright/test@1.65.2':
@@ -2911,6 +2908,11 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  baseline-browser-mapping@2.11.42:
+    resolution: {integrity: sha512-zZavzWoNo65+3gcv5AQetEgQ86Rbsge3QPe3wjQFjl1D4/mYzqreOR6DkE0SMMBqYr95w0mLi+69+V0SSeOStQ==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
   bindings@1.5.0:
     resolution: {integrity: sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==}
 
@@ -2930,6 +2932,11 @@ packages:
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
+  browserslist@4.29.4:
+    resolution: {integrity: sha512-2TcbbiwXEq+N0kD36tykpCfyyQigUXmuwNQbnPp4Xk4PX9JOqVIKjJlIDjpH7uY6tmRGoAd+apeT1p60T8wsdA==}
+    engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
+    hasBin: true
+
   cac@6.7.14:
     resolution: {integrity: sha512-b6Ilus+c3RrdDk+JhLKUAQfzzgLEPy6wcXqS7f/xe1EETvsDP6GORG7SFuOs6cID5YkqchW/LXZbX5bc8j7ZcQ==}
     engines: {node: '>=8'}
@@ -2944,6 +2951,9 @@ packages:
 
   caniuse-lite@1.0.30001810:
     resolution: {integrity: sha512-TITQPUkaz+aVk5GL6NhOdwk1aEaNTSDPsGFWrTuhKGtjTF70jL/Oht2W4c6rXUe5fu7Ie19VIahAXHIIiWWNeg==}
+
+  caniuse-lite@1.0.30001830:
+    resolution: {integrity: sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==}
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -3173,6 +3183,9 @@ packages:
 
   electron-to-chromium@1.5.434:
     resolution: {integrity: sha512-7EeFW9OLf1NN9NKQP9xdOE/XKqjxv7JDPP6AEAkHli11+Fae1OaLoNuAf13hQv1PPNtuES0pLQSPk2+fS3s8ww==}
+
+  electron-to-chromium@1.5.501:
+    resolution: {integrity: sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==}
 
   emmet@2.4.11:
     resolution: {integrity: sha512-23QPJB3moh/U9sT4rQzGgeyyGIrcM+GH5uVYg2C6wZIxAIJq7Ng3QLT79tl8FUwDXhyq9SusfknOrofAKqvgyQ==}
@@ -3974,11 +3987,6 @@ packages:
   muggle-string@0.4.1:
     resolution: {integrity: sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==}
 
-  nanoid@3.3.19:
-    resolution: {integrity: sha512-Y2tUNy4ouw6tq5oDSKeQYGOyhkUBhNOcGV/02KC+6kd9eDGqdZd++mjMiIDilrBYvjEnCYvVtsuHCuP+okSfug==}
-    engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
-    hasBin: true
-
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
@@ -4080,6 +4088,10 @@ packages:
 
   node-releases@2.0.56:
     resolution: {integrity: sha512-x0InOIyzgdk+eyaWaRJFH5snEtiImgBgblZ2CyPrLmqqcuMQkEvcDPHbzqbD8eDsSeJbVOjn+crzyzHaM4D+/A==}
+    engines: {node: '>=18'}
+
+  node-releases@2.0.67:
+    resolution: {integrity: sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg==}
     engines: {node: '>=18'}
 
   non-error@0.1.0:
@@ -4252,34 +4264,38 @@ packages:
     resolution: {integrity: sha512-eTonaQvPZ/3i1ASDHOKkYwAybiM45zFIc7KXils4mQmHLqIswXD9XNOKEVxtTFnsmwYzF66u4LMgSr0abDlh5w==}
     engines: {node: ^18.12.0 || ^20.9.0 || >=22.0}
     peerDependencies:
-      postcss: 8.5.28
+      postcss: ^8.4.32
 
   postcss-discard-empty@7.0.1:
     resolution: {integrity: sha512-cFrJKZvcg/uxB6Ijr4l6qmn3pXQBna9zyrPC+sK0zjbkDUZew+6xDltSF7OeB7rAtzaaMVYSdbod+sZOCWnMOg==}
     engines: {node: ^18.12.0 || ^20.9.0 || >=22.0}
     peerDependencies:
-      postcss: 8.5.28
+      postcss: ^8.4.32
 
   postcss-minify-selectors@7.0.5:
     resolution: {integrity: sha512-x2/IvofHcdIrAm9Q+p06ZD1h6FPcQ32WtCRVodJLDR+WMn8EVHI1kvLxZuGKz/9EY5nAmI6lIQIrpo4tBy5+ug==}
     engines: {node: ^18.12.0 || ^20.9.0 || >=22.0}
     peerDependencies:
-      postcss: 8.5.28
+      postcss: ^8.4.32
 
   postcss-nested@7.0.2:
     resolution: {integrity: sha512-5osppouFc0VR9/VYzYxO03VaDa3e8F23Kfd6/9qcZTUI8P58GIYlArOET2Wq0ywSl2o2PjELhYOFI4W7l5QHKw==}
     engines: {node: '>=18.0'}
     peerDependencies:
-      postcss: 8.5.28
+      postcss: ^8.2.14
 
   postcss-normalize-whitespace@7.0.1:
     resolution: {integrity: sha512-vsbgFHMFQrJBJKrUFJNZ2pgBeBkC2IvvoHjz1to0/0Xk7sII24T0qFOiJzG6Fu3zJoq/0yI4rKWi7WhApW+EFA==}
     engines: {node: ^18.12.0 || ^20.9.0 || >=22.0}
     peerDependencies:
-      postcss: 8.5.28
+      postcss: ^8.4.32
 
   postcss-selector-parser@7.1.6:
     resolution: {integrity: sha512-7qASPzhKF2l2KLboRZux8CCTRMdGiV08vWmyKzPz22qZ7ZjQBOeY7rNzNoCLSUiftJ7HUq0GERHmxw/t0dCdMw==}
+    engines: {node: '>=4'}
+
+  postcss-selector-parser@7.1.8:
+    resolution: {integrity: sha512-4CrD1SdKVx3bWOXG6Mh5YI9s/NTEgMq4T+O0T4wj2JqGhxbi8BAPc8BJYDVrVOqXBbWGX7YMO3f3ldOSscdCew==}
     engines: {node: '>=4'}
 
   postcss-value-parser@4.2.0:
@@ -4291,6 +4307,10 @@ packages:
 
   postcss@8.5.28:
     resolution: {integrity: sha512-RRuzqDtt5Y9h3quz5hWhK+TPnsmVs6WwSU6LkJMeY4HstUEDuYTG8UJSdawMRzmzAtV+KEoG8N3Qg2qLy5vM/A==}
+    engines: {node: ^10 || ^12 || >=14}
+
+  postcss@8.5.31:
+    resolution: {integrity: sha512-YUbWYCgErwnMAVkjUnYa+KlMBzGpHwiIt/DE7f0G33AuX2LH9UcTk6KgWxd3zRU+pN3u/C+Xl3EnMLM4Hea7Sg==}
     engines: {node: ^10 || ^12 || >=14}
 
   postcss@8.5.34:
@@ -4925,7 +4945,13 @@ packages:
     resolution: {integrity: sha512-pJ2sYawQS0R/WI928Gj5GlPhTGzbMelq0+4INtSYNDV9ErKJcX6xjGWkoG/VnB3dpUm00zALaqkrUD77pO5TDQ==}
     hasBin: true
     peerDependencies:
-      browserslist: 4.29.0
+      browserslist: '>= 4.21.0'
+
+  update-browserslist-db@1.4.0:
+    resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
+    hasBin: true
+    peerDependencies:
+      browserslist: '>= 4.21.0'
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
@@ -5715,10 +5741,10 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.1
 
-  '@csstools/postcss-cascade-layers@5.0.2(postcss@8.5.28)':
+  '@csstools/postcss-cascade-layers@5.0.2(postcss@8.5.31)':
     dependencies:
       '@csstools/selector-specificity': 5.0.0(postcss-selector-parser@7.1.6)
-      postcss: 8.5.28
+      postcss: 8.5.31
       postcss-selector-parser: 7.1.6
 
   '@csstools/selector-specificity@5.0.0(postcss-selector-parser@7.1.6)':
@@ -6309,101 +6335,101 @@ snapshots:
 
   '@oxc-project/types@0.160.0': {}
 
-  '@pandacss/config@1.12.1':
+  '@pandacss/config@1.12.3':
     dependencies:
-      '@pandacss/logger': 1.12.1
-      '@pandacss/preset-base': 1.12.1
-      '@pandacss/preset-panda': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/types': 1.12.1
+      '@pandacss/logger': 1.12.3
+      '@pandacss/preset-base': 1.12.3
+      '@pandacss/preset-panda': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/types': 1.12.3
       esbuild: 0.25.12
       escalade: 3.2.0
       get-tsconfig: 4.14.3
       microdiff: 1.5.0
       typescript: 6.0.2
 
-  '@pandacss/core@1.12.1':
+  '@pandacss/core@1.12.3':
     dependencies:
-      '@csstools/postcss-cascade-layers': 5.0.2(postcss@8.5.28)
-      '@pandacss/is-valid-prop': 1.12.1
-      '@pandacss/logger': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/token-dictionary': 1.12.1
-      '@pandacss/types': 1.12.1
-      browserslist: 4.29.0
+      '@csstools/postcss-cascade-layers': 5.0.2(postcss@8.5.31)
+      '@pandacss/is-valid-prop': 1.12.3
+      '@pandacss/logger': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/token-dictionary': 1.12.3
+      '@pandacss/types': 1.12.3
+      browserslist: 4.29.4
       lodash.merge: 4.6.2
       outdent: 0.8.0
-      postcss: 8.5.28
-      postcss-discard-duplicates: 7.0.2(postcss@8.5.28)
-      postcss-discard-empty: 7.0.1(postcss@8.5.28)
-      postcss-minify-selectors: 7.0.5(postcss@8.5.28)
-      postcss-nested: 7.0.2(postcss@8.5.28)
-      postcss-normalize-whitespace: 7.0.1(postcss@8.5.28)
-      postcss-selector-parser: 7.1.6
+      postcss: 8.5.31
+      postcss-discard-duplicates: 7.0.2(postcss@8.5.31)
+      postcss-discard-empty: 7.0.1(postcss@8.5.31)
+      postcss-minify-selectors: 7.0.5(postcss@8.5.31)
+      postcss-nested: 7.0.2(postcss@8.5.31)
+      postcss-normalize-whitespace: 7.0.1(postcss@8.5.31)
+      postcss-selector-parser: 7.1.8
       ts-pattern: 5.9.0
 
-  '@pandacss/dev@1.12.1(typescript@6.0.3)':
+  '@pandacss/dev@1.12.3(typescript@6.0.3)':
     dependencies:
       '@clack/prompts': 1.6.0
-      '@pandacss/config': 1.12.1
-      '@pandacss/logger': 1.12.1
-      '@pandacss/node': 1.12.1(typescript@6.0.3)
-      '@pandacss/postcss': 1.12.1(typescript@6.0.3)
-      '@pandacss/preset-base': 1.12.1
-      '@pandacss/preset-panda': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/token-dictionary': 1.12.1
-      '@pandacss/types': 1.12.1
+      '@pandacss/config': 1.12.3
+      '@pandacss/logger': 1.12.3
+      '@pandacss/node': 1.12.3(typescript@6.0.3)
+      '@pandacss/postcss': 1.12.3(typescript@6.0.3)
+      '@pandacss/preset-base': 1.12.3
+      '@pandacss/preset-panda': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/token-dictionary': 1.12.3
+      '@pandacss/types': 1.12.3
       cac: 6.7.14
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/extractor@1.12.1(typescript@6.0.3)':
+  '@pandacss/extractor@1.12.3(typescript@6.0.3)':
     dependencies:
-      '@pandacss/shared': 1.12.1
+      '@pandacss/shared': 1.12.3
       ts-evaluator: 1.2.0(typescript@6.0.3)
       ts-morph: 28.0.0
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/generator@1.12.1':
+  '@pandacss/generator@1.12.3':
     dependencies:
-      '@pandacss/core': 1.12.1
-      '@pandacss/is-valid-prop': 1.12.1
-      '@pandacss/logger': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/token-dictionary': 1.12.1
-      '@pandacss/types': 1.12.1
+      '@pandacss/core': 1.12.3
+      '@pandacss/is-valid-prop': 1.12.3
+      '@pandacss/logger': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/token-dictionary': 1.12.3
+      '@pandacss/types': 1.12.3
       javascript-stringify: 2.1.0
       outdent: 0.8.0
       pluralize: 8.0.0
-      postcss: 8.5.28
+      postcss: 8.5.31
       ts-pattern: 5.9.0
 
-  '@pandacss/is-valid-prop@1.12.1': {}
+  '@pandacss/is-valid-prop@1.12.3': {}
 
-  '@pandacss/logger@1.12.1':
+  '@pandacss/logger@1.12.3':
     dependencies:
-      '@pandacss/types': 1.12.1
+      '@pandacss/types': 1.12.3
       kleur: 4.1.5
 
-  '@pandacss/node@1.12.1(typescript@6.0.3)':
+  '@pandacss/node@1.12.3(typescript@6.0.3)':
     dependencies:
-      '@pandacss/config': 1.12.1
-      '@pandacss/core': 1.12.1
-      '@pandacss/generator': 1.12.1
-      '@pandacss/logger': 1.12.1
-      '@pandacss/parser': 1.12.1(typescript@6.0.3)
-      '@pandacss/plugin-lightningcss': 1.12.1
-      '@pandacss/plugin-svelte': 1.12.1
-      '@pandacss/plugin-vue': 1.12.1
-      '@pandacss/reporter': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/token-dictionary': 1.12.1
-      '@pandacss/types': 1.12.1
-      browserslist: 4.29.0
+      '@pandacss/config': 1.12.3
+      '@pandacss/core': 1.12.3
+      '@pandacss/generator': 1.12.3
+      '@pandacss/logger': 1.12.3
+      '@pandacss/parser': 1.12.3(typescript@6.0.3)
+      '@pandacss/plugin-lightningcss': 1.12.3
+      '@pandacss/plugin-svelte': 1.12.3
+      '@pandacss/plugin-vue': 1.12.3
+      '@pandacss/reporter': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/token-dictionary': 1.12.3
+      '@pandacss/types': 1.12.3
+      browserslist: 4.29.4
       chokidar: 4.0.3
       fast-glob: 3.3.3
       fs-extra: 11.3.2
@@ -6419,7 +6445,7 @@ snapshots:
       picomatch: 4.0.4
       pkg-types: 2.3.0
       pluralize: 8.0.0
-      postcss: 8.5.28
+      postcss: 8.5.31
       prettier: 3.2.5
       ts-morph: 28.0.0
       ts-pattern: 5.9.0
@@ -6427,75 +6453,75 @@ snapshots:
       - jsdom
       - typescript
 
-  '@pandacss/parser@1.12.1(typescript@6.0.3)':
+  '@pandacss/parser@1.12.3(typescript@6.0.3)':
     dependencies:
-      '@pandacss/config': 1.12.1
-      '@pandacss/core': 1.12.1
-      '@pandacss/extractor': 1.12.1(typescript@6.0.3)
-      '@pandacss/logger': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/types': 1.12.1
+      '@pandacss/config': 1.12.3
+      '@pandacss/core': 1.12.3
+      '@pandacss/extractor': 1.12.3(typescript@6.0.3)
+      '@pandacss/logger': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/types': 1.12.3
       ts-morph: 28.0.0
       ts-pattern: 5.9.0
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/plugin-lightningcss@1.12.1':
+  '@pandacss/plugin-lightningcss@1.12.3':
     dependencies:
-      '@pandacss/logger': 1.12.1
-      '@pandacss/types': 1.12.1
-      browserslist: 4.29.0
+      '@pandacss/logger': 1.12.3
+      '@pandacss/types': 1.12.3
+      browserslist: 4.29.4
       lightningcss: 1.31.1
 
-  '@pandacss/plugin-svelte@1.12.1':
+  '@pandacss/plugin-svelte@1.12.3':
     dependencies:
-      '@pandacss/types': 1.12.1
+      '@pandacss/types': 1.12.3
       magic-string: 0.30.21
 
-  '@pandacss/plugin-vue@1.12.1':
+  '@pandacss/plugin-vue@1.12.3':
     dependencies:
-      '@pandacss/types': 1.12.1
+      '@pandacss/types': 1.12.3
       '@vue/compiler-sfc': 3.5.25
       magic-string: 0.30.21
 
-  '@pandacss/postcss@1.12.1(typescript@6.0.3)':
+  '@pandacss/postcss@1.12.3(typescript@6.0.3)':
     dependencies:
-      '@pandacss/node': 1.12.1(typescript@6.0.3)
-      postcss: 8.5.28
+      '@pandacss/node': 1.12.3(typescript@6.0.3)
+      postcss: 8.5.31
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/preset-base@1.12.1':
+  '@pandacss/preset-base@1.12.3':
     dependencies:
-      '@pandacss/types': 1.12.1
+      '@pandacss/types': 1.12.3
 
-  '@pandacss/preset-panda@1.12.1':
+  '@pandacss/preset-panda@1.12.3':
     dependencies:
-      '@pandacss/types': 1.12.1
+      '@pandacss/types': 1.12.3
 
-  '@pandacss/reporter@1.12.1':
+  '@pandacss/reporter@1.12.3':
     dependencies:
-      '@pandacss/core': 1.12.1
-      '@pandacss/generator': 1.12.1
-      '@pandacss/logger': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/types': 1.12.1
+      '@pandacss/core': 1.12.3
+      '@pandacss/generator': 1.12.3
+      '@pandacss/logger': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/types': 1.12.3
       table: 6.9.0
       wordwrapjs: 5.1.1
 
-  '@pandacss/shared@1.12.1': {}
+  '@pandacss/shared@1.12.3': {}
 
-  '@pandacss/token-dictionary@1.12.1':
+  '@pandacss/token-dictionary@1.12.3':
     dependencies:
-      '@pandacss/logger': 1.12.1
-      '@pandacss/shared': 1.12.1
-      '@pandacss/types': 1.12.1
+      '@pandacss/logger': 1.12.3
+      '@pandacss/shared': 1.12.3
+      '@pandacss/types': 1.12.3
       picomatch: 4.0.4
       ts-pattern: 5.9.0
 
-  '@pandacss/types@1.12.1': {}
+  '@pandacss/types@1.12.3': {}
 
   '@playwright/test@1.65.2':
     dependencies:
@@ -7325,7 +7351,7 @@ snapshots:
       '@vue/shared': 3.5.25
       entities: 4.5.0
       estree-walker: 2.0.2
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   '@vue/compiler-dom@3.5.25':
     dependencies:
@@ -7342,7 +7368,7 @@ snapshots:
       estree-walker: 2.0.2
       magic-string: 0.30.21
       postcss: 8.5.28
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   '@vue/compiler-ssr@3.5.25':
     dependencies:
@@ -7534,6 +7560,8 @@ snapshots:
 
   baseline-browser-mapping@2.11.25: {}
 
+  baseline-browser-mapping@2.11.42: {}
+
   bindings@1.5.0:
     dependencies:
       file-uri-to-path: 1.0.0
@@ -7556,6 +7584,14 @@ snapshots:
       node-releases: 2.0.56
       update-browserslist-db: 1.3.3(browserslist@4.29.0)
 
+  browserslist@4.29.4:
+    dependencies:
+      baseline-browser-mapping: 2.11.42
+      caniuse-lite: 1.0.30001830
+      electron-to-chromium: 1.5.501
+      node-releases: 2.0.67
+      update-browserslist-db: 1.4.0(browserslist@4.29.4)
+
   cac@6.7.14: {}
 
   callsites@3.1.0: {}
@@ -7563,6 +7599,8 @@ snapshots:
   camelcase@6.3.0: {}
 
   caniuse-lite@1.0.30001810: {}
+
+  caniuse-lite@1.0.30001830: {}
 
   ccount@2.0.1: {}
 
@@ -7752,6 +7790,8 @@ snapshots:
   dset@3.1.4: {}
 
   electron-to-chromium@1.5.434: {}
+
+  electron-to-chromium@1.5.501: {}
 
   emmet@2.4.11:
     dependencies:
@@ -8778,8 +8818,6 @@ snapshots:
 
   muggle-string@0.4.1: {}
 
-  nanoid@3.3.19: {}
-
   nanoid@3.3.20: {}
 
   nanostores@1.5.5: {}
@@ -8815,8 +8853,8 @@ snapshots:
     dependencies:
       '@next/env': 16.3.6
       '@swc/helpers': 0.5.23
-      baseline-browser-mapping: 2.11.25
-      caniuse-lite: 1.0.30001810
+      baseline-browser-mapping: 2.11.42
+      caniuse-lite: 1.0.30001830
       postcss: 8.5.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -8917,6 +8955,8 @@ snapshots:
   node-mock-http@1.0.5: {}
 
   node-releases@2.0.56: {}
+
+  node-releases@2.0.67: {}
 
   non-error@0.1.0: {}
 
@@ -9072,33 +9112,37 @@ snapshots:
 
   pluralize@8.0.0: {}
 
-  postcss-discard-duplicates@7.0.2(postcss@8.5.28):
+  postcss-discard-duplicates@7.0.2(postcss@8.5.31):
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.31
 
-  postcss-discard-empty@7.0.1(postcss@8.5.28):
+  postcss-discard-empty@7.0.1(postcss@8.5.31):
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.31
 
-  postcss-minify-selectors@7.0.5(postcss@8.5.28):
+  postcss-minify-selectors@7.0.5(postcss@8.5.31):
     dependencies:
       cssesc: 3.0.0
-      postcss: 8.5.28
+      postcss: 8.5.31
       postcss-selector-parser: 7.1.6
 
-  postcss-nested@7.0.2(postcss@8.5.28):
+  postcss-nested@7.0.2(postcss@8.5.31):
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.31
       postcss-selector-parser: 7.1.6
 
-  postcss-normalize-whitespace@7.0.1(postcss@8.5.28):
+  postcss-normalize-whitespace@7.0.1(postcss@8.5.31):
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.31
       postcss-value-parser: 4.2.0
 
   postcss-selector-parser@7.1.6:
     dependencies:
       cssesc: 3.0.0
+      util-deprecate: 1.0.2
+
+  postcss-selector-parser@7.1.8:
+    dependencies:
       util-deprecate: 1.0.2
 
   postcss-value-parser@4.2.0: {}
@@ -9111,9 +9155,15 @@ snapshots:
 
   postcss@8.5.28:
     dependencies:
-      nanoid: 3.3.19
+      nanoid: 3.3.20
       picocolors: 1.1.1
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
+
+  postcss@8.5.31:
+    dependencies:
+      nanoid: 3.3.20
+      picocolors: 1.1.1
+      source-map-js: 1.3.0
 
   postcss@8.5.34:
     dependencies:
@@ -9827,6 +9877,12 @@ snapshots:
   update-browserslist-db@1.3.3(browserslist@4.29.0):
     dependencies:
       browserslist: 4.29.0
+      escalade: 3.2.0
+      picocolors: 1.1.1
+
+  update-browserslist-db@1.4.0(browserslist@4.29.4):
+    dependencies:
+      browserslist: 4.29.4
       escalade: 3.2.0
       picocolors: 1.1.1
 
