@@ -258,7 +258,6 @@ const lightboxPreviewsToPreload = [
 									<img
 										alt={item.alt}
 										class="h-full w-full object-contain"
-										decoding="async"
 										loading="lazy"
 										src={item.src}
 									/>
@@ -266,7 +265,6 @@ const lightboxPreviewsToPreload = [
 									<Image
 										alt={item.alt}
 										class="h-full w-full object-contain"
-										decoding="async"
 										format="webp"
 										loading="lazy"
 										quality={75}
@@ -364,6 +362,9 @@ const lightboxPreviewsToPreload = [
 
 	.swatch-item-light {
 		color: #0d0e14;
+		border-radius: 0 8px 8px 0;
+		/* Hairline so the near-white chip reads as a swatch, not a missing image. */
+		box-shadow: inset 0 0 0 1px var(--gray-a6);
 	}
 
 	.swatch-name {
