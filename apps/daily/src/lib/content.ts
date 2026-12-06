@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
 import type { Daily, DailyDate } from "./like";
+import { stripMarkdown } from "./utils";
 
 async function getAllCalendarFiles(dir: string) {
   const months = await fs.readdir(dir, { withFileTypes: true });
@@ -67,4 +68,24 @@ const loadDaily = cache(async (month: string, day: string) => {
 
 export function getDaily({ day, month }: DailyDate) {
   return loadDaily(month, day);
+}
+
+export type Titles = Record<string, Record<string, string>>;
+
+// Plain-text entry titles keyed by month, then day, for the month calendar.
+export async function getTitles() {
+  const entries = await Promise.all(
+    (await getValidDates()).map(async (date) => {
+      const { frontmatter } = await getDaily(date);
+      const title = String(await stripMarkdown(frontmatter.title)).trim();
+      return { ...date, title };
+    })
+  );
+
+  const titles: Titles = {};
+  for (const { day, month, title } of entries) {
+    titles[month] ??= {};
+    titles[month][day] = title;
+  }
+  return titles;
 }
