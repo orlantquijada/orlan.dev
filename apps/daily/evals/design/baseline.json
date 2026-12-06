@@ -1629,7 +1629,8 @@
       },
       "screenshots": {
         "committed": false,
-        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them."
+        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them.",
+        "boards_url": "https://github.com/orlantquijada/orlan.dev/pull/113"
       },
       "synthesis": {
         "shipped": "Calendar archive: entry titles in desktop cells, a title list on mobile, a today marker, liked hearts, a theme heading and labeled controls. Entry page: an inline action row at load (prev and next day, month, like, copy link) replaces the floating rail, plus a larger title, a small-caps date, an inset italic epigraph, curly quotes in frontmatter and hyphenation on mobile.",

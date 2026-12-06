@@ -19,7 +19,7 @@ Each round rescored the stacked branch with the same frozen brief, rubric, refer
 | Round | Commit    | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Consensus | Boards                                                                                |
 | ----- | --------- | --------------- | ----------- | ------------- | --------- | ------------------------------------------------------------------------------------- |
 | 0     | `67c1cd5` | 6.3             | 7.7         | 5.3           | **6.43**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922) |
-| 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | —                                                                                     |
+| 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/113)                         |
 
 ### Round 1
 
