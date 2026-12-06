@@ -501,6 +501,22 @@ const lightboxPreviewsToPreload = [
 			grid-column: 1;
 		}
 
+		/* Stack the swatches as rows so each label fits on one line. */
+		.swatch-grid {
+			flex-direction: column;
+		}
+
+		.swatch-item {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 0.75rem;
+		}
+
+		.swatch-item-light {
+			border-radius: 0 0 8px 8px;
+		}
+
 		.hero-gallery {
 			height: 300px;
 		}
