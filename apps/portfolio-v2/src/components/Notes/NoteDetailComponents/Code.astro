@@ -27,23 +27,12 @@ const { class: className, ...props } = Astro.props;
 		}
 	}
 
-	/* Wrapped lines hang past the line number and the line's own indent
-	   (--indent, set by the Shiki transformer in astro.config.ts). */
-	:global(code .line) {
-		--hang: calc(2.5rem + var(--indent, 0ch));
-		display: inline-block;
-		width: 100%;
-		padding-left: var(--hang);
-		text-indent: calc(-1 * var(--hang));
-	}
-
 	:global(code .line::before) {
 		display: inline-block;
 		width: 1rem;
 		margin-right: 1.5rem;
 		color: var(--color-gray11);
 		text-align: right;
-		text-indent: 0;
 		content: counter(step);
 		counter-increment: step;
 	}

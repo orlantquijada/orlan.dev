@@ -45,14 +45,44 @@ const html = await Astro.slots.render("default");
 		border-bottom: 1px solid var(--color-gray-a4);
 	}
 
-	/* Long lines wrap instead of scrolling; see the line rules in Code.astro. */
+	/* Long lines scroll sideways. A right-edge fade shows there is more. It
+	   shrinks to nothing as the scroll reaches the end, and never shows on
+	   blocks that fit (their scroll timeline is inactive). */
+	/* biome-ignore lint/suspicious/useBaseline: Without it, the fade jumps instead of easing out. */
+	@property --fade {
+		syntax: "<length>";
+		inherits: false;
+		initial-value: 0px;
+	}
+
 	pre {
 		padding: 12px 16px 16px;
+		overflow-x: auto;
 		font-size: 13px;
 		line-height: 1.5;
-		overflow-wrap: anywhere;
-		white-space: pre-wrap;
+		white-space: pre;
 		background: transparent !important;
+		mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+		animation: code-fade linear both;
+	}
+
+	/* Kept apart from the animation, or the minifier folds the timeline into
+	   the shorthand, which browsers reject. Without it, the 0s animation just
+	   ends at --fade: 0, so there is no fade. */
+	@supports (animation-timeline: scroll()) {
+		pre {
+			animation-timeline: scroll(self inline);
+		}
+	}
+
+	@keyframes code-fade {
+		0%,
+		85% {
+			--fade: 48px;
+		}
+		100% {
+			--fade: 0px;
+		}
 	}
 
 	:global(html.dark) {

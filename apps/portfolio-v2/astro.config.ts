@@ -29,19 +29,6 @@ const config = defineConfig({
 				dark: "material-theme-ocean",
 				light: "github-light-high-contrast",
 			},
-			transformers: [
-				{
-					// Long lines wrap; this hangs each wrapped line under its own indent.
-					line(node, line) {
-						const text = this.source.split("\n")[line - 1] ?? "";
-						const indent = text.length - text.trimStart().length;
-						if (indent) {
-							node.properties.style = `--indent:${indent}ch`;
-						}
-					},
-					name: "hanging-indent",
-				},
-			],
 		},
 	},
 	redirects: {
