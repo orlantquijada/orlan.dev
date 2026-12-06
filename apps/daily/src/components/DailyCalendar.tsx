@@ -166,9 +166,8 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
             <Link
               className={cn(buttonStyles, labelStyles)}
               href={`/${toMonth(new Date())}`}
-              title="Go to this month"
             >
-              Today
+              This month
             </Link>
           ) : null}
           <Link

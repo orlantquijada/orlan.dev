@@ -2,6 +2,7 @@ import { TZDate } from "@date-fns/tz";
 import type { ClassValue } from "clsx";
 import clsx from "clsx";
 import { remark } from "remark";
+import remarkSmartypants from "remark-smartypants";
 import strip from "strip-markdown";
 import { twMerge } from "tailwind-merge";
 import type { DailyDate, Month } from "./like";
@@ -36,8 +37,9 @@ export async function tryCatch<T, E = Error>(
   }
 }
 
+// Curly quotes first, so plain-text titles match the rendered entry.
 export function stripMarkdown(markdown: string) {
-  return remark().use(strip).process(markdown);
+  return remark().use(remarkSmartypants).use(strip).process(markdown);
 }
 
 export function getDailyDateToday(): DailyDate {

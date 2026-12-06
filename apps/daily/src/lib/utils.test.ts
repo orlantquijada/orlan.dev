@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { capitalize, getDailyDateToday } from "./utils";
+import { capitalize, getDailyDateToday, stripMarkdown } from "./utils";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -30,5 +30,15 @@ describe("getDailyDateToday", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-25T06:00:00.000Z"));
     expect(getDailyDateToday()).toEqual({ day: "25", month: "december" });
+  });
+});
+
+describe("stripMarkdown", () => {
+  it("curls apostrophes and strips markdown", async () => {
+    expect(
+      String(
+        await stripMarkdown("The Philosopher's *School* Is a Hospital")
+      ).trim()
+    ).toBe("The Philosopher’s School Is a Hospital");
   });
 });
