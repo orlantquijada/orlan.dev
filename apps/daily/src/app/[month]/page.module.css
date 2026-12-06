@@ -3,7 +3,7 @@
   --content-max-width: 650px;
   --content-padding-x: 1rem;
 
-  padding-block: min(15vw, 7rem) 6rem;
+  padding-block: min(15vw, 7rem) 10rem;
 
   overflow-x: hidden;
 
