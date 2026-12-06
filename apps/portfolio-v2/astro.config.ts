@@ -29,6 +29,18 @@ const config = defineConfig({
 				dark: "material-theme-ocean",
 				light: "github-light-high-contrast",
 			},
+			// Pre.astro wraps long lines on phones and hangs them past this indent.
+			transformers: [
+				{
+					line(node, line) {
+						const text = this.source.split("\n")[line - 1] ?? "";
+						const indent = text.length - text.trimStart().length;
+						if (indent) {
+							node.properties.style = `--indent: ${indent}ch`;
+						}
+					},
+				},
+			],
 		},
 	},
 	redirects: {

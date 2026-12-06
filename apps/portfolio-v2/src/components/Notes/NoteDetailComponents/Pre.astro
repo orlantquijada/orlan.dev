@@ -50,6 +50,29 @@ const html = await Astro.slots.render("default");
 		mask-image: linear-gradient(to left, transparent, #000 40px);
 	}
 
+	/* Phones wrap long lines instead. A wrapped line hangs 2ch past its own
+	   indent (--indent, set per line in astro.config.ts), after the 2.5rem
+	   line number. */
+	@media (width < 48rem) {
+		pre {
+			padding-right: 16px;
+			white-space: pre-wrap;
+			mask-image: none;
+		}
+
+		pre :global(.line) {
+			display: inline-block;
+			width: 100%;
+			padding-left: calc(2.5rem + var(--indent, 0ch) + 2ch);
+			text-indent: calc(-2.5rem - var(--indent, 0ch) - 2ch);
+			overflow-wrap: anywhere;
+		}
+
+		pre :global(.line::before) {
+			text-indent: 0;
+		}
+	}
+
 	:global(html.dark) {
 		.astro-code,
 		.astro-code span {
