@@ -50,13 +50,13 @@ function Card({ like }: { like: Like }) {
         href={`/${like.month}/${like.day}`}
       >
         <span
-          className="text-olive-9 flex items-end justify-end capitalize md:justify-start"
+          className="text-olive-11 flex items-end justify-end capitalize md:justify-start"
           style={{ gridArea: "date" }}
         >
           {like.month.slice(0, 3)} {like.day}
         </span>
         <p
-          className="text-olive-11 block truncate text-base font-bold md:mt-0 md:text-lg"
+          className="text-olive-12 block truncate text-base font-bold md:mt-0 md:text-lg"
           style={{ gridArea: "title" }}
         >
           {like.title}
