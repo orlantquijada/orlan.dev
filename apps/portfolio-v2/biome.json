@@ -15,8 +15,7 @@
       "*.js",
       "*.json",
       "!!public",
-      "!!src/icons",
-      "!!evals"
+      "!!src/icons"
     ]
   },
   "formatter": {

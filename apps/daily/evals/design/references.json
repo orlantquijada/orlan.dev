@@ -1,16 +1,8 @@
 [
   {
     "name": "Bible App \u2014 Verse of the Day",
-    "urls": [
-      "https://www.bible.com/verse-of-the-day"
-    ],
-    "why_chosen": "Closest product analog: one dated passage per day, a share action, and a 'read more' CTA, in clean app chrome on desktop and mobile.",
-    "files": [
-      "daily/refs/bible-votd-today-desktop-full.webp",
-      "daily/refs/bible-votd-today-desktop.webp",
-      "daily/refs/bible-votd-today-mobile-full.webp",
-      "daily/refs/bible-votd-today-mobile.webp"
-    ]
+    "urls": ["https://www.bible.com/verse-of-the-day"],
+    "why_chosen": "Closest product analog: one dated passage per day, a share action, and a 'read more' CTA, in clean app chrome on desktop and mobile."
   },
   {
     "name": "Poetry Foundation \u2014 Poem of the Day",
@@ -18,30 +10,12 @@
       "https://www.poetryfoundation.org/poems/poem-of-the-day",
       "https://www.poetryfoundation.org/poems/43199/color-56d221e6ec8fc"
     ],
-    "why_chosen": "Editorial daily-text page and a single-entry page. Shows title/byline hierarchy, line rhythm, and a share button on a literary serif page.",
-    "files": [
-      "daily/refs/poetry-foundation-entry-desktop-full.webp",
-      "daily/refs/poetry-foundation-entry-desktop.webp",
-      "daily/refs/poetry-foundation-entry-mobile-full.webp",
-      "daily/refs/poetry-foundation-entry-mobile.webp",
-      "daily/refs/poetry-foundation-today-desktop-full.webp",
-      "daily/refs/poetry-foundation-today-desktop.webp",
-      "daily/refs/poetry-foundation-today-mobile-full.webp",
-      "daily/refs/poetry-foundation-today-mobile.webp"
-    ]
+    "why_chosen": "Editorial daily-text page and a single-entry page. Shows title/byline hierarchy, line rhythm, and a share button on a literary serif page."
   },
   {
     "name": "Read Something Wonderful",
-    "urls": [
-      "https://www.readsomethingwonderful.com"
-    ],
-    "why_chosen": "One featured reading at a time with an archive list rail and per-entry color theming. The reading is chosen at random each load, so desktop and mobile show different entries. Inner pages scroll in a container, so -full equals the viewport.",
-    "files": [
-      "daily/refs/read-something-wonderful-entry-desktop-full.webp",
-      "daily/refs/read-something-wonderful-entry-desktop.webp",
-      "daily/refs/read-something-wonderful-entry-mobile-full.webp",
-      "daily/refs/read-something-wonderful-entry-mobile.webp"
-    ]
+    "urls": ["https://www.readsomethingwonderful.com"],
+    "why_chosen": "One featured reading at a time with an archive list rail and per-entry color theming. The reading is chosen at random each load, so desktop and mobile show different entries. Inner pages scroll in a container, so -full equals the viewport."
   },
   {
     "name": "Merriam-Webster \u2014 Word of the Day",
@@ -49,17 +23,7 @@
       "https://www.merriam-webster.com/word-of-the-day",
       "https://www.merriam-webster.com/word-of-the-day/calendar"
     ],
-    "why_chosen": "Canonical calendar-of-days archive (month tabs plus a grid of dated entries) and a daily entry page. Use it for the calendar and date-navigation pattern only. Ignore the ads and chrome.",
-    "files": [
-      "daily/refs/merriam-webster-wotd-calendar-desktop-full.webp",
-      "daily/refs/merriam-webster-wotd-calendar-desktop.webp",
-      "daily/refs/merriam-webster-wotd-calendar-mobile-full.webp",
-      "daily/refs/merriam-webster-wotd-calendar-mobile.webp",
-      "daily/refs/merriam-webster-wotd-today-desktop-full.webp",
-      "daily/refs/merriam-webster-wotd-today-desktop.webp",
-      "daily/refs/merriam-webster-wotd-today-mobile-full.webp",
-      "daily/refs/merriam-webster-wotd-today-mobile.webp"
-    ]
+    "why_chosen": "Canonical calendar-of-days archive (month tabs plus a grid of dated entries) and a daily entry page. Use it for the calendar and date-navigation pattern only. Ignore the ads and chrome."
   },
   {
     "name": "Standard Ebooks \u2014 Meditations (Marcus Aurelius)",
@@ -67,16 +31,6 @@
       "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long",
       "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long/text/book-1"
     ],
-    "why_chosen": "Same subject matter (Stoic text) set with excellent book typography: measure, hyphenation, indent-not-gap paragraphs, small caps. A ceiling reference for the reading column.",
-    "files": [
-      "daily/refs/standard-ebooks-book-desktop-full.webp",
-      "daily/refs/standard-ebooks-book-desktop.webp",
-      "daily/refs/standard-ebooks-book-mobile-full.webp",
-      "daily/refs/standard-ebooks-book-mobile.webp",
-      "daily/refs/standard-ebooks-text-desktop-full.webp",
-      "daily/refs/standard-ebooks-text-desktop.webp",
-      "daily/refs/standard-ebooks-text-mobile-full.webp",
-      "daily/refs/standard-ebooks-text-mobile.webp"
-    ]
+    "why_chosen": "Same subject matter (Stoic text) set with excellent book typography: measure, hyphenation, indent-not-gap paragraphs, small caps. A ceiling reference for the reading column."
   }
 ]

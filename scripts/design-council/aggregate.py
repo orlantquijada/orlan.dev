@@ -1,6 +1,6 @@
 # usage: python3 -I aggregate.py <repo_root> <project> <judges_dir> <commit_sha> <date> [round=0]
 # Writes round N into apps/<project>/evals/design/baseline.json from judges_dir/<project>-<judge>.json
-import json, sys, glob, os, statistics as st
+import json, sys, os, statistics as st
 root, project, jdir, sha, date = sys.argv[1:6]
 RN = int(sys.argv[6]) if len(sys.argv) > 6 else 0
 d = f"{root}/apps/{project}/evals/design"
@@ -28,8 +28,7 @@ for r in ref_keys:
     e = {c: agg([s["references"].get(r, {}).get("scores", {}).get(c) for s in scores.values()]) for c in CRIT}
     e["overall"] = agg([s["references"].get(r, {}).get("overall") for s in scores.values()])
     cons["references"][r] = e
-rel = lambda p: os.path.relpath(p, d)
-shots = {k: sorted(rel(p) for p in glob.glob(f"{d}/screenshots/{k}/*")) for k in ("boards", "subject", "refs")}
+shots = {"committed": False, "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them."}
 round0 = {
     "round": RN, "label": "baseline" if RN == 0 else f"round {RN}", "date": date, "commit_sha": sha,
     "subject_build": "local production build of this commit (light theme, animations disabled)",

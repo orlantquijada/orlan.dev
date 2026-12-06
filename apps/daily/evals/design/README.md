@@ -1,41 +1,41 @@
 # Design council: daily
 
 Round 0 is the baseline. It scores the local production build at `67c1cd5` on 2026-12-06. No design changes were made.
-Method: three read-only judges, one per provider, at high reasoning. Each judge scores the subject side by side with excellent references, and scores the references too for calibration. The judges never saw a target score. The full data is in [`baseline.json`](baseline.json), the frozen brief is in [`judge-brief.md`](judge-brief.md), and the visual report is [`report.html`](report.html).
+Method: three read-only judges, one per provider, at high reasoning. Each judge scores the subject side by side with excellent references, and scores the references too for calibration. The judges never saw a target score. The full data is in [`baseline.json`](baseline.json), and the frozen brief is in [`judge-brief.md`](judge-brief.md). The comparison boards the judges scored aren't committed. They're in [this PR comment](https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922).
 
 ## Council
 
-| Delegate | Round 0 |
-|---|---|
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.3 |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`) | 7.7 |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 5.3 |
-| **Consensus (mean)** | **6.4** |
+| Delegate                                        | Round 0 |
+| ----------------------------------------------- | ------- |
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.3     |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.7     |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 5.3     |
+| **Consensus (mean)**                            | **6.4** |
 
 ## Subject scores (1-10)
 
-| Criterion | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean | Median |
-|---|---|---|---|---|---|
-| visual hierarchy | 6.0 | 8.0 | 5.5 | 6.5 | 6.0 |
-| typography | 7.3 | 9.0 | 6.8 | 7.7 | 7.3 |
-| spacing layout rhythm | 6.6 | 8.0 | 5.8 | 6.8 | 6.6 |
-| color contrast | 6.2 | 7.4 | 6.2 | 6.6 | 6.2 |
-| components consistency | 5.9 | 6.8 | 4.5 | 5.7 | 5.9 |
-| polish detail | 5.7 | 7.2 | 5.0 | 6.0 | 5.7 |
-| mobile responsive | 6.7 | 7.0 | 4.2 | 6.0 | 6.7 |
-| originality personality | 6.0 | 8.2 | 5.4 | 6.5 | 6.0 |
-| overall | 6.3 | 7.7 | 5.3 | 6.4 | 6.3 |
+| Criterion               | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean | Median |
+| ----------------------- | --------------- | ----------- | ------------- | ---- | ------ |
+| visual hierarchy        | 6.0             | 8.0         | 5.5           | 6.5  | 6.0    |
+| typography              | 7.3             | 9.0         | 6.8           | 7.7  | 7.3    |
+| spacing layout rhythm   | 6.6             | 8.0         | 5.8           | 6.8  | 6.6    |
+| color contrast          | 6.2             | 7.4         | 6.2           | 6.6  | 6.2    |
+| components consistency  | 5.9             | 6.8         | 4.5           | 5.7  | 5.9    |
+| polish detail           | 5.7             | 7.2         | 5.0           | 6.0  | 5.7    |
+| mobile responsive       | 6.7             | 7.0         | 4.2           | 6.0  | 6.7    |
+| originality personality | 6.0             | 8.2         | 5.4           | 6.5  | 6.0    |
+| overall                 | 6.3             | 7.7         | 5.3           | 6.4  | 6.3    |
 
 ## References (overall)
 
-| Reference | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean |
-|---|---|---|---|---|
-| poetry-foundation | 7.5 | 8.9 | 8.8 | 8.4 |
-| standard-ebooks | 7.8 | 8.6 | 8.4 | 8.3 |
-| bible-votd | 7.3 | 8.4 | 8.1 | 7.9 |
-| read-something-wonderful | 7.8 | 7.9 | 7.9 | 7.9 |
-| merriam-webster | 6.3 | 8.3 | 7.1 | 7.2 |
-| **subject** | 6.3 | 7.7 | 5.3 | 6.4 |
+| Reference                | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean |
+| ------------------------ | --------------- | ----------- | ------------- | ---- |
+| poetry-foundation        | 7.5             | 8.9         | 8.8           | 8.4  |
+| standard-ebooks          | 7.8             | 8.6         | 8.4           | 8.3  |
+| bible-votd               | 7.3             | 8.4         | 8.1           | 7.9  |
+| read-something-wonderful | 7.8             | 7.9         | 7.9           | 7.9  |
+| merriam-webster          | 6.3             | 8.3         | 7.1           | 7.2  |
+| **subject**              | 6.3             | 7.7         | 5.3           | 6.4  |
 
 ## Consensus weaknesses (ranked)
 
@@ -70,6 +70,6 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 ## Running the next round
 
 1. Ship one scoped fix, or a small batch from the top fixes. Don't chase points with nits.
-2. Build locally and serve the production builds (portfolio-v2: `astro preview --port 4401`; daily: `next start -p 4402`). Recapture with `node scripts/design-council/capture.mjs <repo> <outdir>`, then convert into `screenshots/subject/` as `<page>-<viewport>-full.webp`. Rebuild the boards with `scripts/design-council/boards.py`, using the same tiles as round 0 (see the board names). Keep `screenshots/refs/` unchanged so the calibration stays comparable.
+2. Build locally and serve the production builds (portfolio-v2: `astro preview --port 4401`; daily: `next start -p 4402`). Recapture with `node scripts/design-council/capture.mjs <repo> <outdir>`, into a local, uncommitted `<shots>/subject/` folder. Recapture the references from `references.json` into `<shots>/refs/`, or reuse the round 0 set if you still have it. Rebuild the boards into `<shots>/boards/` with `scripts/design-council/boards.py`, using the same tiles as round 0. Post the boards as a PR comment and record its URL as `screenshots.boards_url` for the round.
 3. Run the same three judges (Claude Opus 5.5 on `claudeC`, `gpt-6.2-sol` on `codex` at high reasoning, and `gemini-4-neon` on `antigravity` at `thought_level` high) on the unchanged `judge-brief.md`. They stay read-only and are never told a target score or previous scores. Check `git diff` afterwards.
-4. Save each judge's JSON as `<project>-<opus|gpt|gemini>.json`, then run `python3 -I scripts/design-council/aggregate.py <repo> <project> <judges_dir> <sha> <date> <N>`. It appends round N to `rounds` in `baseline.json`. Add a column to the council table.
+4. Save each judge's JSON as `<project>-<opus|gpt|gemini>.json`, then run `python3 -I scripts/design-council/aggregate.py <repo> <project> <judges_dir> <sha> <date> <N>`. It appends round N to `rounds` in `baseline.json`. Add a column to the council table, then run `biome format --write evals` in the app, because Biome lints these generated files.

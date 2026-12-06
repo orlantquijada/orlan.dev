@@ -11,14 +11,8 @@
       "one full review pass = one round; append each round to `rounds`"
     ],
     "viewports": {
-      "desktop": [
-        1440,
-        900
-      ],
-      "mobile": [
-        390,
-        844
-      ]
+      "desktop": [1440, 900],
+      "mobile": [390, 844]
     }
   },
   "rubric": [
@@ -35,21 +29,8 @@
   "references": [
     {
       "name": "Rauno Freiberg",
-      "urls": [
-        "https://rauno.me",
-        "https://rauno.me/craft"
-      ],
-      "why_chosen": "Benchmark for interaction-led design engineering. Bold type-as-hero landing and a dense, media-rich craft grid map to the subject's /work. Note: the home page scrolls inside a container, so the -full shots equal the viewport.",
-      "files": [
-        "portfolio-v2/refs/rauno-craft-desktop-full.webp",
-        "portfolio-v2/refs/rauno-craft-desktop.webp",
-        "portfolio-v2/refs/rauno-craft-mobile-full.webp",
-        "portfolio-v2/refs/rauno-craft-mobile.webp",
-        "portfolio-v2/refs/rauno-home-desktop-full.webp",
-        "portfolio-v2/refs/rauno-home-desktop.webp",
-        "portfolio-v2/refs/rauno-home-mobile-full.webp",
-        "portfolio-v2/refs/rauno-home-mobile.webp"
-      ]
+      "urls": ["https://rauno.me", "https://rauno.me/craft"],
+      "why_chosen": "Benchmark for interaction-led design engineering. Bold type-as-hero landing and a dense, media-rich craft grid map to the subject's /work. Note: the home page scrolls inside a container, so the -full shots equal the viewport."
     },
     {
       "name": "Emil Kowalski",
@@ -57,53 +38,17 @@
         "https://emilkowal.ski",
         "https://emilkowal.ski/ui/developing-taste"
       ],
-      "why_chosen": "Gold standard for a quiet, single-column design-engineer site. Tiny type, generous vertical rhythm, and an excellent long-form post with a serif pull quote.",
-      "files": [
-        "portfolio-v2/refs/emilkowalski-home-desktop-full.webp",
-        "portfolio-v2/refs/emilkowalski-home-desktop.webp",
-        "portfolio-v2/refs/emilkowalski-home-mobile-full.webp",
-        "portfolio-v2/refs/emilkowalski-home-mobile.webp",
-        "portfolio-v2/refs/emilkowalski-post-desktop-full.webp",
-        "portfolio-v2/refs/emilkowalski-post-desktop.webp",
-        "portfolio-v2/refs/emilkowalski-post-mobile-full.webp",
-        "portfolio-v2/refs/emilkowalski-post-mobile.webp"
-      ]
+      "why_chosen": "Gold standard for a quiet, single-column design-engineer site. Tiny type, generous vertical rhythm, and an excellent long-form post with a serif pull quote."
     },
     {
       "name": "Paco Coursey",
-      "urls": [
-        "https://paco.me",
-        "https://paco.me/writing/redesign-2021"
-      ],
-      "why_chosen": "Most restrained reference. Small sans, a multi-column Building/Projects/Writing index, italic accents, and a post with margin sidenotes. Calibrates 'less but better'.",
-      "files": [
-        "portfolio-v2/refs/paco-home-desktop-full.webp",
-        "portfolio-v2/refs/paco-home-desktop.webp",
-        "portfolio-v2/refs/paco-home-mobile-full.webp",
-        "portfolio-v2/refs/paco-home-mobile.webp",
-        "portfolio-v2/refs/paco-post-desktop-full.webp",
-        "portfolio-v2/refs/paco-post-desktop.webp",
-        "portfolio-v2/refs/paco-post-mobile-full.webp",
-        "portfolio-v2/refs/paco-post-mobile.webp"
-      ]
+      "urls": ["https://paco.me", "https://paco.me/writing/redesign-2021"],
+      "why_chosen": "Most restrained reference. Small sans, a multi-column Building/Projects/Writing index, italic accents, and a post with margin sidenotes. Calibrates 'less but better'."
     },
     {
       "name": "Lee Robinson",
-      "urls": [
-        "https://leerob.com",
-        "https://leerob.com/product-engineers"
-      ],
-      "why_chosen": "Serif-forward, notes-heavy personal site. Its 'Notes' index plus long-form essays parallel the subject's /notes and /notes/<slug>. Shows serif headings over plain prose.",
-      "files": [
-        "portfolio-v2/refs/leerob-home-desktop-full.webp",
-        "portfolio-v2/refs/leerob-home-desktop.webp",
-        "portfolio-v2/refs/leerob-home-mobile-full.webp",
-        "portfolio-v2/refs/leerob-home-mobile.webp",
-        "portfolio-v2/refs/leerob-post-desktop-full.webp",
-        "portfolio-v2/refs/leerob-post-desktop.webp",
-        "portfolio-v2/refs/leerob-post-mobile-full.webp",
-        "portfolio-v2/refs/leerob-post-mobile.webp"
-      ]
+      "urls": ["https://leerob.com", "https://leerob.com/product-engineers"],
+      "why_chosen": "Serif-forward, notes-heavy personal site. Its 'Notes' index plus long-form essays parallel the subject's /notes and /notes/<slug>. Shows serif headings over plain prose."
     },
     {
       "name": "Jakub Krehel",
@@ -111,17 +56,7 @@
         "https://jakub.kr",
         "https://jakub.kr/writing/details-that-make-interfaces-feel-better"
       ],
-      "why_chosen": "Current (2026) design-engineer portfolio. Its terse project list with muted descriptors, and a post with interactive inline demos, match the subject's code-snippet notes.",
-      "files": [
-        "portfolio-v2/refs/jakub-home-desktop-full.webp",
-        "portfolio-v2/refs/jakub-home-desktop.webp",
-        "portfolio-v2/refs/jakub-home-mobile-full.webp",
-        "portfolio-v2/refs/jakub-home-mobile.webp",
-        "portfolio-v2/refs/jakub-post-desktop-full.webp",
-        "portfolio-v2/refs/jakub-post-desktop.webp",
-        "portfolio-v2/refs/jakub-post-mobile-full.webp",
-        "portfolio-v2/refs/jakub-post-mobile.webp"
-      ]
+      "why_chosen": "Current (2026) design-engineer portfolio. Its terse project list with muted descriptors, and a post with interactive inline demos, match the subject's code-snippet notes."
     },
     {
       "name": "Delba de Oliveira",
@@ -129,17 +64,7 @@
         "https://delba.dev",
         "https://delba.dev/developer-education-principles"
       ],
-      "why_chosen": "Two-column layout with a sticky 'About me' rail beside a serif work list. Good reference for a CTA ('Let's talk') and a numbered long-form TOC.",
-      "files": [
-        "portfolio-v2/refs/delba-home-desktop-full.webp",
-        "portfolio-v2/refs/delba-home-desktop.webp",
-        "portfolio-v2/refs/delba-home-mobile-full.webp",
-        "portfolio-v2/refs/delba-home-mobile.webp",
-        "portfolio-v2/refs/delba-post-desktop-full.webp",
-        "portfolio-v2/refs/delba-post-desktop.webp",
-        "portfolio-v2/refs/delba-post-mobile-full.webp",
-        "portfolio-v2/refs/delba-post-mobile.webp"
-      ]
+      "why_chosen": "Two-column layout with a sticky 'About me' rail beside a serif work list. Good reference for a CTA ('Let's talk') and a numbered long-form TOC."
     }
   ],
   "rounds": [
@@ -1007,72 +932,14 @@
         }
       },
       "screenshots": {
-        "boards": [
-          "screenshots/boards/home-desktop.webp",
-          "screenshots/boards/home-mobile.webp",
-          "screenshots/boards/inner-desktop.webp",
-          "screenshots/boards/inner-mobile.webp"
-        ],
-        "subject": [
-          "screenshots/subject/home-desktop-full.webp",
-          "screenshots/subject/home-mobile-full.webp",
-          "screenshots/subject/notes-choice-desktop-full.webp",
-          "screenshots/subject/notes-choice-mobile-full.webp",
-          "screenshots/subject/notes-desktop-full.webp",
-          "screenshots/subject/notes-mobile-full.webp",
-          "screenshots/subject/work-desktop-full.webp",
-          "screenshots/subject/work-mobile-full.webp"
-        ],
-        "refs": [
-          "screenshots/refs/delba-home-desktop-full.webp",
-          "screenshots/refs/delba-home-desktop.webp",
-          "screenshots/refs/delba-home-mobile-full.webp",
-          "screenshots/refs/delba-home-mobile.webp",
-          "screenshots/refs/delba-post-desktop-full.webp",
-          "screenshots/refs/delba-post-desktop.webp",
-          "screenshots/refs/delba-post-mobile-full.webp",
-          "screenshots/refs/delba-post-mobile.webp",
-          "screenshots/refs/emilkowalski-home-desktop-full.webp",
-          "screenshots/refs/emilkowalski-home-desktop.webp",
-          "screenshots/refs/emilkowalski-home-mobile-full.webp",
-          "screenshots/refs/emilkowalski-home-mobile.webp",
-          "screenshots/refs/emilkowalski-post-desktop-full.webp",
-          "screenshots/refs/emilkowalski-post-desktop.webp",
-          "screenshots/refs/emilkowalski-post-mobile-full.webp",
-          "screenshots/refs/emilkowalski-post-mobile.webp",
-          "screenshots/refs/jakub-home-desktop-full.webp",
-          "screenshots/refs/jakub-home-desktop.webp",
-          "screenshots/refs/jakub-home-mobile-full.webp",
-          "screenshots/refs/jakub-home-mobile.webp",
-          "screenshots/refs/jakub-post-desktop-full.webp",
-          "screenshots/refs/jakub-post-desktop.webp",
-          "screenshots/refs/jakub-post-mobile-full.webp",
-          "screenshots/refs/jakub-post-mobile.webp",
-          "screenshots/refs/leerob-home-desktop-full.webp",
-          "screenshots/refs/leerob-home-desktop.webp",
-          "screenshots/refs/leerob-home-mobile-full.webp",
-          "screenshots/refs/leerob-home-mobile.webp",
-          "screenshots/refs/leerob-post-desktop-full.webp",
-          "screenshots/refs/leerob-post-desktop.webp",
-          "screenshots/refs/leerob-post-mobile-full.webp",
-          "screenshots/refs/leerob-post-mobile.webp",
-          "screenshots/refs/paco-home-desktop-full.webp",
-          "screenshots/refs/paco-home-desktop.webp",
-          "screenshots/refs/paco-home-mobile-full.webp",
-          "screenshots/refs/paco-home-mobile.webp",
-          "screenshots/refs/paco-post-desktop-full.webp",
-          "screenshots/refs/paco-post-desktop.webp",
-          "screenshots/refs/paco-post-mobile-full.webp",
-          "screenshots/refs/paco-post-mobile.webp",
-          "screenshots/refs/rauno-craft-desktop-full.webp",
-          "screenshots/refs/rauno-craft-desktop.webp",
-          "screenshots/refs/rauno-craft-mobile-full.webp",
-          "screenshots/refs/rauno-craft-mobile.webp",
-          "screenshots/refs/rauno-home-desktop-full.webp",
-          "screenshots/refs/rauno-home-desktop.webp",
-          "screenshots/refs/rauno-home-mobile-full.webp",
-          "screenshots/refs/rauno-home-mobile.webp"
-        ]
+        "committed": false,
+        "note": "Screenshots and comparison boards are kept out of the repo. Each round links the PR comment that hosts its boards.",
+        "boards_url": "https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922",
+        "viewports": {
+          "desktop": [1440, 900],
+          "mobile": [390, 844]
+        },
+        "subject_pages": ["/", "/work", "/notes", "/notes/choice"]
       },
       "synthesis": {
         "consensus_weaknesses": [
