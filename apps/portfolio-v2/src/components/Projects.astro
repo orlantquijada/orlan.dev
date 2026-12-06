@@ -14,12 +14,12 @@ import Video from "./Video.tsx";
 
 	<div class="relative h-full w-full">
 		<div
-			class="md:absolute md:right-0 md:bottom-0 md:z-10 md:w-full md:max-w-lg"
+			class="md:absolute md:right-0 md:bottom-0 md:w-full md:max-w-md md:hover:z-10"
 			id="daily"
 		>
 			<BrowserBox
 				aspect="desktop"
-				className="md:min-w-lg"
+				className="md:min-w-md"
 				href="https://daily.orlan.dev"
 				title="Daily Stoic"
 			>
@@ -36,12 +36,10 @@ import Video from "./Video.tsx";
 			</BrowserBox>
 		</div>
 
-		<div
-			class="mt-4 md:absolute md:top-0 md:left-0 md:w-full md:max-w-xs md:hover:z-10"
-		>
+		<div class="mt-4 md:absolute md:top-0 md:left-0 md:w-full md:max-w-68">
 			<BrowserBox
 				aspect="phone"
-				className="md:min-w-[20rem]"
+				className="md:min-w-68"
 				href="https://github.com/orlantquijada/money-manager"
 				title="Money Manager"
 			>
