@@ -147,6 +147,19 @@
 	outline-offset: 3px;
 }
 
+/* The raised card surface shared by the Work cards and code blocks */
+.surface {
+	position: relative;
+	background: var(--chip-bg);
+	border: 1px solid var(--gray6);
+	border-radius: 16px;
+	box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
+}
+
+html.dark .surface {
+	background: var(--gray-a2);
+}
+
 /* Shine effect - gradient top border for cards, visible only in dark mode */
 .shine {
 	position: absolute;
