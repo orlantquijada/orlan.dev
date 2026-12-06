@@ -45,20 +45,14 @@ const html = await Astro.slots.render("default");
 		border-bottom: 1px solid var(--color-gray-a4);
 	}
 
-	/* Edge fades sit inside the side padding, so only code that scrolls
-	   under an edge fades: a cue on overflowing lines, invisible otherwise. */
+	/* Long lines wrap instead of scrolling; see the line rules in Code.astro. */
 	pre {
-		padding: 12px 32px 16px 16px;
+		padding: 12px 16px 16px;
 		font-size: 13px;
 		line-height: 1.5;
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
 		background: transparent !important;
-		mask-image: linear-gradient(
-			to right,
-			transparent,
-			#000 16px,
-			#000 calc(100% - 32px),
-			transparent
-		);
 	}
 
 	:global(html.dark) {
