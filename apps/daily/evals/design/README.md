@@ -22,6 +22,7 @@ Each round rescored the stacked branch with the same frozen brief, rubric, refer
 | 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/113)                         |
 | 2     | `7f987c6` | 7.7             | 8.2         | 7.5           | **7.80**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/116)                         |
 | 3     | `06fe8e4` | 7.5             | 8.4         | 7.6           | **7.83**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/119)                         |
+| 4     | `5fcf8d2` | 8.1             | 8.4         | 8.1           | **8.20**  | —                                                                                     |
 
 ### Round 1
 
@@ -90,6 +91,27 @@ Backlog (outliers):
 - Gemini: unify the chevron glyphs between the top nav and the footer.
 - Opus: add a visited or read state to calendar days.
 - Capture caveat: /september is not the current month and the capture has no likes, so judges still can't see the oxblood today marker or the liked hearts.
+
+### Round 4
+
+Shipped: The entry's top row drops the duplicate prev/next and keeps only the month link, Like and Copy link. Utility small caps are darker and larger. The site header follows the page column and always shows an Archive link. Every page ends with a ❧ colophon footer. The archive's arrows give way to a Jan–Dec thumb index, with the active month in oxblood and a dot on the current month. Calendar cells lead with semibold numerals, weekday labels are darker, and the archive has a calm bottom edge.
+
+Consensus fixes for the next round:
+
+1. Stop condition met: all three judges scored 8 or higher, so the climb ends here. The items below are next steps, not a planned round.
+2. Keep the site header at one width on every page so the wordmark doesn't jump between entry and archive (3/3).
+3. Make desktop calendar titles larger and darker, in body ink, so the grid scans by title (3/3). Round 4 set them in olive-11, which undid part of round 2's fix.
+4. Replace the unexplained dot under the current month with a self-explanatory cue that looks different from the selected month's underline (3/3).
+5. Make the month controls and mobile date cells read as interactive (2/3: GPT, Gemini). Make the entry's month action read as a link, for example 'All of December' (2/3: Opus, Gemini).
+
+Backlog (outliers):
+
+- Gemini: move Like and Copy link below the body, so the entry reads straight from title to epigraph.
+- Gemini: fit all 5 calendar weeks above the 900px fold on desktop, and darken the footer colophon.
+- Gemini and Opus: lighter mobile day numerals, with fill reserved for today or liked days, and 40px or larger tap targets.
+- Opus: text-wrap: pretty on body paragraphs to avoid one-word widows.
+- Opus: an Archive active state, and a visible Like toggled state in captures.
+- Capture caveat: /september is not the current month and the capture has no likes, so judges can't see the today disc or liked hearts.
 
 ## Subject scores (1-10)
 
