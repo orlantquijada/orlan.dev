@@ -63,6 +63,8 @@ type ShowcaseItem = {
 	colSpan?: 2 | "full";
 	component?: "swatch";
 	group: (typeof showcaseGroups)[number];
+	/** Where the phone's top-left corner sits in the source image, in pixels. */
+	phone?: { x: number; y: number };
 	rowSpan?: 2;
 	src: ImageMetadata | string;
 };
@@ -86,16 +88,19 @@ const showcaseItems: ShowcaseItem[] = [
 	{
 		alt: "Spaceduck app home screen",
 		group: "Screens",
+		phone: { x: 80, y: 102 },
 		src: home1,
 	},
 	{
 		alt: "Spaceduck app drafts view",
 		group: "Screens",
+		phone: { x: 140, y: 102 },
 		src: home2,
 	},
 	{
 		alt: "Spaceduck journal feature",
 		group: "Screens",
+		phone: { x: 86, y: 72 },
 		src: journal,
 	},
 	{
@@ -248,10 +253,15 @@ const lightboxPreviewsToPreload = [
 												item.colSpan === 2 && "col-span-2",
 												item.colSpan === "full" && "col-span-full",
 												item.rowSpan === 2 && "row-span-2",
-												group === "Screens" && !item.colSpan && "phone",
+												item.phone && "phone",
 												item.background === "surface" && "has-surface-bg",
 											]}
 											data-lightbox-index={index}
+											style={
+												item.phone && typeof item.src !== "string"
+													? `--w: ${item.src.width}; --x: ${item.phone.x}; --y: ${item.phone.y}`
+													: undefined
+											}
 											type="button"
 										>
 											{item.component === "swatch" ? (
@@ -320,18 +330,26 @@ const lightboxPreviewsToPreload = [
 	}
 
 	/* Screens size by width: the desktop shot keeps its own ratio and the
-	   phones share one 3:4 crop from the top, so they line up. */
+	   phones share one 3:4 tile. The shots carry their own glow and corners,
+	   so they sit straight on the card, without a tile shadow. */
 	.screens-grid {
 		grid-auto-rows: auto;
 	}
 
 	.phone {
 		aspect-ratio: 3 / 4;
+		mask-image: linear-gradient(#000 80%, transparent);
 	}
 
+	/* The phone shots have different canvases. Each tile shows the same
+	   1032px-wide window, starting 80px left of and 72px above the phone
+	   (--x, --y), so the phones share one size and offset. */
 	.phone img {
-		object-fit: cover;
-		object-position: top;
+		width: calc(var(--w) / 1032 * 100%);
+		max-width: none;
+		height: auto;
+		margin-top: calc((72 - var(--y)) / 1032 * 100%);
+		margin-left: calc((80 - var(--x)) / 1032 * 100%);
 	}
 
 	.showcase-item {
@@ -349,6 +367,10 @@ const lightboxPreviewsToPreload = [
 	.showcase-item:hover {
 		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 		transform: scale(1.06);
+	}
+
+	.screens-grid > .showcase-item {
+		box-shadow: none;
 	}
 
 	/* Sibling desaturation for showcase */
