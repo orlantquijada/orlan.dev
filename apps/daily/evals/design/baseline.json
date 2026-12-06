@@ -3145,7 +3145,8 @@
       },
       "screenshots": {
         "committed": false,
-        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them."
+        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them.",
+        "boards_url": "https://github.com/orlantquijada/orlan.dev/pull/119"
       },
       "synthesis": {
         "shipped": "A running-head site header on every page (a Daily Stoic wordmark, plus a Today link off today's entry). One oxblood ink accent on the drop cap, the liked heart and the today marker. The entry action row splits day navigation from Like and Copy link, with 44px targets and a visible Copy link label on mobile. Mobile hyphenation avoids short breaks. The calendar grid is one closed frame with a centered heading, the mobile grid looks tappable, and the title list has an 'All 30 entries' label. Every plain-text title gets curly quotes. A content typo in september/21 is fixed.",
