@@ -1,57 +1,108 @@
 "use client";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
-import { format, isSameDay, isThisMonth } from "date-fns";
-import type { MotionValue, PanInfo } from "motion/react";
+import { addMonths, format } from "date-fns";
+import type { PanInfo } from "motion/react";
 import { motion, useMotionValue, useTransform } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Dispatch, DragEvent, SetStateAction } from "react";
-import { useCallback, useState } from "react";
-import {
-  Root as CalendarRoot,
-  useCalendarContext,
-} from "@/components/Calendar";
-import UTurnLeftIcon from "@/icons/UTurnLeftIcon";
+import type { DragEvent, MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { getMonthDays } from "@/components/Calendar";
+import HeartSvg from "@/icons/HeartSvg";
+import type { Titles } from "@/lib/content";
 import type { Month } from "@/lib/like";
-import { monthSchema, monthSubjectsMap } from "@/lib/like";
+import { getAllLikedDates, monthSchema, monthSubjectsMap } from "@/lib/like";
 import { cn } from "@/lib/utils";
 import styles from "./DailyCalendar.module.css";
-import PreviewToast from "./PreviewToast";
 
 const Months = monthSchema.options;
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const NAVIGATION_OFFSET = 100;
-const calendarButtonClassName =
-  "flex size-8 cursor-pointer items-center justify-center rounded-sm border-none bg-none text-olive-11 transition-shadow focus-within:outline-none focus-within:ring-2 focus-within:ring-olive-7 hover:text-olive-12 active:outline-none active:ring-2 active:ring-olive-7 [&_span]:flex [&_span]:items-center [&_span]:justify-center";
+const controlClassName =
+  "flex h-9 min-w-9 items-center justify-center rounded-sm border border-olive-6 px-2 text-olive-12 transition-colors hover:border-olive-8 hover:bg-olive-3 focus-visible:outline-2 focus-visible:outline-olive-8 focus-visible:outline-offset-2";
 
-export function getPreviousMonth(month: Month) {
-  const i = Months.indexOf(month);
-  return Months[(i - 1 + Months.length) % Months.length];
-}
-
-export function getNextMonth(month: Month) {
-  const i = Months.indexOf(month);
-  return Months[(i + 1) % Months.length];
-}
-
-export function getMonthToday() {
-  return Months[new Date().getMonth()];
+function toMonth(date: Date) {
+  return Months[date.getMonth()];
 }
 
 function monthToDate(month: Month) {
   return new Date(new Date().getFullYear(), Months.indexOf(month), 1);
 }
 
-export default function DailyCalendar() {
+function dayKey(date: Date) {
+  return format(date, "yyyy-MM-dd");
+}
+
+const subscribeNever = () => () => undefined;
+
+// Read on the client only: the page is prerendered, so a build-time "today"
+// would be stale.
+function useTodayKey() {
+  return useSyncExternalStore(
+    subscribeNever,
+    () => dayKey(new Date()),
+    () => null
+  );
+}
+
+function useLikedDays(month: Month) {
+  const [days, setDays] = useState<string[]>([]);
+  useEffect(() => {
+    setDays(getAllLikedDates(month).map(({ day }) => day));
+  }, [month]);
+  return days;
+}
+
+function preventDragStart(event: DragEvent) {
+  event.preventDefault();
+}
+
+type Day = {
+  date: Date;
+  href: string;
+  isInCurrentMonth: boolean;
+  isLiked: boolean;
+  isToday: boolean;
+  label: string;
+  title: string | undefined;
+};
+
+export default function DailyCalendar({ titles }: { titles: Titles }) {
   const pathname = usePathname();
   const month = pathname.slice(1) as Month;
+  const monthDate = monthToDate(month);
+  const previousDate = addMonths(monthDate, -1);
+  const nextDate = addMonths(monthDate, 1);
 
-  const currentMonthDate = monthToDate(month);
-  const [selectedDate, setSelectedDate] = useState<Date>();
+  const todayKey = useTodayKey();
+  const likedDays = useLikedDays(month);
 
-  const previousMonth = getPreviousMonth(month);
-  const nextMonth = getNextMonth(month);
+  const days: Day[] = getMonthDays(monthDate).map(
+    ({ date, isInCurrentMonth }) => {
+      const day = String(date.getDate());
+      const title = isInCurrentMonth ? titles[month]?.[day] : undefined;
+      const isLiked = isInCurrentMonth && likedDays.includes(day);
+      const isToday = dayKey(date) === todayKey;
+      return {
+        date,
+        href: `/${toMonth(date)}/${day}`,
+        isInCurrentMonth,
+        isLiked,
+        isToday,
+        label: [
+          format(date, "MMMM d"),
+          title,
+          isToday && "today",
+          isLiked && "liked",
+        ]
+          .filter(Boolean)
+          .join(", "),
+        title,
+      };
+    }
+  );
+  const isThisMonth = todayKey?.startsWith(format(monthDate, "yyyy-MM"));
 
   const x = useMotionValue(0);
   const opacity = useTransform(
@@ -59,179 +110,194 @@ export default function DailyCalendar() {
     [-NAVIGATION_OFFSET, 0, NAVIGATION_OFFSET],
     [0.1, 1, 0.1]
   );
-  const goToNextMonth = useCallback(() => {
-    window.history.pushState(null, "", `/${nextMonth}`);
-  }, [nextMonth]);
-  const goToPreviousMonth = useCallback(() => {
-    window.history.pushState(null, "", `/${previousMonth}`);
-  }, [previousMonth]);
+
+  function handleDragEnd(
+    _: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) {
+    const target =
+      info.offset.x > NAVIGATION_OFFSET
+        ? previousDate
+        : info.offset.x < -NAVIGATION_OFFSET && nextDate;
+    if (target) {
+      window.history.pushState(null, "", `/${toMonth(target)}`);
+    }
+  }
+
+  // A mouse drag that ends on the cell it started on still fires a click.
+  // The grid springs back to x = 0 after a drag, so a moved grid means a drag.
+  function preventClickAfterDrag(event: ReactMouseEvent) {
+    if (x.get() !== 0) {
+      event.preventDefault();
+    }
+  }
 
   return (
     <>
-      <CalendarRoot value={currentMonthDate}>
-        <header className="flex w-full items-center md:justify-between">
-          <h1 className="text-base md:text-xl">
-            {format(currentMonthDate, "MMM y")}
-          </h1>
+      <header className="flex w-full flex-col gap-1">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-olive-11 text-sm tracking-[0.14em] uppercase md:text-base">
+            {format(monthDate, "MMMM y")}
+          </p>
 
-          <motion.h2
-            className="text-olive-11 ml-2.5 text-base italic md:ml-[initial] md:text-xl"
-            style={{ opacity }}
-          >
-            {monthSubjectsMap[month]}
-          </motion.h2>
-
-          <div className="ml-auto flex md:ml-[initial]">
-            {!isThisMonth(currentMonthDate) && (
+          <nav aria-label="Months" className="flex items-center gap-1.5">
+            {todayKey && !isThisMonth ? (
               <Link
-                className={calendarButtonClassName}
-                href={`/${getMonthToday()}`}
+                className={cn(controlClassName, "px-3 text-base")}
+                href={`/${toMonth(new Date())}`}
+                title="Go to this month"
               >
-                <span>
-                  <UTurnLeftIcon />
-                </span>
+                Today
               </Link>
-            )}
-
+            ) : null}
             <Link
-              className={calendarButtonClassName}
-              href={`/${previousMonth}`}
+              aria-label={`Previous month, ${format(previousDate, "MMMM")}`}
+              className={controlClassName}
+              href={`/${toMonth(previousDate)}`}
+              title={format(previousDate, "MMMM")}
             >
-              <span>
-                <ChevronLeftIcon />
-              </span>
+              <ChevronLeftIcon height={18} width={18} />
             </Link>
-
-            <Link className={calendarButtonClassName} href={`/${nextMonth}`}>
-              <span>
-                <ChevronRightIcon />
-              </span>
+            <Link
+              aria-label={`Next month, ${format(nextDate, "MMMM")}`}
+              className={controlClassName}
+              href={`/${toMonth(nextDate)}`}
+              title={format(nextDate, "MMMM")}
+            >
+              <ChevronRightIcon height={18} width={18} />
             </Link>
-          </div>
-        </header>
-
-        <div className="flex w-full flex-col gap-4">
-          <div className="grid grid-cols-7">
-            {weekdays.map((weekday) => (
-              <span
-                className="text-olive-11 text-center text-base md:text-left"
-                key={weekday}
-              >
-                {weekday}
-              </span>
-            ))}
-          </div>
-
-          <Days
-            next={goToNextMonth}
-            opacity={opacity}
-            prev={goToPreviousMonth}
-            selectedDate={selectedDate}
-            setSelectedDate={setSelectedDate}
-            x={x}
-          />
+          </nav>
         </div>
-      </CalendarRoot>
-      <PreviewToast
-        selectedDate={selectedDate}
-        setSelectedDate={setSelectedDate}
-      />
+
+        <motion.h1
+          className="text-olive-12 text-[2rem] leading-tight font-medium md:text-[2.75rem]"
+          style={{ opacity }}
+        >
+          {monthSubjectsMap[month]}
+        </motion.h1>
+      </header>
+
+      <motion.div
+        className="w-full"
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.3}
+        dragMomentum={false}
+        onClickCapture={preventClickAfterDrag}
+        onDragEnd={handleDragEnd}
+        style={{ opacity, x }}
+      >
+        <div aria-hidden className="grid grid-cols-7 pb-2">
+          {weekdays.map((weekday) => (
+            <span
+              className="text-olive-11 text-center text-sm md:px-2.5 md:text-left md:text-base"
+              key={weekday}
+            >
+              {weekday}
+            </span>
+          ))}
+        </div>
+
+        <div className="md:border-olive-5 grid grid-cols-7 md:border-t md:border-l">
+          {days.map((day) => (
+            <DayCell day={day} key={day.href} />
+          ))}
+        </div>
+      </motion.div>
+
+      <ol
+        aria-label={`${format(monthDate, "MMMM")} entries`}
+        className="w-full list-none p-0 md:hidden"
+      >
+        {days
+          .filter((day) => day.isInCurrentMonth)
+          .map((day) => (
+            <DayRow day={day} key={day.href} />
+          ))}
+      </ol>
     </>
   );
 }
 
-function Days({
-  selectedDate,
-  setSelectedDate,
-  next,
-  prev,
-  opacity,
-  x,
-}: {
-  next: () => void;
-  prev: () => void;
-  selectedDate: Date | undefined;
-  setSelectedDate: Dispatch<SetStateAction<Date | undefined>>;
-  x: MotionValue<number>;
-  opacity: MotionValue<number>;
-}) {
-  const { days } = useCalendarContext();
-  const handleDragEnd = useCallback(
-    (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-      const offset = info.offset.x;
-
-      if (offset > NAVIGATION_OFFSET) {
-        prev();
-      } else if (offset < -NAVIGATION_OFFSET) {
-        next();
-      }
-    },
-    [next, prev]
-  );
-
-  return (
-    <motion.div
-      className="pb-20"
-      drag="x"
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.3}
-      dragMomentum={false}
-      onDragEnd={handleDragEnd}
-      style={{ opacity, x }}
-    >
-      <div className="md:border-olive-3 grid grid-cols-7 md:border">
-        {days.map(({ date, isInCurrentMonth, isToday }) => (
-          <DayButton
-            date={date}
-            isInCurrentMonth={isInCurrentMonth}
-            isSelected={Boolean(selectedDate && isSameDay(date, selectedDate))}
-            isToday={isToday}
-            key={date.toString()}
-            setSelectedDate={setSelectedDate}
-          />
-        ))}
-      </div>
-    </motion.div>
-  );
+function Liked() {
+  return <HeartSvg aria-hidden className="text-liked size-2.5 shrink-0" />;
 }
 
-function preventDragStart(event: DragEvent<HTMLButtonElement>) {
-  event.preventDefault();
-}
-
-function DayButton({
-  date,
-  isInCurrentMonth,
-  isSelected,
-  isToday,
-  setSelectedDate,
-}: {
-  date: Date;
-  isInCurrentMonth: boolean;
-  isSelected: boolean;
-  isToday: boolean;
-  setSelectedDate: Dispatch<SetStateAction<Date | undefined>>;
-}) {
-  const handleClick = useCallback(
-    () => setSelectedDate(date),
-    [date, setSelectedDate]
-  );
-
+function DayCell({ day }: { day: Day }) {
   return (
-    <button
+    <Link
+      aria-label={day.label}
       className={cn(
         styles.day,
-        "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-25 md:place-items-start md:border",
-        isToday &&
-          "text-olive-10 before:bg-olive-3 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.5em] md:before:left-[0.5em]",
-        isSelected && "underline",
-        !isInCurrentMonth && "text-olive-8"
+        "hover:bg-olive-3 focus-visible:outline-olive-8 relative flex h-12 flex-col items-center justify-center gap-0.5 transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
+        "md:border-olive-5 md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:border-r md:border-b md:p-2.5",
+        day.isToday && "md:bg-olive-2"
       )}
-      onClick={handleClick}
+      href={day.href}
       onDragStart={preventDragStart}
-      type="button"
+      prefetch={false}
     >
-      <span className="z-10">{format(date, "d")}</span>
-    </button>
+      <span className="flex items-center gap-1.5">
+        <span
+          className={cn(
+            "grid size-7 place-items-center rounded-full text-base leading-none tabular-nums md:-ml-1.5",
+            day.isInCurrentMonth ? "text-olive-12" : "text-olive-10",
+            day.isToday && "bg-olive-12 text-olive-1"
+          )}
+        >
+          {format(day.date, "d")}
+        </span>
+        {day.isLiked ? (
+          <span className="hidden md:inline">
+            <Liked />
+          </span>
+        ) : null}
+      </span>
+      {day.isLiked ? (
+        <span className="absolute bottom-0.5 md:hidden">
+          <Liked />
+        </span>
+      ) : null}
+      {day.title ? (
+        <span className="text-olive-11 hidden text-[0.9375rem] leading-snug md:line-clamp-3">
+          {day.title}
+        </span>
+      ) : null}
+    </Link>
+  );
+}
+
+function DayRow({ day }: { day: Day }) {
+  return (
+    <li className="border-olive-4 border-t first:border-t-0">
+      <Link
+        className="hover:bg-olive-2 -mx-2 flex items-baseline gap-3 px-2 py-3 transition-colors"
+        href={day.href}
+        prefetch={false}
+      >
+        <span
+          className={cn(
+            "text-olive-11 w-7 shrink-0 text-right tabular-nums",
+            day.isToday && "text-olive-12 font-semibold"
+          )}
+        >
+          {format(day.date, "d")}
+        </span>
+        <span className="text-olive-12 flex-1 text-lg leading-snug">
+          {day.title ?? "Untitled"}
+          {day.isToday ? (
+            <span className="text-olive-11 ml-2 text-sm tracking-[0.14em] uppercase">
+              Today
+            </span>
+          ) : null}
+        </span>
+        {day.isLiked ? (
+          <span className="self-center">
+            <Liked />
+            <span className="sr-only">Liked</span>
+          </span>
+        ) : null}
+      </Link>
+    </li>
   );
 }
