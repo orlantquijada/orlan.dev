@@ -75,7 +75,7 @@ function SendButton() {
 				)}
 				type="button"
 			>
-				<span className={bulletStyles({ className: "bg-accent" })} />
+				<span className={`${bulletClass} bg-accent`} />
 				Send me a message
 			</button>
 		</ContactDialog>
@@ -100,12 +100,7 @@ function MenuItem(props: { Icon: ReactNode; children: ReactNode }) {
 	);
 }
 
-function ConnectLink(props: {
-	href: string;
-	label: string;
-	Icon: ReactNode;
-	className?: string;
-}) {
+function ConnectLink(props: { href: string; label: string; Icon: ReactNode }) {
 	const { href, label, Icon } = props;
 
 	return (
@@ -126,7 +121,7 @@ function ConnectLink(props: {
 const links: Array<{
 	href: string;
 	label: string;
-	color: `bg-accent-${"blue" | "pink" | "violet"}`;
+	color: `bg-accent-${"blue" | "violet"}`;
 }> = [
 	{ color: "bg-accent-blue", href: "/notes", label: "Notes" },
 	{ color: "bg-accent-violet", href: "/work", label: "Work" },
@@ -146,7 +141,7 @@ function Nav({ onNavigate }: { onNavigate: () => void }) {
 									/>
 								}
 							>
-								<span className={bulletStyles({ className: link.color })} />
+								<span className={`${bulletClass} ${link.color}`} />
 								{link.label}
 							</MenuItem>
 						</a>
@@ -171,4 +166,4 @@ const menuItemStyles = cva(
 		},
 	}
 );
-const bulletStyles = cva(["h-2 w-2 justify-self-center rounded-full"]);
+const bulletClass = "h-2 w-2 justify-self-center rounded-full";

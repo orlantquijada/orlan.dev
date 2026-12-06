@@ -1,6 +1,5 @@
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { transitions } from "@repo/utils";
-import { cva } from "cva";
 import type { Variants } from "motion/react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { RefObject } from "react";
@@ -93,7 +92,7 @@ export function Menu() {
 							>
 								<motion.div
 									animate="open"
-									className={twMerge(contentStyles({ translucent: true }))}
+									className={`${styles.menuContent} border-gray7 bg-gray1 dark:border-gray6 dark:bg-gray-a3 max-h-[80vh] overflow-hidden rounded-lg border p-8 pb-0 shadow-sm dark:backdrop-blur-md dark:backdrop-brightness-75`}
 									exit="closed"
 									initial="closed"
 									style={{
@@ -156,25 +155,3 @@ function MenuIcon() {
 		</svg>
 	);
 }
-
-const contentStyles = cva(
-	[
-		"max-h-[80vh] overflow-hidden p-8 pb-0",
-		"border-gray7 bg-gray1 dark:border-gray6 rounded-lg border shadow-sm",
-		styles.menuContent,
-	],
-	{
-		defaultVariants: {
-			translucent: false,
-		},
-		variants: {
-			translucent: {
-				false: ["dark:bg-gray3"],
-				true: [
-					"dark:bg-gray-a3",
-					"dark:backdrop-blur-md dark:backdrop-brightness-75",
-				],
-			},
-		},
-	}
-);
