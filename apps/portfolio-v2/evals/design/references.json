@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Rauno Freiberg",
+    "urls": [
+      "https://rauno.me",
+      "https://rauno.me/craft"
+    ],
+    "why_chosen": "Benchmark for interaction-led design engineering. Bold type-as-hero landing and a dense, media-rich craft grid map to the subject's /work. Note: the home page scrolls inside a container, so the -full shots equal the viewport.",
+    "files": [
+      "portfolio-v2/refs/rauno-craft-desktop-full.webp",
+      "portfolio-v2/refs/rauno-craft-desktop.webp",
+      "portfolio-v2/refs/rauno-craft-mobile-full.webp",
+      "portfolio-v2/refs/rauno-craft-mobile.webp",
+      "portfolio-v2/refs/rauno-home-desktop-full.webp",
+      "portfolio-v2/refs/rauno-home-desktop.webp",
+      "portfolio-v2/refs/rauno-home-mobile-full.webp",
+      "portfolio-v2/refs/rauno-home-mobile.webp"
+    ]
+  },
+  {
+    "name": "Emil Kowalski",
+    "urls": [
+      "https://emilkowal.ski",
+      "https://emilkowal.ski/ui/developing-taste"
+    ],
+    "why_chosen": "Gold standard for a quiet, single-column design-engineer site. Tiny type, generous vertical rhythm, and an excellent long-form post with a serif pull quote.",
+    "files": [
+      "portfolio-v2/refs/emilkowalski-home-desktop-full.webp",
+      "portfolio-v2/refs/emilkowalski-home-desktop.webp",
+      "portfolio-v2/refs/emilkowalski-home-mobile-full.webp",
+      "portfolio-v2/refs/emilkowalski-home-mobile.webp",
+      "portfolio-v2/refs/emilkowalski-post-desktop-full.webp",
+      "portfolio-v2/refs/emilkowalski-post-desktop.webp",
+      "portfolio-v2/refs/emilkowalski-post-mobile-full.webp",
+      "portfolio-v2/refs/emilkowalski-post-mobile.webp"
+    ]
+  },
+  {
+    "name": "Paco Coursey",
+    "urls": [
+      "https://paco.me",
+      "https://paco.me/writing/redesign-2021"
+    ],
+    "why_chosen": "Most restrained reference. Small sans, a multi-column Building/Projects/Writing index, italic accents, and a post with margin sidenotes. Calibrates 'less but better'.",
+    "files": [
+      "portfolio-v2/refs/paco-home-desktop-full.webp",
+      "portfolio-v2/refs/paco-home-desktop.webp",
+      "portfolio-v2/refs/paco-home-mobile-full.webp",
+      "portfolio-v2/refs/paco-home-mobile.webp",
+      "portfolio-v2/refs/paco-post-desktop-full.webp",
+      "portfolio-v2/refs/paco-post-desktop.webp",
+      "portfolio-v2/refs/paco-post-mobile-full.webp",
+      "portfolio-v2/refs/paco-post-mobile.webp"
+    ]
+  },
+  {
+    "name": "Lee Robinson",
+    "urls": [
+      "https://leerob.com",
+      "https://leerob.com/product-engineers"
+    ],
+    "why_chosen": "Serif-forward, notes-heavy personal site. Its 'Notes' index plus long-form essays parallel the subject's /notes and /notes/<slug>. Shows serif headings over plain prose.",
+    "files": [
+      "portfolio-v2/refs/leerob-home-desktop-full.webp",
+      "portfolio-v2/refs/leerob-home-desktop.webp",
+      "portfolio-v2/refs/leerob-home-mobile-full.webp",
+      "portfolio-v2/refs/leerob-home-mobile.webp",
+      "portfolio-v2/refs/leerob-post-desktop-full.webp",
+      "portfolio-v2/refs/leerob-post-desktop.webp",
+      "portfolio-v2/refs/leerob-post-mobile-full.webp",
+      "portfolio-v2/refs/leerob-post-mobile.webp"
+    ]
+  },
+  {
+    "name": "Jakub Krehel",
+    "urls": [
+      "https://jakub.kr",
+      "https://jakub.kr/writing/details-that-make-interfaces-feel-better"
+    ],
+    "why_chosen": "Current (2026) design-engineer portfolio. Its terse project list with muted descriptors, and a post with interactive inline demos, match the subject's code-snippet notes.",
+    "files": [
+      "portfolio-v2/refs/jakub-home-desktop-full.webp",
+      "portfolio-v2/refs/jakub-home-desktop.webp",
+      "portfolio-v2/refs/jakub-home-mobile-full.webp",
+      "portfolio-v2/refs/jakub-home-mobile.webp",
+      "portfolio-v2/refs/jakub-post-desktop-full.webp",
+      "portfolio-v2/refs/jakub-post-desktop.webp",
+      "portfolio-v2/refs/jakub-post-mobile-full.webp",
+      "portfolio-v2/refs/jakub-post-mobile.webp"
+    ]
+  },
+  {
+    "name": "Delba de Oliveira",
+    "urls": [
+      "https://delba.dev",
+      "https://delba.dev/developer-education-principles"
+    ],
+    "why_chosen": "Two-column layout with a sticky 'About me' rail beside a serif work list. Good reference for a CTA ('Let's talk') and a numbered long-form TOC.",
+    "files": [
+      "portfolio-v2/refs/delba-home-desktop-full.webp",
+      "portfolio-v2/refs/delba-home-desktop.webp",
+      "portfolio-v2/refs/delba-home-mobile-full.webp",
+      "portfolio-v2/refs/delba-home-mobile.webp",
+      "portfolio-v2/refs/delba-post-desktop-full.webp",
+      "portfolio-v2/refs/delba-post-desktop.webp",
+      "portfolio-v2/refs/delba-post-mobile-full.webp",
+      "portfolio-v2/refs/delba-post-mobile.webp"
+    ]
+  }
+]
