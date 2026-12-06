@@ -49,6 +49,7 @@ const previewUrl = new URL(previewImage, Astro.site).href;
 	</head>
 	<body>
 		<slot />
+		<!-- biome-ignore lint/suspicious/useScopedStyles: The reset and root styles apply across the page. -->
 		<style is:global>
 			/* add global styles + reset */
 			*,
@@ -61,6 +62,7 @@ const previewUrl = new URL(previewImage, Astro.site).href;
 			* {
 				min-width: 0;
 			}
+			/* biome-ignore lint/suspicious/useBaseline: Browsers without this selector use the default selection colors. */
 			::selection {
 				color: var(--selection-color);
 				background-color: var(--selection-bg);

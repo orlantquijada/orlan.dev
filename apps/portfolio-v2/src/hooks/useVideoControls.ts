@@ -1,4 +1,5 @@
-import { type ComponentRef, useEffect, useRef, useState } from "react";
+import type { ComponentRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function useVideoControls() {
 	const videoRef = useRef<ComponentRef<"video">>(null);

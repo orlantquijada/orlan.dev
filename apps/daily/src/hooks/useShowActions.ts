@@ -39,7 +39,7 @@ function useIsContentScrollable() {
 
   useLayoutEffect(() => {
     const htmlElement = document.querySelector("html");
-    const content = document.getElementById(CONTENT_ID);
+    const content = document.querySelector(`#${CONTENT_ID}`);
     const contentClientHeight = content?.clientHeight;
 
     if (htmlElement && contentClientHeight) {

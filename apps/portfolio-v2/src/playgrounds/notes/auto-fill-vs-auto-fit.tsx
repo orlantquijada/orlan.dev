@@ -1,10 +1,6 @@
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
-import {
-	type ComponentProps,
-	type CSSProperties,
-	useRef,
-	useState,
-} from "react";
+import type { ComponentProps, CSSProperties } from "react";
+import { useRef, useState } from "react";
 
 import { Button } from "@/components/Button";
 
@@ -33,7 +29,7 @@ export default function Demo() {
 	return (
 		<div className="flex flex-col">
 			<div
-				className="relative flex max-w-full resize flex-col justify-between gap-4 overflow-auto rounded-xl border border-gray-a9 border-dashed bg-gray-a4 p-2"
+				className="border-gray-a9 bg-gray-a4 relative flex max-w-full resize flex-col justify-between gap-4 overflow-auto rounded-xl border border-dashed p-2"
 				ref={ref}
 			>
 				<div
@@ -54,7 +50,7 @@ export default function Demo() {
 
 					<Button
 						aria-label="Reset demo size"
-						className="grid aspect-square h-8 place-items-center p-0 text-gray-a11"
+						className="text-gray-a11 grid aspect-square h-8 place-items-center p-0"
 						onClick={handleResetShowcase}
 						translucent
 					>
@@ -68,9 +64,9 @@ export default function Demo() {
 
 function Card() {
 	return (
-		<div className="flex h-48 flex-col rounded-lg bg-gray5 p-1">
-			<div className="h-4/5 w-full rounded-md bg-gray7" />
-			<p className="flex grow items-center text-gray11">lorem ipsum</p>
+		<div className="bg-gray5 flex h-48 flex-col rounded-lg p-1">
+			<div className="bg-gray7 h-4/5 w-full rounded-md" />
+			<p className="text-gray11 flex grow items-center">lorem ipsum</p>
 		</div>
 	);
 }
@@ -103,7 +99,7 @@ function ToggleButton({ children, ...props }: ComponentProps<"button">) {
 	return (
 		<button
 			{...props}
-			className="flex h-8 items-center rounded-md border border-transparent px-3 text-gray-a11 first:rounded-l-md last:rounded-r-md data-[state=on]:border-gray-a5 data-[state=on]:bg-gray-a5 data-[state=on]:font-bold data-[state=on]:text-gray-a12 data-[state=on]:italic"
+			className="text-gray-a11 data-[state=on]:border-gray-a5 data-[state=on]:bg-gray-a5 data-[state=on]:text-gray-a12 flex h-8 items-center rounded-md border border-transparent px-3 first:rounded-l-md last:rounded-r-md data-[state=on]:font-bold data-[state=on]:italic"
 		>
 			<code className="text-sm leading-none">{children}</code>
 		</button>

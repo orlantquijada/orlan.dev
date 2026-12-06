@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getLikes } from "@/lib/actions";
-import { getAllLikedDates, type Month } from "@/lib/like";
+import type { Month } from "@/lib/like";
+import { getAllLikedDates } from "@/lib/like";
 
 export function useLikes(month?: Month) {
   const [likes, setLikes] = useState<Like[]>([]);

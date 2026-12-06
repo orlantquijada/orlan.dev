@@ -8,7 +8,7 @@ allowBuilds:
   sharp: true
 
 catalog:
-  "@biomejs/biome": 2.5.14
+  "@biomejs/biome": 2.6.10
   "@date-fns/tz": 1.5.0
   "@pandacss/dev": 1.12.1
   "@pandacss/preset-panda": 1.12.1
@@ -21,7 +21,7 @@ catalog:
   tailwind-merge: ^3.7.3
   tailwindcss: ^4.3.5
   typescript: 6.0.3
-  ultracite: 7.12.0
+  ultracite: 8.3.2
 
 catalogs:
   react19:

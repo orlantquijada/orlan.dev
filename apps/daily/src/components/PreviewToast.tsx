@@ -1,15 +1,14 @@
 "use client";
 
-import { AnimatePresence, motion, type Variants } from "motion/react";
+import type { Variants } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import {
-  type ComponentProps,
-  type Dispatch,
-  type SetStateAction,
-  useEffect,
-} from "react";
-import useSWR, { type Fetcher } from "swr";
-import { type Daily, type DailyDate, monthSchema } from "@/lib/like";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+import { useEffect } from "react";
+import type { Fetcher } from "swr";
+import useSWR from "swr";
+import type { Daily, DailyDate } from "@/lib/like";
+import { monthSchema } from "@/lib/like";
 import { stripMarkdown } from "@/lib/utils";
 import styles from "./PreviewToast.module.css";
 
@@ -54,7 +53,7 @@ export default function PreviewToast({
       {selectedDate ? (
         <motion.div
           animate="show"
-          className="fixed inset-x-0 bottom-(--content-padding-y) z-10 mx-auto flex h-(--toast-height) w-[calc(100%-var(--viewport-padding))] max-w-[calc(var(--content-max-width)-var(--viewport-padding))] items-center justify-between gap-4 rounded-lg border border-olive-6 bg-olive-1 p-3"
+          className="border-olive-6 bg-olive-1 fixed inset-x-0 bottom-(--content-padding-y) z-10 mx-auto flex h-(--toast-height) w-[calc(100%-var(--viewport-padding))] max-w-[calc(var(--content-max-width)-var(--viewport-padding))] items-center justify-between gap-4 rounded-lg border p-3"
           exit="hide"
           initial="hide"
           key={selectedDate.toString()}
@@ -69,7 +68,7 @@ export default function PreviewToast({
 
           {daily ? (
             <Link
-              className="grid h-full place-items-center rounded-sm bg-transparent px-2 text-base text-olive-11 transition-[box-shadow,background-color] hover:bg-olive-3 focus:bg-olive-3 focus:outline-none focus:ring-2 focus:ring-olive-7 focus:ring-offset-2 md:px-3 md:text-lg"
+              className="text-olive-11 hover:bg-olive-3 focus:bg-olive-3 focus:ring-olive-7 grid h-full place-items-center rounded-sm bg-transparent px-2 text-base transition-[box-shadow,background-color] focus:ring-2 focus:ring-offset-2 focus:outline-none md:px-3 md:text-lg"
               href={`/${month}/${day}`}
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
@@ -86,7 +85,7 @@ function Title(props: ComponentProps<"span">) {
   return (
     <span
       {...props}
-      className="block truncate font-bold text-base text-olive-11 md:text-lg"
+      className="text-olive-11 block truncate text-base font-bold md:text-lg"
     />
   );
 }

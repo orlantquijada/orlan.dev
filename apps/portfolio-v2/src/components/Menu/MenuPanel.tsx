@@ -18,7 +18,7 @@ export function MenuPanel({ onNavigate }: { onNavigate: () => void }) {
 			<Nav onNavigate={onNavigate} />
 
 			<div>
-				<h4 className="mb-3 text-gray10 dark:text-gray11">Connect</h4>
+				<h4 className="text-gray10 dark:text-gray11 mb-3">Connect</h4>
 				<div className="group/item flex flex-col">
 					<ConnectLink
 						href="https://twitter.com/orlantquijada"
@@ -93,7 +93,7 @@ function MenuItem(props: { Icon: ReactNode; children: ReactNode }) {
 			})}
 		>
 			{children}
-			<div className="-mx-2 opacity-0 group-focus-within/menu:opacity-100 group-hover/menu:opacity-100 motion-safe:transition-all motion-safe:group-hover/menu:translate-x-1 motion-safe:group-focus-within/menu:translate-x-1">
+			<div className="-mx-2 opacity-0 group-focus-within/menu:opacity-100 group-hover/menu:opacity-100 motion-safe:transition-all motion-safe:group-focus-within/menu:translate-x-1 motion-safe:group-hover/menu:translate-x-1">
 				{Icon}
 			</div>
 		</div>
@@ -110,7 +110,7 @@ function ConnectLink(props: {
 
 	return (
 		<a
-			className="group/item opacity-100 transition-all duration-250 ease-out hover:opacity-100 group-hover/item:opacity-50"
+			className="group/item opacity-100 transition-all duration-250 ease-out group-hover/item:opacity-50 hover:opacity-100"
 			href={href}
 			rel="noopener noreferrer"
 			target="_blank"
@@ -142,7 +142,7 @@ function Nav({ onNavigate }: { onNavigate: () => void }) {
 							<MenuItem
 								Icon={
 									<ArrowRight
-										className={`h-4 w-4 text-gray10 ${styles.icon}`}
+										className={`text-gray10 h-4 w-4 ${styles.icon}`}
 									/>
 								}
 							>

@@ -7,7 +7,7 @@ const { ...props } = Astro.props;
 
 <blockquote
 	{...props}
-	class="relative text-gray11 *:after:absolute *:after:ml-0.5 *:after:content-[close-quote]"
+	class="text-gray11 relative *:after:absolute *:after:ml-0.5 *:after:content-[close-quote]"
 >
 	<slot />
 </blockquote>

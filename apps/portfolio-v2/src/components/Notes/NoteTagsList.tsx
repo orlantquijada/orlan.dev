@@ -1,10 +1,11 @@
 import { useStore } from "@nanostores/react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { type ComponentProps, type Ref, useCallback, useEffect } from "react";
+import type { ComponentProps, Ref } from "react";
+import { useCallback, useEffect } from "react";
 import { useHasMounted } from "@/hooks/useHasMounted";
 import Close from "@/icons/cross.svg?react";
-
-import { getNeighborhoodsIntersection, type TagGraphMap } from "@/lib/notes";
+import type { TagGraphMap } from "@/lib/notes";
+import { getNeighborhoodsIntersection } from "@/lib/notes";
 import {
 	$selectedTags,
 	addTag,

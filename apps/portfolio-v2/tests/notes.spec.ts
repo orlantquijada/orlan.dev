@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-const DEDUPED_URL = /\/notes\?tags=css$/;
-const CSS_SELECTED_URL = /tags=css/;
-const WORK_URL = /\/work/;
-const NOTES_URL = /\/notes$/;
+const DEDUPED_URL = /\/notes\?tags=css$/u;
+const CSS_SELECTED_URL = /tags=css/u;
+const WORK_URL = /\/work/u;
+const NOTES_URL = /\/notes$/u;
 
 test("draft notes have no public route while published notes remain reachable", async ({
 	page,

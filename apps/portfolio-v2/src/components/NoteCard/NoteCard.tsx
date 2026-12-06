@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import type { CSSProperties } from "react";
 import { twMerge } from "tailwind-merge";
-
-import { getViewTransitionName, type NoteFrontmatter } from "@/lib/notes";
+import type { NoteFrontmatter } from "@/lib/notes";
+import { getViewTransitionName } from "@/lib/notes";
 import { noteCardStyles } from "./styles";
 
 export type NoteCardProps = NoteFrontmatter & {
@@ -16,7 +16,7 @@ export default function NoteCard(props: NoteCardProps) {
 		<a className={twMerge(noteCardStyles())} href={href}>
 			<h3 className="font-medium">{title}</h3>
 			{description ? (
-				<p className="text-gray10 text-sm dark:text-gray11">{description}</p>
+				<p className="text-gray10 dark:text-gray11 text-sm">{description}</p>
 			) : null}
 		</a>
 	);
@@ -55,7 +55,7 @@ export function MotionNoteCard(props: MotionNoteCardProps) {
 				{title}
 			</h2>
 			{description ? (
-				<p className="text-gray10 text-sm dark:text-gray11">{description}</p>
+				<p className="text-gray10 dark:text-gray11 text-sm">{description}</p>
 			) : null}
 		</motion.a>
 	);

@@ -14,9 +14,7 @@
   background-size: 400% 100%;
   border-radius: 0.5rem;
 
-  & {
-    animation: shimmer 8s ease-in-out infinite;
-  }
+  animation: shimmer 8s ease-in-out infinite;
 }
 
 @keyframes shimmer {

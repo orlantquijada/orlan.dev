@@ -2,28 +2,19 @@
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { format, isSameDay, isThisMonth } from "date-fns";
-import {
-  type MotionValue,
-  motion,
-  type PanInfo,
-  useMotionValue,
-  useTransform,
-} from "motion/react";
+import type { MotionValue, PanInfo } from "motion/react";
+import { motion, useMotionValue, useTransform } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  type Dispatch,
-  type DragEvent,
-  type SetStateAction,
-  useCallback,
-  useState,
-} from "react";
+import type { Dispatch, DragEvent, SetStateAction } from "react";
+import { useCallback, useState } from "react";
 import {
   Root as CalendarRoot,
   useCalendarContext,
 } from "@/components/Calendar";
 import UTurnLeftIcon from "@/icons/UTurnLeftIcon";
-import { type Month, monthSchema, monthSubjectsMap } from "@/lib/like";
+import type { Month } from "@/lib/like";
+import { monthSchema, monthSubjectsMap } from "@/lib/like";
 import { cn } from "@/lib/utils";
 import styles from "./DailyCalendar.module.css";
 import PreviewToast from "./PreviewToast";
@@ -84,7 +75,7 @@ export default function DailyCalendar() {
           </h1>
 
           <motion.h2
-            className="ml-2.5 text-base text-olive-11 italic md:ml-[initial] md:text-xl"
+            className="text-olive-11 ml-2.5 text-base italic md:ml-[initial] md:text-xl"
             style={{ opacity }}
           >
             {monthSubjectsMap[month]}
@@ -123,7 +114,7 @@ export default function DailyCalendar() {
           <div className="grid grid-cols-7">
             {weekdays.map((weekday) => (
               <span
-                className="text-center text-base text-olive-11 md:text-left"
+                className="text-olive-11 text-center text-base md:text-left"
                 key={weekday}
               >
                 {weekday}
@@ -188,7 +179,7 @@ function Days({
       onDragEnd={handleDragEnd}
       style={{ opacity, x }}
     >
-      <div className="grid grid-cols-7 md:border md:border-olive-3">
+      <div className="md:border-olive-3 grid grid-cols-7 md:border">
         {days.map(({ date, isInCurrentMonth, isToday }) => (
           <DayButton
             date={date}
@@ -230,9 +221,9 @@ function DayButton({
     <button
       className={cn(
         styles.day,
-        "grid h-16 cursor-pointer place-items-center border-t border-t-olive-3 bg-background p-4 text-base text-foreground leading-none transition-colors duration-75 hover:bg-olive-2 focus:outline-olive-7 md:h-25 md:place-items-start md:border md:border-olive-3",
+        "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-25 md:place-items-start md:border",
         isToday &&
-          "relative text-olive-10 before:absolute before:size-[2em] before:rounded-full before:bg-olive-3 md:before:top-[0.5em] md:before:left-[0.5em]",
+          "text-olive-10 before:bg-olive-3 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.5em] md:before:left-[0.5em]",
         isSelected && "underline",
         !isInCurrentMonth && "text-olive-8"
       )}

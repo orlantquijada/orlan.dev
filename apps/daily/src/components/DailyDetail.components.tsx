@@ -21,7 +21,7 @@ export const bodyComponents = {
   ),
   li: (props) => <li {...props} className="text-xl" />,
   ol: (props) => <ol {...props} className="my-0 [all:revert]" />,
-  p: (props) => <p {...props} className="not-first:indent-[2em] text-xl" />,
+  p: (props) => <p {...props} className="text-xl not-first:indent-[2em]" />,
   span: (props) => <span {...props} className="text-xl" />,
   Text: (props) => <span {...props} className="text-xl" />,
   ul: (props) => <ul {...props} className="my-6 px-10 [all:revert]" />,

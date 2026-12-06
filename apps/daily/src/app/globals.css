@@ -33,22 +33,23 @@ body {
   background: var(--color-background);
 }
 
+/* biome-ignore lint/suspicious/useBaseline: Browsers without this selector use the default selection color. */
 ::selection {
   background: var(--olive-5);
 }
 
 @keyframes fade-in {
   from {
+    opacity: 0;
     mask:
       linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 150% 0 / 400%
       no-repeat;
-    opacity: 0;
   }
 
   to {
+    opacity: 1;
     mask:
       linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 0 / 400%
       no-repeat;
-    opacity: 1;
   }
 }

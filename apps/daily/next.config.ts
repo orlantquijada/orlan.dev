@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
 };
 
 const withMDX = createMDX({
-  extension: /\.(md|mdx)$/,
+  extension: /\.mdx?$/u,
 
   options: {
     remarkPlugins: [

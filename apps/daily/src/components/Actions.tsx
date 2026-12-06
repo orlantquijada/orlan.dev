@@ -3,13 +3,8 @@
 import { ArrowLeftIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { motion } from "motion/react";
 import Link from "next/link";
-import {
-  type ComponentProps,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { ComponentProps } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { useLikedContext } from "@/hooks/useLikedContext";
 import {
@@ -91,7 +86,7 @@ export default function Actions({
           animate={open ? "visible" : "hidden"}
           className={cn(
             styles.actionsContainer,
-            "flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg bg-olive-4 opacity-100 focus-within:bg-olive-4 focus-within:opacity-100 focus-within:ring-2 focus-within:ring-background hover:bg-olive-4 hover:opacity-100 md:bg-transparent md:opacity-75",
+            "bg-olive-4 focus-within:bg-olive-4 focus-within:ring-background hover:bg-olive-4 flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg opacity-100 focus-within:opacity-100 focus-within:ring-2 hover:opacity-100 md:bg-transparent md:opacity-75",
             shouldShow ? "opacity-100 md:opacity-75" : "opacity-0"
           )}
           initial={open ? "visible" : "hidden"}
@@ -158,14 +153,14 @@ function footerButtonStyles({
 } = {}) {
   return cn(
     styles.footerButton,
-    "flex aspect-square w-(--icon-button-size) shrink-0 cursor-pointer items-center justify-center rounded-sm border-none bg-transparent p-0 focus-within:bg-olive-2 focus-within:outline-none hover:bg-olive-2 hover:outline-none",
+    "focus-within:bg-olive-2 hover:bg-olive-2 flex aspect-square w-(--icon-button-size) shrink-0 cursor-pointer items-center justify-center rounded-sm border-none bg-transparent p-0 focus-within:outline-none hover:outline-none",
     size === "small" && "w-[calc(var(--icon-button-size)-0.5rem)]",
     className
   );
 }
 
 function footerBtnIconStyles({ className }: { className?: string } = {}) {
-  return cn("size-5 text-olive-11 md:size-6", className);
+  return cn("text-olive-11 size-5 md:size-6", className);
 }
 
 function FooterButton({

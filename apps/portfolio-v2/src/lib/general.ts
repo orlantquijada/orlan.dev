@@ -1,4 +1,5 @@
-import { type CxOptions, cx } from "cva";
+import type { CxOptions } from "cva";
+import { cx } from "cva";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...args: CxOptions) {

@@ -41,22 +41,22 @@ const btnClass = twMerge(
 );
 ---
 
-<div data-animate style="--stagger: 4">
+<div data-animate style="--stagger: 4;">
 	<a class={btnClass} href="/resume" rel="noopener noreferrer" target="_blank">
 		<Icon class="text-gray10 transition-all" name="file-download" size={16} />
 		<span>View Resume</span>
 	</a>
 </div>
 
-<div class="flex gap-x-5" data-animate style="--stagger: 5">
+<div class="flex gap-x-5" data-animate style="--stagger: 5;">
 	{socials.map((social) => (
-	<a
-		aria-label={social.title}
-		class="-mx-2 aspect-square px-2 text-gray9 transition-all ease-out hover:scale-110 hover:text-gray12"
-		href={social.url}
-		title={social.title}
-	>
-		<Icon class="size-6" name={social.iconName} />
-	</a>
-))}
+		<a
+			aria-label={social.title}
+			class="text-gray9 hover:text-gray12 -mx-2 aspect-square px-2 transition-all ease-out hover:scale-110"
+			href={social.url}
+			title={social.title}
+		>
+			<Icon class="size-6" name={social.iconName} />
+		</a>
+	))}
 </div>
