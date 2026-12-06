@@ -1,0 +1,73 @@
+/* The backdrop, shell and controls only fade (the backdrop also blurs);
+   the media alone scales in, subtly. Exits are faster than entrances.
+   Reduced motion: every change is instant. */
+@media (prefers-reduced-motion: no-preference) {
+	.backdrop[data-state="open"] {
+		animation: backdropIn 200ms var(--ease-out) both;
+	}
+
+	.backdrop[data-state="closed"] {
+		animation: backdropOut 150ms var(--ease-out) both;
+	}
+
+	.shell[data-state="open"] {
+		animation: shellIn 200ms var(--ease-out) both;
+	}
+
+	.shell[data-state="closed"] {
+		animation: fadeOut 150ms var(--ease-out) both;
+	}
+
+	.media {
+		animation: mediaIn 220ms var(--ease-out) both;
+	}
+}
+
+.backdrop,
+.shell,
+.media {
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* biome-ignore-start lint/suspicious/useBaseline: The backdrop still fades when blur is unsupported. */
+.backdrop {
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+
+@keyframes backdropIn {
+	from {
+		opacity: 0;
+		-webkit-backdrop-filter: blur(0);
+		backdrop-filter: blur(0);
+	}
+}
+
+@keyframes backdropOut {
+	to {
+		opacity: 0;
+		-webkit-backdrop-filter: blur(0);
+		backdrop-filter: blur(0);
+	}
+}
+/* biome-ignore-end lint/suspicious/useBaseline: The backdrop still fades when blur is unsupported. */
+
+@keyframes shellIn {
+	from {
+		opacity: 0;
+		filter: blur(4px);
+	}
+}
+
+@keyframes fadeOut {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes mediaIn {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+}

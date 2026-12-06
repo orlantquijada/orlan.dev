@@ -222,7 +222,7 @@ test("work lightbox keeps the matching preview when full images cannot load", as
 	await page
 		.getByRole("button", { name: "View Spaceduck app screenshot 1" })
 		.click();
-	const dialog = page.getByRole("dialog", { name: "Spaceduck image gallery" });
+	const dialog = page.getByRole("dialog", { name: "Spaceduck gallery" });
 	const first = dialog.getByRole("img", { name: "Spaceduck app screenshot 1" });
 	await expect(first).toBeVisible();
 	await expect

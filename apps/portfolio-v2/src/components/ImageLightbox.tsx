@@ -1,9 +1,13 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
+import type { Variants } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { MouseEvent, ReactNode, SyntheticEvent } from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import ArrowRight from "@/icons/arrow-right.svg?react";
 import Close from "@/icons/cross.svg?react";
 import { cn } from "@/lib/general";
+import styles from "./ImageLightbox.module.css";
 
 type ImageItem = {
 	alt: string;
@@ -12,6 +16,24 @@ type ImageItem = {
 	src: string;
 	width?: number;
 };
+
+type VideoItem = {
+	alt: string;
+	height: number;
+	poster: string;
+	src: string;
+	width: number;
+};
+
+type MediaItem = ImageItem | VideoItem;
+
+// Fits the media inside the viewport at its own aspect ratio.
+function fitStyle({ width, height }: { height: number; width: number }) {
+	return {
+		aspectRatio: `${width} / ${height}`,
+		width: `min(90vw, ${width}px, ${(85 * width) / height}vh)`,
+	};
+}
 
 function stopClickPropagation(event: MouseEvent) {
 	event.stopPropagation();
@@ -44,10 +66,7 @@ function LightboxImage({ image }: { image: ImageItem }) {
 	return (
 		<div
 			className="relative max-w-[90vw] md:max-w-[85vw]"
-			style={{
-				aspectRatio: `${image.width} / ${image.height}`,
-				width: `min(90vw, ${image.width}px, ${(85 * image.width) / image.height}vh)`,
-			}}
+			style={fitStyle({ height: image.height, width: image.width })}
 		>
 			{/* biome-ignore lint/correctness/useImageSize: dimensions are set by the image container */}
 			<img
@@ -69,34 +88,76 @@ function LightboxImage({ image }: { image: ImageItem }) {
 	);
 }
 
+function LightboxVideo({ video }: { video: VideoItem }) {
+	const shouldReduceMotion = useReducedMotion();
+	return (
+		<video
+			aria-label={video.alt}
+			autoPlay={!shouldReduceMotion}
+			className="max-w-[90vw] rounded-xl bg-black md:max-w-[85vw]"
+			controls
+			loop
+			muted
+			playsInline
+			poster={video.poster}
+			preload="metadata"
+			src={video.src}
+			style={fitStyle(video)}
+		/>
+	);
+}
+
 // Wraps server-rendered thumbnails; a click on any `data-lightbox-index`
-// element opens the gallery at that image.
+// element opens the gallery at that item.
 export default function ImageLightbox({
 	images,
 	children,
 }: {
 	children: ReactNode;
-	images: ImageItem[];
+	images: MediaItem[];
 }) {
-	const [currentIndex, setCurrentIndex] = useState<number | null>(null);
-	const isOpen = currentIndex !== null;
-	const handleOpenChange = useCallback((open: boolean) => {
-		if (!open) {
-			setCurrentIndex(null);
-		}
+	// The index outlives `open`, so the media stays put while the dialog fades out.
+	const [view, setView] = useState({ direction: 1, index: 0, open: false });
+	const isOpen = view.open;
+	const contentRef = useRef<HTMLDivElement>(null);
+	const triggerRef = useRef<HTMLElement | null>(null);
+
+	const close = useCallback(() => {
+		contentRef.current?.querySelector("video")?.pause();
+		setView((v) => ({ ...v, open: false }));
 	}, []);
-	const handleContentClick = useCallback((event: MouseEvent) => {
-		if (event.target === event.currentTarget) {
-			setCurrentIndex(null);
+	const handleOpenChange = useCallback(
+		(open: boolean) => {
+			if (!open) {
+				close();
+			}
+		},
+		[close]
+	);
+	const handleContentClick = useCallback(
+		(event: MouseEvent) => {
+			if (event.target === event.currentTarget) {
+				close();
+			}
+		},
+		[close]
+	);
+	// Safari does not focus clicked buttons, so return focus to the trigger by hand.
+	const handleCloseAutoFocus = useCallback((event: Event) => {
+		if (triggerRef.current) {
+			event.preventDefault();
+			triggerRef.current.focus();
 		}
 	}, []);
 
-	// Steps through the images, wrapping around at either end.
+	// Steps through the items, wrapping around at either end.
 	const step = useCallback(
 		(delta: number) =>
-			setCurrentIndex((index) =>
-				index === null ? null : (index + delta + images.length) % images.length
-			),
+			setView((v) => ({
+				...v,
+				direction: Math.sign(delta),
+				index: (v.index + delta + images.length) % images.length,
+			})),
 		[images.length]
 	);
 
@@ -120,13 +181,17 @@ export default function ImageLightbox({
 	}, [isOpen, step]);
 
 	const handleClick = useCallback((e: MouseEvent) => {
-		const index = (e.target as HTMLElement)
-			.closest("[data-lightbox-index]")
-			?.getAttribute("data-lightbox-index");
+		const trigger = (e.target as HTMLElement).closest<HTMLElement>(
+			"[data-lightbox-index]"
+		);
+		const index = trigger?.dataset.lightboxIndex;
 		if (index) {
-			setCurrentIndex(Number.parseInt(index, 10));
+			triggerRef.current = trigger;
+			setView({ direction: 1, index: Number.parseInt(index, 10), open: true });
 		}
 	}, []);
+
+	const item = images[view.index];
 
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: event delegation — children are interactive
@@ -136,19 +201,29 @@ export default function ImageLightbox({
 			{children}
 			<DialogPrimitive.Root onOpenChange={handleOpenChange} open={isOpen}>
 				<DialogPrimitive.Portal>
-					<DialogPrimitive.Overlay className="bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show fixed inset-0 z-40" />
+					<DialogPrimitive.Overlay
+						className={cn(styles.backdrop, "bg-overlay fixed inset-0 z-40")}
+					/>
 					<DialogPrimitive.Content
-						className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed inset-0 z-50 flex items-center justify-center"
+						className={cn(
+							styles.shell,
+							"fixed inset-0 z-50 flex items-center justify-center outline-none"
+						)}
 						onClick={handleContentClick}
+						onCloseAutoFocus={handleCloseAutoFocus}
+						ref={contentRef}
 					>
 						<DialogPrimitive.Title className="sr-only">
-							Spaceduck image gallery
+							Spaceduck gallery
 						</DialogPrimitive.Title>
-						{currentIndex !== null && images[currentIndex] && (
-							<LightboxImage
-								image={images[currentIndex]}
-								key={`${currentIndex}-${images[currentIndex].src}`}
-							/>
+						{item && (
+							<div className={styles.media} key={view.index}>
+								{"poster" in item ? (
+									<LightboxVideo video={item} />
+								) : (
+									<LightboxImage image={item} />
+								)}
+							</div>
 						)}
 
 						<NavButton direction={-1} onStep={step} />
@@ -162,7 +237,7 @@ export default function ImageLightbox({
 							onClick={stopClickPropagation}
 						>
 							<DialogPrimitive.Close
-								aria-label="Close image gallery"
+								aria-label="Close gallery"
 								className="bg-gray-a3 text-gray1 dark:text-gray12 grid size-12 cursor-pointer place-items-center rounded-xl active:opacity-75 motion-safe:transition-all motion-safe:active:scale-90 md:size-16"
 							>
 								<Close />
@@ -173,10 +248,14 @@ export default function ImageLightbox({
 						{/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: stop-propagation wrapper only */}
 						{/* biome-ignore lint/a11y/useKeyWithClickEvents: stop-propagation wrapper only */}
 						<div
-							className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/50 px-3 py-1.5 text-sm text-white"
+							className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/50 px-3 py-1.5 text-sm text-white tabular-nums"
 							onClick={stopClickPropagation}
 						>
-							{(currentIndex ?? 0) + 1} / {images.length}
+							<Counter
+								direction={view.direction}
+								index={view.index}
+								total={images.length}
+							/>
 						</div>
 					</DialogPrimitive.Content>
 				</DialogPrimitive.Portal>
@@ -203,7 +282,7 @@ function NavButton({
 
 	return (
 		<button
-			aria-label={isPrev ? "Previous image" : "Next image"}
+			aria-label={isPrev ? "Previous" : "Next"}
 			className={cn(
 				"text-gray1 dark:text-gray12 bg-transparent",
 				"fixed top-1/2 z-10 grid -translate-y-1/2 cursor-pointer",
@@ -216,5 +295,56 @@ function NavButton({
 		>
 			<ArrowRight className={cn("size-5 md:size-6", isPrev && "rotate-180")} />
 		</button>
+	);
+}
+
+// The current number rolls the way the gallery moved: up for next, down for previous.
+const roll: Variants = {
+	center: { opacity: 1, y: 0 },
+	enter: (direction: number) => ({ opacity: 0, y: `${direction * 100}%` }),
+	exit: (direction: number) => ({ opacity: 0, y: `${direction * -100}%` }),
+};
+const rollTransition = { duration: 0.18, ease: [0.23, 1, 0.32, 1] } as const;
+
+function Counter({
+	direction,
+	index,
+	total,
+}: {
+	direction: number;
+	index: number;
+	total: number;
+}) {
+	return (
+		<>
+			<span aria-hidden="true">
+				{/* Fixed to the widest number, so the counter never changes width. */}
+				<span
+					className="inline-grid overflow-hidden text-right align-bottom"
+					style={{ width: `${String(total).length}ch` }}
+				>
+					<MotionConfig reducedMotion="user">
+						<AnimatePresence custom={direction} initial={false}>
+							<motion.span
+								animate="center"
+								className="[grid-area:1/1]"
+								custom={direction}
+								exit="exit"
+								initial="enter"
+								key={index}
+								transition={rollTransition}
+								variants={roll}
+							>
+								{index + 1}
+							</motion.span>
+						</AnimatePresence>
+					</MotionConfig>
+				</span>{" "}
+				/ {total}
+			</span>
+			<span className="sr-only" role="status">
+				{index + 1} of {total}
+			</span>
+		</>
 	);
 }
