@@ -7,10 +7,10 @@ type NoteCardProps = NoteFrontmatter & {
 	href: string;
 };
 
-// One note per row: title and date, then the description if there is one.
-// Phones stack the date under the title so the description gets the full width.
+// One note per row: title and date on one line, then the description if there
+// is one. Phones give the description the full row width.
 const rowClass =
-	"group grid items-baseline gap-x-4 gap-y-0.5 py-3 md:grid-cols-[1fr_auto]";
+	"group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 py-3";
 
 function NoteRow({ title, description, publishedAt }: NoteCardProps) {
 	return (
@@ -22,13 +22,15 @@ function NoteRow({ title, description, publishedAt }: NoteCardProps) {
 				{title}
 			</span>
 			<time
-				className="text-gray11 text-xs tabular-nums md:text-sm"
+				className="text-gray11 text-xs whitespace-nowrap tabular-nums md:text-sm"
 				dateTime={publishedAt.toISOString()}
 			>
 				{formatDate(publishedAt)}
 			</time>
 			{description ? (
-				<span className="text-gray11 text-sm">{description}</span>
+				<span className="text-gray11 col-span-2 text-sm md:col-span-1">
+					{description}
+				</span>
 			) : null}
 		</>
 	);
