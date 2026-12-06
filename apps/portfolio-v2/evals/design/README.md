@@ -5,32 +5,32 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 
 ## Council
 
-| Delegate | Round 0 | Round 1 |
-|---|---|---|
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5 | 6.4 |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`) | 7.4 | 7.8 |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0 | 6.0 |
-| **Consensus (mean)** | **6.6** | **6.7** |
+| Delegate                                        | Round 0 | Round 1 |
+| ----------------------------------------------- | ------- | ------- |
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     |
+| **Consensus (mean)**                            | **6.6** | **6.7** |
 
 <!-- rounds:start -->
 ## Rounds
 
 Each round after the baseline ships consensus fixes, recaptures the same pages and viewports, and reruns the same three judges on the unchanged brief and references.
 
-| Round | Commit | Opus | GPT | Gemini | Consensus | vs baseline |
-|---|---|---|---|---|---|---|
-| 0 | `67c1cd5` | 6.5 | 7.4 | 6.0 | **6.63** | +0.00 |
-| 1 ([PR](https://github.com/orlantquijada/orlan.dev/pull/114)) | `e740fe4` | 6.4 | 7.8 | 6.0 | **6.73** | +0.10 |
+| Round                                                         | Commit    | Opus | GPT | Gemini | Consensus | vs baseline |
+| ------------------------------------------------------------- | --------- | ---- | --- | ------ | --------- | ----------- |
+| 0                                                             | `67c1cd5` | 6.5  | 7.4 | 6.0    | **6.63**  | +0.00       |
+| 1 ([PR](https://github.com/orlantquijada/orlan.dev/pull/114)) | `e740fe4` | 6.4  | 7.8 | 6.0    | **6.73**  | +0.10       |
 
-| Criterion (mean) | R0 | R1 |
-|---|---|---|
-| visual hierarchy | 6.8 | 6.8 |
-| typography | 7.2 | 7.0 |
-| spacing layout rhythm | 6.3 | 6.4 |
-| color contrast | 6.5 | 6.8 |
-| components consistency | 6.7 | 6.7 |
-| polish detail | 6.2 | 6.1 |
-| mobile responsive | 5.9 | 6.5 |
+| Criterion (mean)        | R0  | R1  |
+| ----------------------- | --- | --- |
+| visual hierarchy        | 6.8 | 6.8 |
+| typography              | 7.2 | 7.0 |
+| spacing layout rhythm   | 6.3 | 6.4 |
+| color contrast          | 6.5 | 6.8 |
+| components consistency  | 6.7 | 6.7 |
+| polish detail           | 6.2 | 6.1 |
+| mobile responsive       | 5.9 | 6.5 |
 | originality personality | 7.4 | 7.4 |
 
 ### Round 1
