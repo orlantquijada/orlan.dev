@@ -22,7 +22,7 @@ Each round rescored the stacked branch with the same frozen brief, rubric, refer
 | 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/113)                         |
 | 2     | `7f987c6` | 7.7             | 8.2         | 7.5           | **7.80**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/116)                         |
 | 3     | `06fe8e4` | 7.5             | 8.4         | 7.6           | **7.83**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/119)                         |
-| 4     | `5fcf8d2` | 8.1             | 8.4         | 8.1           | **8.20**  | —                                                                                     |
+| 4     | `5fcf8d2` | 8.1             | 8.4         | 8.1           | **8.20**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/122)                         |
 
 ### Round 1
 

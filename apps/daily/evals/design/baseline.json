@@ -3880,7 +3880,8 @@
       },
       "screenshots": {
         "committed": false,
-        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them."
+        "note": "Screenshots and boards stay out of the repo. Set boards_url to the PR comment that hosts them.",
+        "boards_url": "https://github.com/orlantquijada/orlan.dev/pull/122"
       },
       "synthesis": {
         "shipped": "The entry's top row drops the duplicate prev/next and keeps only the month link, Like and Copy link. Utility small caps are darker and larger. The site header follows the page column and always shows an Archive link. Every page ends with a \u2767 colophon footer. The archive's arrows give way to a Jan\u2013Dec thumb index, with the active month in oxblood and a dot on the current month. Calendar cells lead with semibold numerals, weekday labels are darker, and the archive has a calm bottom edge.",
