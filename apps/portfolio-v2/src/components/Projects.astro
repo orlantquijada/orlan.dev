@@ -3,57 +3,47 @@ import { Icon } from "astro-icon/components";
 
 import BrowserBox from "./BrowserBox.astro";
 import Video from "./Video.tsx";
+
+const projects = [
+	{
+		caption: "366 Meditations on Wisdom, Perseverance, and The Art of Living",
+		href: "https://daily.orlan.dev",
+		id: "daily",
+		poster: "/posters/stoic-demo.webp",
+		src: "/stoic-demo2.mp4",
+		title: "Daily Stoic",
+	},
+	{
+		caption: "Source on GitHub",
+		href: "https://github.com/orlantquijada/money-manager",
+		id: "money-manager",
+		poster: "/posters/jamm-add-fund.webp",
+		src: "/jamm-add-fund2.mp4",
+		title: "Money Manager",
+	},
+];
 ---
 
-<section
-	class="flex w-full flex-col md:h-208"
-	data-animate
-	style="--stagger: 7;"
->
+<section class="w-full" data-animate style="--stagger: 7;">
 	<h2 class="text-gray11 mb-6 text-sm">Side Projects</h2>
 
-	<div class="relative h-full w-full">
-		<div
-			class="md:absolute md:right-0 md:bottom-0 md:w-full md:max-w-md md:hover:z-10"
-			id="daily"
-		>
-			<BrowserBox
-				aspect="desktop"
-				className="md:min-w-md"
-				href="https://daily.orlan.dev"
-				title="Daily Stoic"
-			>
-				<Video
-					className="aspect-93/80"
-					poster="/posters/stoic-demo.webp"
-					src="/stoic-demo2.mp4"
-					type="video/mp4"
-					client:visible
-				>
-					<Icon name="pause" slot="pausedIcon" />
-					<Icon height={12} name="play" slot="playingIcon" width={10} />
-				</Video>
-			</BrowserBox>
-		</div>
-
-		<div class="mt-4 md:absolute md:top-0 md:left-0 md:w-full md:max-w-68">
-			<BrowserBox
-				aspect="phone"
-				className="md:min-w-68"
-				href="https://github.com/orlantquijada/money-manager"
-				title="Money Manager"
-			>
-				<Video
-					className="aspect-6/13"
-					poster="/posters/jamm-add-fund.webp"
-					src="/jamm-add-fund2.mp4"
-					type="video/mp4"
-					client:visible
-				>
-					<Icon name="pause" slot="pausedIcon" />
-					<Icon height={12} name="play" slot="playingIcon" width={10} />
-				</Video>
-			</BrowserBox>
-		</div>
+	<div class="grid gap-6 md:grid-cols-2">
+		{projects.map((project) => (
+			<div id={project.id}>
+				<BrowserBox href={project.href} title={project.title}>
+					<Video
+						client:visible
+						poster={project.poster}
+						src={project.src}
+						type="video/mp4"
+					>
+						<Icon name="pause" slot="pausedIcon" />
+						<Icon height={12} name="play" slot="playingIcon" width={10} />
+					</Video>
+				</BrowserBox>
+				<h3 class="mt-3 font-medium">{project.title}</h3>
+				<p class="text-gray11 text-sm">{project.caption}</p>
+			</div>
+		))}
 	</div>
 </section>

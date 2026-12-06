@@ -8,7 +8,6 @@ import { browserIconButtonStyles } from "./BrowserIconButton/styles";
 
 type Props = {
 	children?: ReactNode;
-	className?: string;
 	pausedIcon?: ReactNode;
 	playingIcon?: ReactNode;
 	poster: string;
@@ -22,7 +21,6 @@ export default function Video({
 	type = "video/mp4",
 	pausedIcon,
 	playingIcon,
-	className,
 }: Props) {
 	const [videoRef, { state, toggle }] = useVideoControls();
 	const shouldReduceMotion = useReducedMotion();
@@ -42,9 +40,10 @@ export default function Video({
 	}, [shouldReduceMotion, videoRef]);
 
 	return (
-		<div className={cn("relative", className)}>
+		// Frames share one aspect; phone recordings crop from the top.
+		<div className="relative aspect-93/80">
 			<video
-				className="size-full object-cover"
+				className="size-full object-cover object-top"
 				controls={false}
 				loop
 				muted

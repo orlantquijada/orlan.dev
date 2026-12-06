@@ -3,13 +3,12 @@ import { Icon } from "astro-icon/components";
 import BrowserIconButton from "./BrowserIconButton/BrowserIconButton.astro";
 
 type Props = {
-	aspect: "phone" | "desktop";
 	className?: string;
 	href?: string;
 	title: string;
 };
 
-const { aspect, className, href, title } = Astro.props;
+const { className, href, title } = Astro.props;
 ---
 
 <div
@@ -29,12 +28,7 @@ const { aspect, className, href, title } = Astro.props;
 		>
 	</a>
 
-	<div
-		class:list={[
-			"bg-gray3 w-full",
-			aspect === "phone" ? "md:aspect-6/13" : "md:aspect-93/80",
-		]}
-	>
+	<div class="bg-gray3 w-full">
 		<slot />
 	</div>
 
