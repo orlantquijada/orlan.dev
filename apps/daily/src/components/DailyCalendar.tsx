@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  HeartFilledIcon,
-} from "@radix-ui/react-icons";
+import { HeartFilledIcon } from "@radix-ui/react-icons";
 import { addMonths, format } from "date-fns";
 import type { PanInfo } from "motion/react";
 import { motion, useMotionValue, useTransform } from "motion/react";
@@ -106,7 +102,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
     }
   );
   const entries = days.filter((day) => day.isInCurrentMonth);
-  const isThisMonth = todayKey?.startsWith(format(monthDate, "yyyy-MM"));
+  const currentMonth = todayKey ? toMonth(new Date()) : null;
 
   const x = useMotionValue(0);
   const opacity = useTransform(
@@ -149,36 +145,36 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
           {monthSubjectsMap[month]}
         </motion.h1>
 
+        {/* A thumb index: every month one click away. */}
         <nav
           aria-label="Months"
-          className="mt-3 flex items-center text-base sm:mt-4 sm:text-lg"
+          className="mt-4 grid w-full max-w-sm grid-cols-6 sm:mt-5 md:w-auto md:max-w-none md:grid-cols-12"
         >
-          <Link
-            aria-label={`Previous month, ${format(previousDate, "MMMM")}`}
-            className={cn(buttonStyles, "pl-0.5")}
-            href={`/${toMonth(previousDate)}`}
-            title={format(previousDate, "MMMM")}
-          >
-            <ChevronLeftIcon className="size-4" />
-            <span className={labelStyles}>{format(previousDate, "MMM")}</span>
-          </Link>
-          {todayKey && !isThisMonth ? (
-            <Link
-              className={cn(buttonStyles, labelStyles)}
-              href={`/${toMonth(new Date())}`}
-            >
-              This month
-            </Link>
-          ) : null}
-          <Link
-            aria-label={`Next month, ${format(nextDate, "MMMM")}`}
-            className={cn(buttonStyles, "flex-row-reverse pr-0.5")}
-            href={`/${toMonth(nextDate)}`}
-            title={format(nextDate, "MMMM")}
-          >
-            <ChevronRightIcon className="size-4" />
-            <span className={labelStyles}>{format(nextDate, "MMM")}</span>
-          </Link>
+          {Months.map((slug, i) => {
+            const date = new Date(2024, i, 1);
+            const isActive = slug === month;
+            const isCurrent = slug === currentMonth;
+            return (
+              <Link
+                aria-current={isActive ? "page" : undefined}
+                aria-label={`${format(date, "MMMM")}${isCurrent ? ", this month" : ""}`}
+                className={cn(
+                  buttonStyles,
+                  labelStyles,
+                  "relative text-lg",
+                  isActive &&
+                    "text-accent hover:text-accent underline decoration-1 underline-offset-[0.3em]"
+                )}
+                href={`/${slug}`}
+                key={slug}
+              >
+                {format(date, "MMM")}
+                {isCurrent && !isActive ? (
+                  <span className="bg-olive-10 absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full" />
+                ) : null}
+              </Link>
+            );
+          })}
         </nav>
       </header>
 
