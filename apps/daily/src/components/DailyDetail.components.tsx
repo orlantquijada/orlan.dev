@@ -3,13 +3,13 @@ export const quoteComponents = {
   li: (props) => (
     <li
       {...props}
-      className="pl-2 text-xl [counter-increment:list-counter] marker:[content:counter(list-counter)_')']"
+      className="pl-2 text-lg [counter-increment:list-counter] marker:[content:counter(list-counter)_')']"
     />
   ),
   ol: (props) => (
     <ol {...props} className="pl-6 [counter-reset:list-counter]" />
   ),
-  p: (props) => <p {...props} className="text-xl" />,
+  p: (props) => <p {...props} className="text-lg" />,
 } satisfies MDXComponents;
 
 export const bodyComponents = {

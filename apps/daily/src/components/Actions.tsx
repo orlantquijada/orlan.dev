@@ -1,197 +1,122 @@
 "use client";
 
-import { ArrowLeftIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
+import {
+  CalendarIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartFilledIcon,
+  HeartIcon,
+  Link2Icon,
+} from "@radix-ui/react-icons";
+import { format } from "date-fns";
 import { motion } from "motion/react";
 import Link from "next/link";
-import type { ComponentProps } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useClickOutside } from "@/hooks/useClickOutside";
+import { useState } from "react";
 import { useLikedContext } from "@/hooks/useLikedContext";
-import {
-  useIsMinWidthTabDimensions,
-  useShowActions,
-} from "@/hooks/useShowActions";
-import HeartSvg from "@/icons/HeartSvg";
-import ShareSvg from "@/icons/ShareSvg";
 import { BASE_URL } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import styles from "./Actions.module.css";
-import { CopiedLinkToast } from "./CopiedLinkToast";
+import type { DailyDate } from "@/lib/like";
+import { cn, toDate } from "@/lib/utils";
 
-const list = {
-  hidden: { height: "var(--icon-button-size)" },
-  visible: {
-    height: "100%",
-    transition: { staggerChildren: 0.125 },
-  },
-};
+const buttonStyles =
+  "text-olive-11 hover:text-olive-12 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm px-2 transition-colors focus-visible:outline-2";
 
-export default function Actions({
-  day,
-  month,
-}: {
-  day: string;
-  month: string;
-}) {
-  const [open, setOpen] = useState(true);
+type Props = DailyDate & { prev: DailyDate; next: DailyDate };
+
+export default function Actions({ day, month, prev, next }: Props) {
   const [isLiked, setIsLiked] = useLikedContext();
-  const toastRef = useRef<CopiedLinkToast>(null);
-  const shouldShow = useShowActions();
-  const [isMinTabDimes, loading] = useIsMinWidthTabDimensions();
-  const ref = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+  const monthName = format(toDate({ day, month }), "LLLL");
 
-  useClickOutside(ref, () => {
-    if (!isMinTabDimes) {
-      setOpen(false);
-    }
-  });
-
-  useEffect(() => {
-    if (!loading) {
-      setOpen(isMinTabDimes);
-    }
-  }, [isMinTabDimes, loading]);
-  const toggleOpen = useCallback(() => {
-    setOpen((prev) => !prev);
-  }, []);
-  const copyLink = useCallback(() => {
+  const toggleLiked = () => setIsLiked((liked) => !liked);
+  const copyLink = () => {
     navigator.clipboard
       .writeText(`${BASE_URL}/${month}/${day}`)
       .then(() => {
-        // biome-ignore lint/suspicious/noUnnecessaryConditions: The clipboard promise may resolve after the toast unmounts.
-        toastRef.current?.open();
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => {
-        // clipboard can reject on denied permission / insecure context;
-        // best-effort share, so do not open the success toast on failure
+        // clipboard can reject on denied permission / insecure context
       });
-  }, [day, month]);
-  const toggleLiked = useCallback(() => {
-    setIsLiked((prev) => !prev);
-  }, [setIsLiked]);
-
-  if (loading) {
-    return null;
-  }
+  };
 
   return (
-    <>
-      <footer
-        className={cn(
-          styles.footer,
-          "fixed inset-x-0 bottom-4 mx-auto flex flex-col md:bottom-10"
-        )}
+    <nav aria-label="Entry" className="mt-4 flex items-center text-lg">
+      <AdjacentLink date={prev} direction="Previous" />
+      <Link
+        aria-label={`Back to the ${monthName} calendar`}
+        className={buttonStyles}
+        href={`/${month}`}
+        title={`Back to the ${monthName} calendar`}
       >
-        <motion.div
-          animate={open ? "visible" : "hidden"}
-          className={cn(
-            styles.actionsContainer,
-            "bg-olive-4 focus-within:bg-olive-4 focus-within:ring-background hover:bg-olive-4 flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg opacity-100 focus-within:opacity-100 focus-within:ring-2 hover:opacity-100 md:bg-transparent md:opacity-75",
-            shouldShow ? "opacity-100 md:opacity-75" : "opacity-0"
-          )}
-          initial={open ? "visible" : "hidden"}
-          ref={ref}
-          transition={{ damping: 30, stiffness: 300, type: "spring" }}
-          variants={list}
+        <CalendarIcon className="size-4" />
+        <span className="tracking-[0.08em] [font-variant-caps:all-small-caps]">
+          {monthName}
+        </span>
+      </Link>
+      <AdjacentLink date={next} direction="Next" />
+
+      <span aria-hidden className="bg-olive-6 mx-3 h-4 w-px" />
+
+      <button
+        aria-label={isLiked ? "Unlike" : "Like"}
+        aria-pressed={isLiked}
+        className={buttonStyles}
+        onClick={toggleLiked}
+        title={isLiked ? "Unlike" : "Like"}
+        type="button"
+      >
+        <motion.span
+          animate={isLiked ? { scale: [0.8, 1.3, 1] } : { scale: 1 }}
+          className="grid"
+          whileTap={{ scale: 0.8 }}
         >
-          <FooterButton className="mt-2 mb-1" onClick={toggleOpen} size="small">
-            <IconMotionWrapper>
-              <DotsHorizontalIcon className={footerBtnIconStyles()} />
-            </IconMotionWrapper>
-          </FooterButton>
-
-          <Link
-            className={footerButtonStyles({ size: "small" })}
-            href={`/${month}`}
-          >
-            <IconMotionWrapper>
-              <ArrowLeftIcon className={footerBtnIconStyles()} />
-            </IconMotionWrapper>
-          </Link>
-
-          <FooterButton onClick={copyLink} size="small">
-            <IconMotionWrapper>
-              <ShareSvg className={footerBtnIconStyles()} />
-            </IconMotionWrapper>
-          </FooterButton>
-
-          <FooterButton className="mt-1" onClick={toggleLiked} size="small">
-            <IconMotionWrapper
-              animate={
-                isLiked
-                  ? {
-                      rotate: [0, 25, 0],
-                      scale: [0.8, 1.3, 1],
-                      transition: { ease: ["easeOut", "easeIn"] },
-                    }
-                  : {
-                      scale: 1,
-                    }
-              }
-            >
-              <HeartSvg
-                className={footerBtnIconStyles(
-                  isLiked ? { className: "text-liked" } : {}
-                )}
-              />
-            </IconMotionWrapper>
-          </FooterButton>
-        </motion.div>
-      </footer>
-
-      <CopiedLinkToast ref={toastRef} />
-    </>
+          {isLiked ? (
+            <HeartFilledIcon className="text-liked size-[1.125rem]" />
+          ) : (
+            <HeartIcon className="size-[1.125rem]" />
+          )}
+        </motion.span>
+      </button>
+      <button
+        aria-label="Copy link"
+        className={buttonStyles}
+        onClick={copyLink}
+        title={copied ? "Link copied" : "Copy link"}
+        type="button"
+      >
+        {copied ? (
+          <CheckIcon className="size-[1.125rem]" />
+        ) : (
+          <Link2Icon className="size-[1.125rem]" />
+        )}
+      </button>
+      <span className="sr-only" role="status">
+        {copied ? "Link copied" : ""}
+      </span>
+    </nav>
   );
 }
 
-function footerButtonStyles({
-  size = "normal",
-  className,
+function AdjacentLink({
+  date,
+  direction,
 }: {
-  size?: "small" | "normal";
-  className?: string;
-} = {}) {
-  return cn(
-    styles.footerButton,
-    "focus-within:bg-olive-2 hover:bg-olive-2 flex aspect-square w-(--icon-button-size) shrink-0 cursor-pointer items-center justify-center rounded-sm border-none bg-transparent p-0 focus-within:outline-none hover:outline-none",
-    size === "small" && "w-[calc(var(--icon-button-size)-0.5rem)]",
-    className
-  );
-}
+  date: DailyDate;
+  direction: "Previous" | "Next";
+}) {
+  const label = `${direction} day, ${format(toDate(date), "LLLL do")}`;
+  const Icon = direction === "Previous" ? ChevronLeftIcon : ChevronRightIcon;
 
-function footerBtnIconStyles({ className }: { className?: string } = {}) {
-  return cn("text-olive-11 size-5 md:size-6", className);
-}
-
-function FooterButton({
-  size = "normal",
-  ...props
-}: ComponentProps<typeof motion.button> & { size?: "small" | "normal" }) {
   return (
-    <motion.button
-      {...props}
-      className={footerButtonStyles({ className: props.className, size })}
-    />
-  );
-}
-
-function IconMotionWrapper(props: ComponentProps<typeof motion.div>) {
-  return (
-    <motion.div
-      // animations don't work well with css transitions
-      whileTap={{
-        scale: 0.8,
-        transition: {
-          damping: 17,
-          stiffness: 400,
-          type: "spring",
-        },
-      }}
-      {...props}
-      className={cn(
-        "grid h-full w-full scale-100 place-items-center",
-        props.className
-      )}
-    />
+    <Link
+      aria-label={label}
+      className={cn(buttonStyles, "px-0")}
+      href={`/${date.month}/${date.day}`}
+      title={label}
+    >
+      <Icon className="size-5" />
+    </Link>
   );
 }

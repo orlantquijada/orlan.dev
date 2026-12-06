@@ -2,24 +2,9 @@
   --content-max-width: 650px;
   --content-px: 1rem;
   --header-height: min(15vw, 7rem);
-  --icon-button-size: 4rem;
-
-  @media (width >= 48rem) {
-    --icon-button-size: 5rem;
-  }
 }
 
 .quote {
-  align-self: stretch;
-
-  &::before {
-    content: "";
-  }
-
-  &::after {
-    content: "";
-  }
-
   & > :first-child::before {
     content: open-quote;
   }
@@ -36,6 +21,12 @@
 }
 
 .body {
+  max-width: 65ch;
+
+  @media (width < 48rem) {
+    hyphens: auto;
+  }
+
   & > p:first-child:first-letter {
     float: left;
     width: 0.7em;
