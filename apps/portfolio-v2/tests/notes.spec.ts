@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-const DEDUPED_URL = /\/notes\?tags=css$/;
-const CSS_SELECTED_URL = /tags=css/;
-const WORK_URL = /\/work/;
-const NOTES_URL = /\/notes$/;
+const DEDUPED_URL = /\/notes\?tags=css$/u;
+const CSS_SELECTED_URL = /tags=css/u;
+const WORK_URL = /\/work/u;
+const NOTES_URL = /\/notes$/u;
 
 test("draft notes have no public route while published notes remain reachable", async ({
 	page,
@@ -56,16 +56,20 @@ test("returning to notes via client navigation hydrates without errors", async (
 			errors.push(message.text());
 		}
 	});
+	// Astro clears ssr before React finishes remounting the tag buttons.
+	const cssTag = page
+		.locator(
+			'astro-island[component-url*="NotesWrapper"]:not([ssr]) [data-tags-ready="true"]'
+		)
+		.getByRole("button", { exact: true, name: "css" });
 	await page.goto("/notes");
-	await page.getByRole("button", { exact: true, name: "css" }).click();
+	await cssTag.click();
 	await expect(page).toHaveURL(CSS_SELECTED_URL);
 	await page.locator("footer a[href^='/work']").first().click();
 	await expect(page).toHaveURL(WORK_URL);
 	await page.locator("footer a[href='/notes']").first().click();
 	await expect(page).toHaveURL(NOTES_URL);
-	await expect(
-		page.getByRole("button", { exact: true, name: "css" })
-	).toHaveAttribute("aria-pressed", "false");
+	await expect(cssTag).toHaveAttribute("aria-pressed", "false");
 	expect(errors).toEqual([]);
 });
 

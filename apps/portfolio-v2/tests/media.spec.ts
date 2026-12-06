@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
-const workImagePattern = /\/_astro\/(?:1|2|desktop)\.[^/]+\.webp$/;
+const workImagePattern = /\/_astro\/(?:1|2|desktop)\.[^/]+\.webp$/u;
 
 type MediaProbe = {
 	playCalls: number;

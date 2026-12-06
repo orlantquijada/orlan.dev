@@ -1,10 +1,11 @@
 import { useStore } from "@nanostores/react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { type ComponentProps, type Ref, useCallback, useEffect } from "react";
+import type { ComponentProps, Ref } from "react";
+import { useCallback, useEffect } from "react";
 import { useHasMounted } from "@/hooks/useHasMounted";
 import Close from "@/icons/cross.svg?react";
-
-import { getNeighborhoodsIntersection, type TagGraphMap } from "@/lib/notes";
+import type { TagGraphMap } from "@/lib/notes";
+import { getNeighborhoodsIntersection } from "@/lib/notes";
 import {
 	$selectedTags,
 	addTag,
@@ -18,25 +19,30 @@ import Chip from "../Chip/Chip";
 import styles from "./styles.module.css";
 
 type Props = {
+	hasRemounted: boolean;
 	tags: string[];
 	tagsGraph: TagGraphMap;
 };
 
 export default function NoteTagsList(props: Props) {
-	const { tags, tagsGraph } = props;
+	const { hasRemounted, tags, tagsGraph } = props;
 	const _selectedTags = useStore($selectedTags);
 	const isSelecting = Boolean(_selectedTags.length);
 
 	const visibleTags = getNeighborhoodsIntersection(tagsGraph, _selectedTags);
 
 	// Chips that appear after mount fade in; the server-rendered ones don't.
-	const initialOpacity = useHasMounted() ? 0 : 1;
+	const hasMounted = useHasMounted();
+	const initialOpacity = hasMounted ? 0 : 1;
 
 	useTagsUrlSync(tags);
 
 	return (
 		<LayoutGroup>
-			<div className="mt-6 flex flex-wrap justify-start gap-2 sm:max-w-[85%] md:gap-y-3">
+			<div
+				className="mt-6 flex flex-wrap justify-start gap-2 sm:max-w-[85%] md:gap-y-3"
+				data-tags-ready={hasRemounted && hasMounted}
+			>
 				<AnimatePresence mode="popLayout">
 					{isSelecting ? (
 						<Chip asChild>

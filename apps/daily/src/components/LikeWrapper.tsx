@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { type MouseEvent, type ReactNode, useCallback, useState } from "react";
+import type { MouseEvent, ReactNode } from "react";
+import { useCallback, useState } from "react";
 import { useLikedContext } from "@/hooks/useLikedContext";
 
 const HEART_SIZE = 130;

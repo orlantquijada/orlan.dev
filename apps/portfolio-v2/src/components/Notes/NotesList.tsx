@@ -1,7 +1,8 @@
 import { useStore } from "@nanostores/react";
 import { cx } from "cva";
 import { LayoutGroup } from "motion/react";
-import { type CSSProperties, useLayoutEffect, useRef } from "react";
+import type { CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 import type { NoteFrontmatter } from "@/lib/notes";
 import { $selectedTags } from "@/stores/notes";

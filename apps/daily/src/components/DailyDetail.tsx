@@ -1,5 +1,6 @@
 import { format } from "date-fns";
-import { type MDXComponents, MDXRemote } from "next-mdx-remote-client/rsc";
+import type { MDXComponents } from "next-mdx-remote-client/rsc";
+import { MDXRemote } from "next-mdx-remote-client/rsc";
 import ReactDOM from "react-dom";
 import Actions from "@/components/Actions";
 import LikeWrapper from "@/components/LikeWrapper";
@@ -53,7 +54,7 @@ export default function DailyDetail({
                     p: (props) => (
                       <h1
                         {...props}
-                        className="text-center font-bold text-2xl"
+                        className="text-center text-2xl font-bold"
                       />
                     ),
                   } satisfies MDXComponents
@@ -95,7 +96,7 @@ function HiddenHeader({
 }) {
   return (
     <header>
-      <div className="fixed inset-x-0 top-0 flex h-12 items-center border-b border-b-olive-6 bg-background">
+      <div className="border-b-olive-6 bg-background fixed inset-x-0 top-0 flex h-12 items-center border-b">
         <div className="mx-auto flex w-full max-w-(--content-max-width) justify-between gap-4 px-(--content-px)">
           <MDXRemote
             components={
@@ -110,7 +111,7 @@ function HiddenHeader({
         </div>
       </div>
 
-      <div className="absolute inset-x-0 top-0 h-(--header-height) bg-background" />
+      <div className="bg-background absolute inset-x-0 top-0 h-(--header-height)" />
     </header>
   );
 }

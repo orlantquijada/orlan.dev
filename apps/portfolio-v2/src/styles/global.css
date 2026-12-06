@@ -86,9 +86,6 @@
 	--gray-a12: hsla(0, 0%, 100%, 0.923);
 
 	--chip-bg: hsla(0, 0%, 100%, 0.07);
-}
-
-.dark {
 	color-scheme: dark;
 }
 
@@ -186,6 +183,7 @@ html.dark .shine {
 	}
 }
 
+/* biome-ignore-start lint/suspicious/useBaseline: Overlay animations still fade when blur is unsupported. */
 @keyframes show {
 	from {
 		opacity: 0;
@@ -213,6 +211,7 @@ html.dark .shine {
 		backdrop-filter: blur(0);
 	}
 }
+/* biome-ignore-end lint/suspicious/useBaseline: Overlay animations still fade when blur is unsupported. */
 
 @keyframes showContent {
 	from {
@@ -240,13 +239,13 @@ html.dark .shine {
 
 @keyframes enter {
 	from {
-		filter: blur(5px);
 		opacity: 0;
+		filter: blur(5px);
 		transform: translateY(10px);
 	}
 	to {
-		filter: blur(0);
 		opacity: 1;
+		filter: blur(0);
 		transform: none;
 	}
 }

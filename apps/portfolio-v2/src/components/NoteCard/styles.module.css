@@ -25,22 +25,6 @@
 	border-color: var(--accent-blue);
 }
 
-.noteCard:nth-child(1n)::before {
-	--shadow-color: var(--lime);
-}
-
-.noteCard:nth-child(2n)::before {
-	--shadow-color: var(--violet);
-}
-
-.noteCard:nth-child(3n)::before {
-	--shadow-color: var(--pink);
-}
-
-.noteCard:nth-child(4n)::before {
-	--shadow-color: var(--blue);
-}
-
 .noteCard::before {
 	--shadow-color: 0deg 0% 60%;
 	--shadow:
@@ -61,6 +45,22 @@
 		var(--default-transition-duration, 150ms)
 	);
 	transition-property: opacity;
+}
+
+.noteCard:nth-child(1n)::before {
+	--shadow-color: var(--lime);
+}
+
+.noteCard:nth-child(2n)::before {
+	--shadow-color: var(--violet);
+}
+
+.noteCard:nth-child(3n)::before {
+	--shadow-color: var(--pink);
+}
+
+.noteCard:nth-child(4n)::before {
+	--shadow-color: var(--blue);
 }
 
 .noteCard:hover::before {

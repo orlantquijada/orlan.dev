@@ -1,5 +1,6 @@
 import WIPBanner from "@components/WIPBanner";
-import { Box, type Text } from "components";
+import type { Text } from "components";
+import { Box } from "components";
 import type { ComponentProps } from "react";
 import { css, cx } from "styled/css";
 import { _flex, text } from "styled/recipes";

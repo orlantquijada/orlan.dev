@@ -11,15 +11,8 @@ import {
   startOfWeek,
   sub,
 } from "date-fns";
-import {
-  type ComponentProps,
-  createContext,
-  type MouseEvent,
-  type ReactNode,
-  useCallback,
-  useContext,
-  useState,
-} from "react";
+import type { ComponentProps, MouseEvent, ReactNode } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 
 const CalendarContext = createContext<UseCalendarResult | undefined>(undefined);
 

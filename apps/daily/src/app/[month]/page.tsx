@@ -3,12 +3,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DailyCalendar from "@/components/DailyCalendar";
 import { Likes } from "@/components/Likes";
-import {
-  isValidMonth,
-  type Month,
-  monthSchema,
-  monthSubjectsMap,
-} from "@/lib/like";
+import type { Month } from "@/lib/like";
+import { isValidMonth, monthSchema, monthSubjectsMap } from "@/lib/like";
 import { capitalize } from "@/lib/utils";
 import styles from "./page.module.css";
 

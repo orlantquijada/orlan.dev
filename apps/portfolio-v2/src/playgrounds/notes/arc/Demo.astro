@@ -2,19 +2,22 @@
 import { cva } from "cva";
 
 const buttonStyles = cva(
-	"z-10 border-current bg-gray12 px-3 font-semibold text-sm"
+	"bg-gray12 z-10 border-current px-3 text-sm font-semibold"
 );
 ---
 
 <div
-	class="mx-auto mb-10 grid w-full max-w-(--breakpoint-sm) place-items-center rounded-lg bg-gray-a12 py-10"
+	class="bg-gray-a12 mx-auto mb-10 grid w-full max-w-(--breakpoint-sm) place-items-center rounded-lg py-10"
 >
 	<div
-		class="stripe-thingy relative isolate mx-auto flex h-9 gap-8 overflow-hidden rounded-md border-2 border-current bg-gray-a12 text-gray1"
+		class="stripe-thingy bg-gray-a12 text-gray1 relative isolate mx-auto flex h-9 gap-8 overflow-hidden rounded-md border-2 border-current"
 	>
 		<button
 			type="button"
-			class:list={[buttonStyles(), "border-r-2 text-sm uppercase tracking-wider"]}
+			class:list={[
+				buttonStyles(),
+				"border-r-2 text-sm tracking-wider uppercase",
+			]}
 		>
 			Arc
 		</button>

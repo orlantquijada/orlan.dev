@@ -1,5 +1,6 @@
 import { Banner } from "components";
-import { AnimatePresence, motion, type Variants } from "motion/react";
+import type { Variants } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useState } from "react";
 import type { CSS } from "styled";
 import { css } from "styled/css";

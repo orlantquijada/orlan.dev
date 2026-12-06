@@ -1,13 +1,10 @@
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { transitions } from "@repo/utils";
 import { cva } from "cva";
-import {
-	AnimatePresence,
-	MotionConfig,
-	motion,
-	type Variants,
-} from "motion/react";
-import { type RefObject, useCallback, useMemo, useRef, useState } from "react";
+import type { Variants } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import type { RefObject } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -149,7 +146,7 @@ function MenuIcon() {
 	);
 
 	return (
-		<svg className="h-[1em] w-[1em] stroke-gray10" viewBox="0 0 24 24">
+		<svg className="stroke-gray10 h-[1em] w-[1em]" viewBox="0 0 24 24">
 			<title>Menu Icon</title>
 			<motion.path
 				d="M1 8H23"
@@ -170,7 +167,7 @@ function MenuIcon() {
 const contentStyles = cva(
 	[
 		"max-h-[80vh] overflow-hidden p-8 pb-0",
-		"rounded-lg border border-gray7 bg-gray1 shadow-sm dark:border-gray6",
+		"border-gray7 bg-gray1 dark:border-gray6 rounded-lg border shadow-sm",
 		styles.menuContent,
 	],
 	{

@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "turbo": "^2.11.3",
+    "turbo": "^2.11.13",
     "ultracite": "catalog:"
   },
   "packageManager": "pnpm@12.5.1"

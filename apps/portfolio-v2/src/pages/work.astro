@@ -171,18 +171,18 @@ const lightboxPreviewsToPreload = [
 >
 	<Fragment slot="head">
 		{lightboxPreviewsToPreload.map(
-	(image) =>
-		image.placeholder && (
-			<link
-				as="image"
-				fetchpriority="low"
-				href={image.placeholder}
-				rel="preload"
-			/>
-		)
-)}
+			(image) =>
+				image.placeholder && (
+					<link
+						as="image"
+						fetchpriority="low"
+						href={image.placeholder}
+						rel="preload"
+					/>
+				)
+		)}
 	</Fragment>
-	<a class="text-sm text-gray11 hover:text-gray12 transition-colors" href="/"
+	<a class="text-gray11 hover:text-gray12 text-sm transition-colors" href="/"
 		>← Back</a
 	>
 
@@ -190,7 +190,7 @@ const lightboxPreviewsToPreload = [
 
 	<section class="mt-12">
 		<h2 class="text-2xl font-medium">Spaceduck</h2>
-		<p class="mt-2 max-w-lg text-gray11">
+		<p class="text-gray11 mt-2 max-w-lg">
 			As the sole mobile engineer, I built the Spaceduck mobile app from the
 			ground up—an AI-powered workspace to help you read, write, research, and
 			collaborate.
@@ -202,80 +202,80 @@ const lightboxPreviewsToPreload = [
 				<ImageLightbox images={spaceduckImages} client:visible>
 					<div class="hero-gallery">
 						{heroImages.slice(0, 5).map((src, index) => (
-	<button
-		aria-label={`View Spaceduck app screenshot ${index + 1}`}
-		class="hero-card"
-		data-lightbox-index={index}
-		type="button"
-	>
-		<Image
-			alt={`Spaceduck app screenshot ${index + 1}`}
-			class="h-full w-full object-cover"
-			decoding="async"
-			loading="lazy"
-			src={src}
-			width={180}
-		/>
-	</button>
-))}
+							<button
+								aria-label={`View Spaceduck app screenshot ${index + 1}`}
+								class="hero-card"
+								data-lightbox-index={index}
+								type="button"
+							>
+								<Image
+									alt={`Spaceduck app screenshot ${index + 1}`}
+									class="h-full w-full object-cover"
+									decoding="async"
+									loading="lazy"
+									src={src}
+									width={180}
+								/>
+							</button>
+						))}
 					</div>
 				</ImageLightbox>
 
 				<ImageLightbox images={showcaseItemsForLightbox} client:visible>
 					<div class="showcase-grid">
 						{showcaseItems.map((item, index) => (
-	<button
-		aria-label={`View ${item.alt}`}
-		class:list={[
-			"showcase-item",
-			item.colSpan === 2 && "col-span-2",
-			item.colSpan === 3 && "col-span-3",
-			item.rowSpan === 2 && "row-span-2",
-			item.rowSpan === 3 && "row-span-3",
-			item.background === "surface" && "has-surface-bg",
-		]}
-		data-lightbox-index={index}
-		type="button"
-	>
-		{item.component === "swatch" ? (
-			<div class="swatch-grid">
-				{swatchColors.map((color) => (
-					<div
-						class:list={[
-							"swatch-item",
-							color.hex === "#f5f5f7" && "swatch-item-light",
-						]}
-						style={`background: ${color.hex}`}
-					>
-						<span class="swatch-name">{color.name}</span>
-						<span class="swatch-neutral">{color.neutral}</span>
-					</div>
-				))}
-			</div>
-		) : // biome-ignore lint/style/noNestedTernary: three-way branch on item type is clearest as nested ternary here
-		typeof item.src === "string" ? (
-			// biome-ignore lint/correctness/useImageSize: showcase item dimensions are dynamic/CSS-controlled
-			<img
-				alt={item.alt}
-				class="h-full w-full object-contain"
-				decoding="async"
-				loading="lazy"
-				src={item.src}
-			/>
-		) : (
-			<Image
-				alt={item.alt}
-				class="h-full w-full object-contain"
-				decoding="async"
-				format="webp"
-				loading="lazy"
-				quality={75}
-				src={item.src}
-				width={Math.min(item.src.width, showcasePreviewWidth(item))}
-			/>
-		)}
-	</button>
-))}
+							<button
+								aria-label={`View ${item.alt}`}
+								class:list={[
+									"showcase-item",
+									item.colSpan === 2 && "col-span-2",
+									item.colSpan === 3 && "col-span-3",
+									item.rowSpan === 2 && "row-span-2",
+									item.rowSpan === 3 && "row-span-3",
+									item.background === "surface" && "has-surface-bg",
+								]}
+								data-lightbox-index={index}
+								type="button"
+							>
+								{item.component === "swatch" ? (
+									<div class="swatch-grid">
+										{swatchColors.map((color) => (
+											<div
+												class:list={[
+													"swatch-item",
+													color.hex === "#f5f5f7" && "swatch-item-light",
+												]}
+												style={`background: ${color.hex}`}
+											>
+												<span class="swatch-name">{color.name}</span>
+												<span class="swatch-neutral">{color.neutral}</span>
+											</div>
+										))}
+									</div>
+								) : // biome-ignore lint/style/noNestedTernary: three-way branch on item type is clearest as nested ternary here
+								typeof item.src === "string" ? (
+									// biome-ignore lint/correctness/useImageSize: showcase item dimensions are dynamic/CSS-controlled
+									<img
+										alt={item.alt}
+										class="h-full w-full object-contain"
+										decoding="async"
+										loading="lazy"
+										src={item.src}
+									/>
+								) : (
+									<Image
+										alt={item.alt}
+										class="h-full w-full object-contain"
+										decoding="async"
+										format="webp"
+										loading="lazy"
+										quality={75}
+										src={item.src}
+										width={Math.min(item.src.width, showcasePreviewWidth(item))}
+									/>
+								)}
+							</button>
+						))}
 					</div>
 				</ImageLightbox>
 			</div>

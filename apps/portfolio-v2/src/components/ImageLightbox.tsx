@@ -1,11 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import {
-	type MouseEvent,
-	type SyntheticEvent,
-	useCallback,
-	useEffect,
-	useState,
-} from "react";
+import type { MouseEvent, SyntheticEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ArrowRight from "@/icons/arrow-right.svg?react";
 import Close from "@/icons/cross.svg?react";
 import { cn } from "@/lib/general";
@@ -141,9 +136,9 @@ export function LightboxDialog({
 	return (
 		<DialogPrimitive.Root onOpenChange={handleOpenChange} open={isOpen}>
 			<DialogPrimitive.Portal>
-				<DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show" />
+				<DialogPrimitive.Overlay className="bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show fixed inset-0 z-40" />
 				<DialogPrimitive.Content
-					className="fixed inset-0 z-50 flex items-center justify-center data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent"
+					className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed inset-0 z-50 flex items-center justify-center"
 					onClick={handleContentClick}
 				>
 					<DialogPrimitive.Title className="sr-only">
@@ -179,7 +174,7 @@ export function LightboxDialog({
 						<DialogPrimitive.Close
 							aria-label="Close image gallery"
 							className={cn(
-								"grid size-12 cursor-pointer place-items-center rounded-xl bg-gray-a3 text-gray1 active:opacity-75 motion-safe:transition-all motion-safe:active:scale-90 md:size-16 dark:text-gray12"
+								"bg-gray-a3 text-gray1 dark:text-gray12 grid size-12 cursor-pointer place-items-center rounded-xl active:opacity-75 motion-safe:transition-all motion-safe:active:scale-90 md:size-16"
 							)}
 						>
 							<Close />
@@ -261,7 +256,7 @@ function NavButton({
 		<button
 			aria-label={ariaLabel}
 			className={cn(
-				"bg-transparent text-gray1 dark:text-gray12",
+				"text-gray1 dark:text-gray12 bg-transparent",
 				"fixed top-1/2 z-10 grid -translate-y-1/2 cursor-pointer",
 				"h-[60vh] w-12 place-items-center motion-safe:transition-all md:w-16",
 				"active:opacity-75",

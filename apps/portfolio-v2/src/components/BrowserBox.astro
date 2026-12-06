@@ -14,38 +14,41 @@ const { aspect, className, href, title } = Astro.props;
 
 <div
 	class:list={[
-	"group relative w-full overflow-hidden rounded-lg border border-gray5 shadow-[0px_3px_10px_rgba(0,0,0,0.15)] shadow-black/15 transition-transform hover:-translate-y-1",
-	className,
-]}
+		"group border-gray5 relative w-full overflow-hidden rounded-lg border shadow-[0px_3px_10px_rgba(0,0,0,0.15)] shadow-black/15 transition-transform hover:-translate-y-1",
+		className,
+	]}
 >
 	<a
-		class="titlebar flex h-6 items-center justify-center bg-gray2"
+		class="titlebar bg-gray2 flex h-6 items-center justify-center"
 		href={href}
 		rel="noopener noreferrer"
 		target="_blank"
 	>
-		<span class="text-[.625rem] text-gray11 font-medium underline"
+		<span class="text-gray11 text-[.625rem] font-medium underline"
 			>{title}</span
 		>
 	</a>
 
 	<div
-		class:list={["w-full bg-gray3", aspect === "phone" ? "md:aspect-6/13" : "md:aspect-93/80"]}
+		class:list={[
+			"bg-gray3 w-full",
+			aspect === "phone" ? "md:aspect-6/13" : "md:aspect-93/80",
+		]}
 	>
 		<slot />
 	</div>
 
 	{href ? (
-	<BrowserIconButton
-		class="absolute bottom-4 left-4 translate-y-10 opacity-0 focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
-		href={href}
-		label={`Open ${title} in a new tab`}
-		rel="noopener noreferrer"
-		target="_blank"
-	>
-		<Icon name="arrow-top-right" />
-	</BrowserIconButton>
-) : null}
+		<BrowserIconButton
+			class="absolute bottom-4 left-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100"
+			href={href}
+			label={`Open ${title} in a new tab`}
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			<Icon name="arrow-top-right" />
+		</BrowserIconButton>
+	) : null}
 </div>
 
 <style>

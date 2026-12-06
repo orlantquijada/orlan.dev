@@ -1,8 +1,8 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
-const notesUrl = /\/notes\/?$/;
-const lightTheme = /light/;
+const notesUrl = /\/notes\/?$/u;
+const lightTheme = /light/u;
 const effectiveTheme = (page: Page) =>
 	page.locator("html").getAttribute("class");
 const storedTheme = (page: Page) =>

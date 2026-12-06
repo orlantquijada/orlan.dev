@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 
 const contentStyles = cva(
 	[
-		"-translate-1/2 fixed top-1/2 left-1/2 max-h-[80vh] w-[calc(100vw-(24px*2))] max-w-[570px] p-8",
+		"fixed top-1/2 left-1/2 max-h-[80vh] w-[calc(100vw-(24px*2))] max-w-[570px] -translate-1/2 p-8",
 		"rounded-2xl border shadow-sm",
 		"z-50",
 		"data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent",
@@ -28,7 +28,7 @@ const contentStyles = cva(
 );
 
 const overlayStyles = cva([
-	"fixed inset-0 bg-overlay",
+	"bg-overlay fixed inset-0",
 	"data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show",
 	"z-40",
 ]);

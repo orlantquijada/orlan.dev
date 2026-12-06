@@ -2,14 +2,8 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as HoverCard from "@radix-ui/react-hover-card";
 import { transitions } from "@repo/utils";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import {
-	type ComponentProps,
-	type ReactNode,
-	useCallback,
-	useEffect,
-	useRef,
-	useState,
-} from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useVideoControls } from "@/hooks/useVideoControls";
@@ -95,8 +89,8 @@ export default function VideoPreviewDialog({
 					</HoverCard.Portal>
 
 					<DialogPrimitive.Portal>
-						<DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show" />
-						<DialogPrimitive.Content className="-translate-1/2 fixed top-1/2 left-1/2 isolate z-50 grid w-fit place-items-center overflow-hidden rounded-xl shadow-sm data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent md:w-fit">
+						<DialogPrimitive.Overlay className="bg-overlay data-[state=closed]:motion-safe:animate-hide data-[state=open]:motion-safe:animate-show fixed inset-0 z-40" />
+						<DialogPrimitive.Content className="data-[state=closed]:motion-safe:animate-hideContent data-[state=open]:motion-safe:animate-showContent fixed top-1/2 left-1/2 isolate z-50 grid w-fit -translate-1/2 place-items-center overflow-hidden rounded-xl shadow-sm md:w-fit">
 							<DialogPrimitive.Title className="sr-only">
 								{children} video preview
 							</DialogPrimitive.Title>
@@ -160,7 +154,7 @@ function DialogVideo({
 			<button
 				aria-label={state === "playing" ? "Pause video" : "Play video"}
 				className={cn(
-					"absolute inset-0 grid cursor-pointer place-items-center bg-overlay/20 opacity-0 duration-250 focus-visible:opacity-100 group-hover:opacity-100 motion-safe:transition-all",
+					"bg-overlay/20 absolute inset-0 grid cursor-pointer place-items-center opacity-0 duration-250 group-hover:opacity-100 focus-visible:opacity-100 motion-safe:transition-all",
 					state === "paused" && "opacity-100"
 				)}
 				onClick={toggle}

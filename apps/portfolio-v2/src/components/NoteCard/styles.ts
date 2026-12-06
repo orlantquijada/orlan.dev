@@ -17,7 +17,7 @@ export const noteCardStyles = cva(
 			transluscent: {
 				false:
 					"text-gray12 dark:border-gray3 dark:bg-gray3 dark:hover:bg-gray4",
-				true: "bg-[hsla(0,0%,99%,0.4)] text-gray12 dark:border-gray-a3 dark:bg-gray-a3 dark:hover:bg-gray-a4",
+				true: "text-gray12 dark:border-gray-a3 dark:bg-gray-a3 dark:hover:bg-gray-a4 bg-[hsla(0,0%,99%,0.4)]",
 			},
 		},
 	}

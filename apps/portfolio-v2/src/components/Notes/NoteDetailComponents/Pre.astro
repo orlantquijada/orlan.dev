@@ -28,7 +28,10 @@ const html = await Astro.slots.render("default");
 		border: 1px solid var(--color-gray6);
 		border-radius: 12px;
 		box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
-		backdrop-filter: blur(10px);
+
+		@supports (backdrop-filter: blur(10px)) {
+			backdrop-filter: blur(10px);
+		}
 
 		html.dark & {
 			background: var(--color-gray-a2) !important;

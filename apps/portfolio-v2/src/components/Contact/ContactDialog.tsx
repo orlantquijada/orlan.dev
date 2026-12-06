@@ -1,5 +1,6 @@
 import { cva } from "cva";
-import { type ComponentProps, type ReactNode, useRef, useState } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import Check from "@/icons/check.svg?react";
@@ -31,7 +32,7 @@ export default function ContactDialog({ children }: { children: ReactNode }) {
 	return (
 		<Dialog.Root trigger={children}>
 			<div className="flex flex-col gap-6 md:gap-8">
-				<Dialog.Title className="font-medium text-xl md:text-2xl">
+				<Dialog.Title className="text-xl font-medium md:text-2xl">
 					Contact
 				</Dialog.Title>
 
@@ -67,7 +68,7 @@ export default function ContactDialog({ children }: { children: ReactNode }) {
 						</div>
 					</ContactDetail>
 
-					<div className="h-auto w-full border border-gray6" />
+					<div className="border-gray6 h-auto w-full border" />
 
 					<ContactDetail
 						description="I'm more active on twitter"
@@ -94,7 +95,7 @@ function Social(props: ComponentProps<"a">) {
 	return (
 		<a
 			{...props}
-			className="flex items-center gap-1 rounded-full p-1 pr-2 outline-offset-2 transition-colors hover:bg-gray-a3 focus-visible:outline-gray7"
+			className="hover:bg-gray-a3 focus-visible:outline-gray7 flex items-center gap-1 rounded-full p-1 pr-2 outline-offset-2 transition-colors"
 			rel="noopener noreferrer"
 			target="_blank"
 		/>
