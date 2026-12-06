@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
+import { remark } from "remark";
+import remarkSmartypants from "remark-smartypants";
+import strip from "strip-markdown";
 import type { Daily, DailyDate } from "./like";
-import { stripMarkdown } from "./utils";
 
 async function getAllCalendarFiles(dir: string) {
   const months = await fs.readdir(dir, { withFileTypes: true });
@@ -72,12 +74,21 @@ export function getDaily({ day, month }: DailyDate) {
 
 export type Titles = Record<string, Record<string, string>>;
 
+// Curly quotes like the entry page, which runs frontmatter through smartypants.
+export async function toPlainTitle(markdown: string) {
+  const file = await remark()
+    .use(remarkSmartypants)
+    .use(strip)
+    .process(markdown);
+  return String(file).trim();
+}
+
 // Plain-text entry titles keyed by month, then day, for the month calendar.
 export async function getTitles() {
   const entries = await Promise.all(
     (await getValidDates()).map(async (date) => {
       const { frontmatter } = await getDaily(date);
-      const title = String(await stripMarkdown(frontmatter.title)).trim();
+      const title = await toPlainTitle(frontmatter.title);
       return { ...date, title };
     })
   );
