@@ -1,7 +1,7 @@
 .container {
   --content-max-width: 650px;
   --content-px: 1rem;
-  --header-height: min(15vw, 7rem);
+  --header-height: clamp(3rem, 8vw, 4.5rem);
 }
 
 .quote {
