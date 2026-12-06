@@ -44,6 +44,7 @@ export default function Video({
 	return (
 		<div className={cn("relative", className)}>
 			<video
+				className="size-full object-cover"
 				controls={false}
 				loop
 				muted
