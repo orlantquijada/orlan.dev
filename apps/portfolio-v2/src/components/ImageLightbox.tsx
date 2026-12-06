@@ -75,7 +75,7 @@ function LightboxImage({ image }: { image: ImageItem }) {
 	);
 }
 
-export function LightboxDialog({
+function LightboxDialog({
 	images,
 	currentIndex,
 	onIndexChange,

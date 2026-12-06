@@ -4,13 +4,11 @@
 
 :root {
 	--lime: 75deg 99.8% 63.7%;
-	--pink: 343deg 68% 79%;
 	--violet: 256deg 99% 72%;
 	--blue: 222deg 67% 73%;
 
 	/* lime-a10 dark */
 	--accent: hsla(var(--lime) / 0.936);
-	--accent-pink: hsla(var(--pink) / 1);
 	--accent-violet: hsla(var(--violet) / 1);
 	--accent-blue: hsla(var(--blue) / 1);
 
@@ -129,9 +127,7 @@
 	--color-overlay: var(--overlay);
 	--color-accent: var(--accent);
 	--color-accent-blue: var(--accent-blue);
-	--color-accent-pink: var(--accent-pink);
 	--color-accent-violet: var(--accent-violet);
-	--color-selectionColor: var(--selection-color);
 
 	--color-chip-bg: var(--chip-bg);
 
@@ -186,14 +182,12 @@ html.dark .shine {
 
 [data-animate] {
 	--stagger: 0;
-	--delay: 120ms;
-	--start: 0ms;
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	[data-animate] {
 		animation: enter 0.6s both;
-		animation-delay: calc(var(--stagger) * var(--delay) + var(--start));
+		animation-delay: calc(var(--stagger) * 120ms);
 	}
 }
 

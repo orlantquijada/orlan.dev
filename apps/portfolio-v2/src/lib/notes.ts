@@ -25,7 +25,7 @@ export function buildTagGraph(...noteTags: string[][]): TagGraphMap {
 	return tagGraph;
 }
 
-export function intersectionSet<T>(s1: Set<T>, s2: Set<T>): Set<T> {
+function intersectionSet<T>(s1: Set<T>, s2: Set<T>): Set<T> {
 	return new Set([...s1].filter((x) => s2.has(x)));
 }
 

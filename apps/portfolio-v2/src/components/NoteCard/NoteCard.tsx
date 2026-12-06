@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import type { NoteFrontmatter } from "@/lib/notes";
 import { getViewTransitionName } from "@/lib/notes";
 
-export type NoteCardProps = NoteFrontmatter & {
+type NoteCardProps = NoteFrontmatter & {
 	href: string;
 };
 
@@ -41,7 +41,7 @@ export default function NoteCard(props: NoteCardProps) {
 	);
 }
 
-export type MotionNoteCardProps = NoteCardProps & {
+type MotionNoteCardProps = NoteCardProps & {
 	selected: boolean;
 	isSelecting: boolean;
 };
