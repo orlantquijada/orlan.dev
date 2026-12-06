@@ -51,7 +51,7 @@ export default async function DailyDetail({
         >
           <HiddenHeader dateFormat={dateFormat} frontmatter={frontmatter} />
 
-          <main className="mx-auto flex max-w-(--content-max-width) flex-col px-(--content-px) pt-(--header-height) pb-24">
+          <main className="mx-auto flex max-w-(--content-max-width) flex-col px-(--content-px) pt-(--header-height) pb-16">
             <header className="flex flex-col items-center text-center">
               <p className="text-olive-12 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
                 {dateFormat}
@@ -70,7 +70,7 @@ export default async function DailyDetail({
                 options={mdxOptions}
                 source={frontmatter.title}
               />
-              <Actions day={day} month={month} next={next} prev={prev} />
+              <Actions day={day} month={month} />
             </header>
 
             <figure className="mx-3 mt-6 md:mx-8 md:mt-10">

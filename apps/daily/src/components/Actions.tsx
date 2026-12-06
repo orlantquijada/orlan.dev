@@ -3,8 +3,6 @@
 import {
   CalendarIcon,
   CheckIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   HeartFilledIcon,
   HeartIcon,
   Link2Icon,
@@ -16,17 +14,15 @@ import { useState } from "react";
 import { useLikedContext } from "@/hooks/useLikedContext";
 import { BASE_URL } from "@/lib/constants";
 import type { DailyDate } from "@/lib/like";
-import { cn, toDate } from "@/lib/utils";
+import { toDate } from "@/lib/utils";
 
 export const buttonStyles =
-  "text-olive-11 hover:text-olive-12 hover:bg-olive-3 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-md px-1.5 transition-colors focus-visible:outline-2";
+  "text-olive-12 hover:bg-olive-3 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-md px-1.5 transition-colors focus-visible:outline-2";
 
 const labelStyles =
   "text-xl font-medium tracking-[0.08em] [font-variant-caps:all-small-caps]";
 
-type Props = DailyDate & { prev: DailyDate; next: DailyDate };
-
-export default function Actions({ day, month, prev, next }: Props) {
+export default function Actions({ day, month }: DailyDate) {
   const [isLiked, setIsLiked] = useLikedContext();
   const [copied, setCopied] = useState(false);
   const monthName = format(toDate({ day, month }), "LLLL");
@@ -45,80 +41,46 @@ export default function Actions({ day, month, prev, next }: Props) {
   };
 
   return (
-    <div className="mt-3 flex w-full flex-col items-center sm:mt-5 sm:flex-row sm:justify-between">
-      <nav aria-label="Days" className="flex items-center">
-        <AdjacentLink date={prev} direction="Previous" />
-        <Link
-          aria-label={`All of ${monthName}`}
-          className={buttonStyles}
-          href={`/${month}`}
-          title={`All of ${monthName}`}
+    <div className="mt-3 flex items-center justify-center gap-2 sm:mt-5 sm:gap-4">
+      <Link
+        aria-label={`All of ${monthName}`}
+        className={buttonStyles}
+        href={`/${month}`}
+        title={`All of ${monthName}`}
+      >
+        <CalendarIcon className="size-4" />
+        <span className={labelStyles}>{monthName}</span>
+      </Link>
+      <button
+        aria-pressed={isLiked}
+        className={buttonStyles}
+        onClick={toggleLiked}
+        type="button"
+      >
+        <motion.span
+          animate={isLiked ? { scale: [0.8, 1.3, 1] } : { scale: 1 }}
+          className="grid"
+          whileTap={{ scale: 0.8 }}
         >
-          <CalendarIcon className="size-4" />
-          <span className={labelStyles}>{monthName}</span>
-        </Link>
-        <AdjacentLink date={next} direction="Next" />
-      </nav>
-
-      <div className="flex items-center">
-        <button
-          aria-pressed={isLiked}
-          className={buttonStyles}
-          onClick={toggleLiked}
-          type="button"
-        >
-          <motion.span
-            animate={isLiked ? { scale: [0.8, 1.3, 1] } : { scale: 1 }}
-            className="grid"
-            whileTap={{ scale: 0.8 }}
-          >
-            {isLiked ? (
-              <HeartFilledIcon className="text-liked size-[1.125rem]" />
-            ) : (
-              <HeartIcon className="size-[1.125rem]" />
-            )}
-          </motion.span>
-          <span className={labelStyles}>{isLiked ? "Liked" : "Like"}</span>
-        </button>
-        <button className={buttonStyles} onClick={copyLink} type="button">
-          {copied ? (
-            <CheckIcon className="size-[1.125rem]" />
+          {isLiked ? (
+            <HeartFilledIcon className="text-liked size-[1.125rem]" />
           ) : (
-            <Link2Icon className="size-[1.125rem]" />
+            <HeartIcon className="size-[1.125rem]" />
           )}
-          <span className={labelStyles}>{copied ? "Copied" : "Copy link"}</span>
-        </button>
-        <span className="sr-only" role="status">
-          {copied ? "Link copied" : ""}
-        </span>
-      </div>
+        </motion.span>
+        <span className={labelStyles}>{isLiked ? "Liked" : "Like"}</span>
+      </button>
+      <button className={buttonStyles} onClick={copyLink} type="button">
+        {copied ? (
+          <CheckIcon className="size-[1.125rem]" />
+        ) : (
+          <Link2Icon className="size-[1.125rem]" />
+        )}
+        <span className={labelStyles}>{copied ? "Copied" : "Copy link"}</span>
+      </button>
+      <span className="sr-only" role="status">
+        {copied ? "Link copied" : ""}
+      </span>
     </div>
-  );
-}
-
-function AdjacentLink({
-  date,
-  direction,
-}: {
-  date: DailyDate;
-  direction: "Previous" | "Next";
-}) {
-  const label = `${direction} day, ${format(toDate(date), "LLLL do")}`;
-  const isPrevious = direction === "Previous";
-  const Icon = isPrevious ? ChevronLeftIcon : ChevronRightIcon;
-
-  return (
-    <Link
-      aria-label={label}
-      className={cn(
-        buttonStyles,
-        isPrevious ? "pl-0.5" : "flex-row-reverse pr-0.5"
-      )}
-      href={`/${date.month}/${date.day}`}
-      title={label}
-    >
-      <Icon className="size-4" />
-      <span className={labelStyles}>{format(toDate(date), "MMM d")}</span>
-    </Link>
   );
 }
