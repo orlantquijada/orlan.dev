@@ -158,6 +158,44 @@ test("reduced motion prevents autoplay but preserves intentional playback", asyn
 	expect(await page.evaluate(() => window.mediaProbe?.playCalls)).toBe(1);
 });
 
+test("hover preview opens at once with a spinner until the video can play", async ({
+	page,
+}) => {
+	const { promise: gate, resolve: release } = Promise.withResolvers<void>();
+	await page.route("**/ai-assistant2.mp4", async (route) => {
+		await gate;
+		await route.continue();
+	});
+	await page.goto("/");
+	await page
+		.locator('astro-island[component-url*="VideoPreviewDialog"]:not([ssr])')
+		.first()
+		.waitFor();
+
+	const trigger = page.getByRole("button", { name: "AI assistant" });
+	const card = page.locator("[data-radix-popper-content-wrapper]");
+	const spinner = card.getByRole("status");
+	const video = card.locator("video");
+
+	await trigger.hover();
+	await expect(spinner).toBeVisible();
+	await expect(video).toHaveCSS("opacity", "0");
+	const size = () =>
+		card.evaluate((el) => {
+			const { height, width } = el.getBoundingClientRect();
+			return { height, width };
+		});
+	const before = await size();
+
+	release();
+	await expect(spinner).toHaveCount(0);
+	await expect(video).toHaveCSS("opacity", "1");
+	expect(await size()).toEqual(before);
+
+	await page.mouse.move(0, 0);
+	await expect(card).toHaveCount(0);
+});
+
 test("work lightbox keeps the matching preview when full images cannot load", async ({
 	page,
 }) => {
