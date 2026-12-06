@@ -7,16 +7,16 @@ You are READ-ONLY. Do not create, edit, move or delete any file. Do not run git 
 ## Subject
 A 'daily stoic' reading app (Next.js): one short meditation per calendar day. `/` shows today's entry; `/<month>` is a month calendar/archive; `/<month>/<day>` is a single entry. Pages captured: `/` (today, Dec 6), `/september`, `/september/21`.
 
-## Files (absolute paths). Open and look at every one.
+## Files. Open and look at every one. (`<repo>` is the absolute checkout path; the lead fills it in before sending.)
 Comparison boards. Each board puts above-the-fold crops of SUBJECT tiles (dark label bar) next to REF tiles (grey label bar), at the same viewport:
-- /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/daily/evals/design/screenshots/boards/*.webp (desktop 1440x900 and mobile 390x844)
+- <repo>/apps/daily/evals/design/screenshots/boards/*.webp (desktop 1440x900 and mobile 390x844)
 
 Subject full-page screenshots (light theme, production build, animations disabled):
-- /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/daily/evals/design/screenshots/subject/*.webp
+- <repo>/apps/daily/evals/design/screenshots/subject/*.webp
 
 Reference screenshots (viewport crops, plus `-full` full-page versions):
-- /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/daily/evals/design/screenshots/refs/*.webp
-- References: Bible App verse of the day, Poetry Foundation poem of the day, Read Something Wonderful, Merriam-Webster word of the day, Standard Ebooks (Meditations). Their names and URLs are in /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/daily/evals/design/references.json.
+- <repo>/apps/daily/evals/design/screenshots/refs/*.webp
+- References: Bible App verse of the day, Poetry Foundation poem of the day, Read Something Wonderful, Merriam-Webster word of the day, Standard Ebooks (Meditations). Their names and URLs are in <repo>/apps/daily/evals/design/references.json.
 
 ## Rubric
 Score each criterion from 1 to 10. One decimal is allowed. 10 means best in class. Base every score on what the screenshots show, compared with the references.

@@ -7,16 +7,16 @@ You are READ-ONLY. Do not create, edit, move or delete any file. Do not run git 
 ## Subject
 A personal portfolio for a design engineer (Astro site). Pages captured: home `/`, `/work`, `/notes` (notes index), `/notes/choice` (a note).
 
-## Files (absolute paths). Open and look at every one.
+## Files. Open and look at every one. (`<repo>` is the absolute checkout path; the lead fills it in before sending.)
 Comparison boards. Each board puts above-the-fold crops of SUBJECT tiles (dark label bar) next to REF tiles (grey label bar), at the same viewport:
-- /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/portfolio-v2/evals/design/screenshots/boards/*.webp (desktop 1440x900 and mobile 390x844)
+- <repo>/apps/portfolio-v2/evals/design/screenshots/boards/*.webp (desktop 1440x900 and mobile 390x844)
 
 Subject full-page screenshots (light theme, production build, animations disabled):
-- /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/portfolio-v2/evals/design/screenshots/subject/*.webp
+- <repo>/apps/portfolio-v2/evals/design/screenshots/subject/*.webp
 
 Reference screenshots (viewport crops, plus `-full` full-page versions):
-- /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/portfolio-v2/evals/design/screenshots/refs/*.webp
-- References: rauno.me, emilkowal.ski, paco.me, leerob.com, jakub.kr, delba.dev. Their names and URLs are in /Users/orlanquijada/.t3/worktrees/portfolio/chore-portfolio-v2-deps-82aab98391571323/apps/portfolio-v2/evals/design/references.json.
+- <repo>/apps/portfolio-v2/evals/design/screenshots/refs/*.webp
+- References: rauno.me, emilkowal.ski, paco.me, leerob.com, jakub.kr, delba.dev. Their names and URLs are in <repo>/apps/portfolio-v2/evals/design/references.json.
 
 ## Rubric
 Score each criterion from 1 to 10. One decimal is allowed. 10 means best in class. Base every score on what the screenshots show, compared with the references.

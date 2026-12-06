@@ -1,0 +1,79 @@
+# Design council: portfolio-v2
+
+Round 0 is the baseline. It scores the local production build at `67c1cd5` on 2026-12-06. No design changes were made.
+Method: three read-only judges, one per provider, at high reasoning. Each judge scores the subject side by side with excellent references, and scores the references too for calibration. The judges never saw a target score. The full data is in [`baseline.json`](baseline.json), the frozen brief is in [`judge-brief.md`](judge-brief.md), and the visual report is [`report.html`](report.html).
+
+## Council
+
+| Delegate | Round 0 |
+|---|---|
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5 |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`) | 7.4 |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0 |
+| **Consensus (mean)** | **6.6** |
+
+## Subject scores (1-10)
+
+| Criterion | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean | Median |
+|---|---|---|---|---|---|
+| visual hierarchy | 6.4 | 7.6 | 6.5 | 6.8 | 6.5 |
+| typography | 6.7 | 8.1 | 6.8 | 7.2 | 6.8 |
+| spacing layout rhythm | 6.3 | 6.8 | 5.8 | 6.3 | 6.3 |
+| color contrast | 6.2 | 6.9 | 6.3 | 6.5 | 6.3 |
+| components consistency | 6.6 | 7.6 | 5.9 | 6.7 | 6.6 |
+| polish detail | 6.4 | 7.0 | 5.2 | 6.2 | 6.4 |
+| mobile responsive | 5.8 | 6.7 | 5.3 | 5.9 | 5.8 |
+| originality personality | 6.9 | 8.4 | 7.0 | 7.4 | 7.0 |
+| overall | 6.5 | 7.4 | 6.0 | 6.6 | 6.5 |
+
+## References (overall)
+
+| Reference | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean |
+|---|---|---|---|---|
+| jakub | 8.6 | 9.0 | 9.4 | 9.0 |
+| rauno | 8.8 | 9.0 | 9.0 | 8.9 |
+| emilkowalski | 8.3 | 8.8 | 9.3 | 8.8 |
+| leerob | 8.3 | 8.8 | 9.1 | 8.7 |
+| paco | 8.0 | 8.4 | 9.0 | 8.5 |
+| delba | 7.9 | 8.5 | 8.4 | 8.3 |
+| **subject** | 6.5 | 7.4 | 6.0 | 6.6 |
+
+## Consensus weaknesses (ranked)
+
+1. **The Side Projects block on mobile home reads as broken. The Money Manager mock is dimmed, and a gap of about 400-500px follows it before Notes.** (/, mobile; 3/3 judges)
+   - Caveat: Partly a capture artifact. The section is a `h-[200vh]` sticky stack where an `inView` scroll animation dims and undims the cards. A still full-page shot shows the mid-animation state and the scroll runway as empty space. All three judges still read it as a defect, so a still or no-JS view of this section needs a static fallback.
+2. **In the code block, the copy button covers the first line of code, and long lines clip with no scroll cue.** (/notes/choice, mobile; 3/3 judges)
+3. **Secondary text has low contrast on the pastel gradient: inactive filter chips, note descriptions, metadata and code line numbers.** (/notes, home Notes grid, /notes/choice; 3/3 judges)
+4. **Some note cards have a diagonal hatch fill with no explained meaning, and the masonry columns end ragged.** (/notes; 3/3 judges)
+5. **The type voice is split. The home hero and wordmark are serif, but the H1s on /work, /notes and note pages are plain sans, and the section labels are tiny grey text.** (all inner pages; 2/3 (Opus, Gemini); GPT flags compressed small type levels judges)
+6. **On the desktop home page, no work shows above the fold, and the strongest action styling goes to View Resume.** (/, desktop; 2/3 (GPT, Opus) judges)
+7. **On a 1440px desktop, a Menu button hides just 3 links (Work, Notes, Daily).** (all pages, desktop; 2/3 (Opus, Gemini) judges)
+
+## Top 5 fixes to climb next
+
+1. Home Side Projects: below `md`, render a plain static stack with no sticky overlap and no dimming. End the section at its content and use the standard section gap before Notes.
+2. Code block: move the copy button into a header strip (or reserve right padding), and add an overflow fade or scroll cue on mobile.
+3. Contrast pass on the gradient: darken inactive chips, card descriptions, metadata and faint syntax colors to at least 4.5:1. Drop the hatch fill, or tie it to a labeled note type.
+4. Unify headings: set the /work, /notes and note-page H1s in the hero serif, and give the section labels more weight.
+5. Desktop header: show Work, Notes and Daily inline instead of behind Menu, and tighten the intro spacing so the first project peeks above the 900px fold.
+
+## Disagreements and backlog
+
+- The overall spread: GPT 7.4, Opus 6.5, Gemini 6.0. GPT rates personality (8.4) and typography (8.1) much higher.
+- Reference calibration: Gemini scores the panel highest (8.4-9.4, Jakub 9.4) and Opus lowest (7.9-8.8). All three rank the subject below every reference.
+- Gemini only, verified: the note title '`auto-fill` vs `auto-fit`' renders its literal backticks in the card `<h2>` and the page `<title>`. This is a cheap fix for the backlog.
+- Gemini only, verified by eye: the Daily Stoic poster (`/posters/stoic-demo.webp`) has a browser hover-URL tooltip baked in, and the iOS Money Manager capture sits in macOS window chrome. Both go to the backlog.
+- Gemini only, not reproduced: a 'hard horizontal gradient seam'. A pixel scan of the home and notes captures found no step in the background. Recheck in round 1.
+- Gemini only: /notes/choice has no back link while /work has one, and the footer's social link set and 'GitHub' casing are inconsistent. Opus only: the footer glyphs read as stray marks, and the /work bento has an empty cell. These go to the backlog.
+
+## Capture caveats
+
+- Screenshots are light theme only. Dark theme wasn't judged.
+- Animations were disabled and shots taken at the top of the page. Scroll-driven sections (Side Projects on mobile) and hover video previews aren't represented faithfully.
+
+## Running the next round
+
+1. Ship one scoped fix, or a small batch from the top fixes. Don't chase points with nits.
+2. Build locally and serve the production builds (portfolio-v2: `astro preview --port 4401`; daily: `next start -p 4402`). Recapture with `node scripts/design-council/capture.mjs <repo> <outdir>`, then convert into `screenshots/subject/` as `<page>-<viewport>-full.webp`. Rebuild the boards with `scripts/design-council/boards.py`, using the same tiles as round 0 (see the board names). Keep `screenshots/refs/` unchanged so the calibration stays comparable.
+3. Run the same three judges (Claude Opus 5.5 on `claudeC`, `gpt-6.2-sol` on `codex` at high reasoning, and `gemini-4-neon` on `antigravity` at `thought_level` high) on the unchanged `judge-brief.md`. They stay read-only and are never told a target score or previous scores. Check `git diff` afterwards.
+4. Save each judge's JSON as `<project>-<opus|gpt|gemini>.json`, then run `python3 -I scripts/design-council/aggregate.py <repo> <project> <judges_dir> <sha> <date> <N>`. It appends round N to `rounds` in `baseline.json`. Add a column to the council table.
