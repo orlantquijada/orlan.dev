@@ -5,14 +5,54 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 
 ## Council
 
-| Delegate                                        | Round 0 |
-| ----------------------------------------------- | ------- |
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     |
-| **Consensus (mean)**                            | **6.6** |
+| Delegate | Round 0 | Round 1 |
+|---|---|---|
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5 | 6.4 |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`) | 7.4 | 7.8 |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0 | 6.0 |
+| **Consensus (mean)** | **6.6** | **6.7** |
 
-## Subject scores (1-10)
+<!-- rounds:start -->
+## Rounds
+
+Each round after the baseline ships consensus fixes, recaptures the same pages and viewports, and reruns the same three judges on the unchanged brief and references.
+
+| Round | Commit | Opus | GPT | Gemini | Consensus | vs baseline |
+|---|---|---|---|---|---|---|
+| 0 | `67c1cd5` | 6.5 | 7.4 | 6.0 | **6.63** | +0.00 |
+| 1 ([PR](https://github.com/orlantquijada/orlan.dev/pull/114)) | `e740fe4` | 6.4 | 7.8 | 6.0 | **6.73** | +0.10 |
+
+| Criterion (mean) | R0 | R1 |
+|---|---|---|
+| visual hierarchy | 6.8 | 6.8 |
+| typography | 7.2 | 7.0 |
+| spacing layout rhythm | 6.3 | 6.4 |
+| color contrast | 6.5 | 6.8 |
+| components consistency | 6.7 | 6.7 |
+| polish detail | 6.2 | 6.1 |
+| mobile responsive | 5.9 | 6.5 |
+| originality personality | 7.4 | 7.4 |
+
+### Round 1
+
+Boards: [PR comment](https://github.com/orlantquijada/orlan.dev/pull/114#issuecomment-7454646957)
+
+Consensus fixes:
+
+- Mobile Side Projects render as a plain stack (no 200vh sticky runway, no dimming).
+- Code copy button moved into a header strip; overflowing code lines fade at the edge.
+- Contrast: darker --gray11 for descriptions and metadata; light syntax theme is github-light-high-contrast.
+- Note cards drop the hatch fill; /notes uses an even grid instead of masonry.
+- Note title 'auto-fill vs auto-fit' no longer shows literal backticks.
+
+Notes:
+
+- The background seam all three judges saw is a capture artifact: the wash is a position: fixed, 100vh layer, and Chromium full-page capture paints it only over the first viewport. Real browsers never show it.
+- All three judges left the checkout clean (git status empty after each pass).
+
+<!-- rounds:end -->
+
+## Round 0 subject scores (1-10)
 
 | Criterion               | Claude Opus 5.5 | GPT-6.2 Sol | Gemini 4 Neon | Mean | Median |
 | ----------------------- | --------------- | ----------- | ------------- | ---- | ------ |
