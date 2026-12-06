@@ -44,20 +44,12 @@ export default function NoteCard(props: NoteCardProps) {
 	);
 }
 
-type MotionNoteCardProps = NoteCardProps & {
-	selected: boolean;
-	isSelecting: boolean;
-};
-
-export function MotionNoteCard(props: MotionNoteCardProps) {
-	const { href, selected, isSelecting, title } = props;
-
+export function MotionNoteCard(props: NoteCardProps) {
 	return (
 		<motion.a
-			animate={isSelecting ? { opacity: selected ? 1 : 0.3 } : {}}
-			className={`${rowClass} will-change-[opacity,transform]`}
-			href={href}
-			layoutId={title}
+			className={`${rowClass} will-change-transform`}
+			href={props.href}
+			layoutId={props.title}
 		>
 			<NoteRow {...props} />
 		</motion.a>

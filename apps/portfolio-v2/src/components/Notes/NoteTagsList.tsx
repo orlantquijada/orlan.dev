@@ -5,7 +5,6 @@ import type { ComponentProps } from "react";
 import { useCallback, useEffect } from "react";
 import { useHasMounted } from "@/hooks/useHasMounted";
 import Close from "@/icons/cross.svg?react";
-import { cn } from "@/lib/general";
 import type { TagGraphMap } from "@/lib/notes";
 import { getNeighborhoodsIntersection } from "@/lib/notes";
 import {
@@ -30,7 +29,8 @@ const chipStyles = cva(
 				gray: "border-gray7 bg-chip-bg text-gray12 focus-within:border-gray8 focus-within:bg-gray3 hover:border-gray8 hover:bg-gray3 dark:bg-gray-a3",
 				// The leading chip ("all", or the first selected tag) draws its fill
 				// with the shared <Highlight>. Its text turns light after a beat, so
-				// it stays readable until the highlight has glided under it.
+				// it stays readable until the highlight has glided under it. Later
+				// selected tags use `primary` and fade their own fill in and out.
 				leading:
 					"text-gray1 border-transparent delay-100 dark:border-transparent",
 				primary: "border-gray12 bg-gray12 text-gray1 focus-visible:bg-gray-a11",
@@ -98,24 +98,8 @@ export default function NoteTagsList(props: Props) {
 						</motion.span>
 					)}
 
-					{/* Selected tags overlap, each tucked under the one before it. */}
 					{_selectedTags.map((tag, index) => (
-						<Tag
-							isLeading={index === 0}
-							key={tag}
-							layoutId={tag}
-							style={
-								index === 0
-									? { zIndex: 5 }
-									: {
-											justifyContent: "flex-end",
-											marginLeft: -32,
-											paddingLeft: 36,
-											zIndex: 5 - index,
-										}
-							}
-							tag={tag}
-						/>
+						<Tag isLeading={index === 0} key={tag} layoutId={tag} tag={tag} />
 					))}
 
 					{(isSelecting ? visibleTags : tags).map((tag) => (
@@ -185,14 +169,10 @@ function Tag({
 		<motion.button
 			{...props}
 			aria-pressed={isSelected}
-			className={cn(
-				chipStyles({
-					className: "will-change-[opacity,transform]",
-					color,
-				}),
-				_selectedTags.length > 1 && styles.chip
-			)}
-			data-selected={isSelected}
+			className={chipStyles({
+				className: "will-change-[opacity,transform]",
+				color,
+			})}
 			onClick={handleClick}
 			style={{
 				// An inline radius keeps the corners round while the size animates.

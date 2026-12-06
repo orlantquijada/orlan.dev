@@ -11,28 +11,17 @@ type Props = {
 
 export default function NotesList({ notes }: Props) {
 	const _selectedTags = useStore($selectedTags);
-	const isSelecting = Boolean(_selectedTags.length);
-	const isMatch = (note: NoteFrontmatter) =>
-		isSelecting && _selectedTags.every((tag) => note.tags.includes(tag));
-
-	// Matching notes move to the top.
-	const sorted = [
-		...notes.filter(isMatch),
-		...notes.filter((note) => !isMatch(note)),
-	];
+	const shown = notes.filter((note) =>
+		_selectedTags.every((tag) => note.tags.includes(tag))
+	);
 
 	return (
 		<div
 			className={`divide-gray-a4 mt-6 flex flex-col divide-y md:mt-10 ${styles.list}`}
 		>
 			<LayoutGroup>
-				{sorted.map((note) => (
-					<MotionNoteCard
-						{...note}
-						isSelecting={isSelecting}
-						key={note.title}
-						selected={isMatch(note)}
-					/>
+				{shown.map((note) => (
+					<MotionNoteCard {...note} key={note.title} />
 				))}
 			</LayoutGroup>
 		</div>
