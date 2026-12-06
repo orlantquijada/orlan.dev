@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { remark } from "remark";
 import strip from "strip-markdown";
 import { twMerge } from "tailwind-merge";
-import type { DailyDate } from "./like";
+import type { DailyDate, Month } from "./like";
 import { monthSchema } from "./like";
 
 export function cn(...args: ClassValue[]) {
@@ -50,4 +50,28 @@ export function getDailyDateToday(): DailyDate {
 
 export function capitalize<T extends string>(str: T) {
   return `${str[0].toUpperCase()}${str.slice(1)}` as Capitalize<T>;
+}
+
+// 2024 is a leap year, so febuary/29 maps to a real date.
+export function toDate({ day, month }: DailyDate) {
+  return new Date(
+    2024,
+    monthSchema.options.indexOf(month as Month),
+    Number(day)
+  );
+}
+
+// Neighbours of `date` in calendar order, wrapping Dec 31 <-> Jan 1.
+export function getAdjacentDates(date: DailyDate, validDates: DailyDate[]) {
+  const sorted = [...validDates].sort(
+    (a, b) => toDate(a).getTime() - toDate(b).getTime()
+  );
+  const i = sorted.findIndex(
+    ({ day, month }) => day === date.day && month === date.month
+  );
+
+  return {
+    next: sorted[(i + 1) % sorted.length],
+    prev: sorted[(i - 1 + sorted.length) % sorted.length],
+  };
 }
