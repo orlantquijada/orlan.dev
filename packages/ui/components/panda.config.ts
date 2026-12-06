@@ -1,5 +1,4 @@
 import { defineConfig } from "@pandacss/dev";
-import pandaPreset from "@pandacss/preset-panda";
 import { preset } from "styled";
 
 export default defineConfig({
@@ -17,7 +16,7 @@ export default defineConfig({
     extend: {},
   },
 
-  presets: [pandaPreset, preset],
+  presets: ["@pandacss/preset-base", "@pandacss/preset-panda", preset],
   // The output directory for your css system
   outdir: "styled-system",
   importMap: "styled",

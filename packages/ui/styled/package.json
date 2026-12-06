@@ -5,6 +5,7 @@
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@pandacss/dev": "catalog:",
+    "@pandacss/preset-base": "catalog:",
     "@pandacss/preset-panda": "catalog:",
     "@radix-ui/colors": "catalog:",
     "@tsconfig/strictest": "catalog:",
