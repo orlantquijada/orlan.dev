@@ -81,25 +81,21 @@ const showcaseItems: ShowcaseItem[] = [
 		alt: "Spaceduck desktop dashboard",
 		colSpan: "full",
 		group: "Screens",
-		rowSpan: 2,
 		src: desktop,
 	},
 	{
 		alt: "Spaceduck app home screen",
 		group: "Screens",
-		rowSpan: 2,
 		src: home1,
 	},
 	{
 		alt: "Spaceduck app drafts view",
 		group: "Screens",
-		rowSpan: 2,
 		src: home2,
 	},
 	{
 		alt: "Spaceduck journal feature",
 		group: "Screens",
-		rowSpan: 2,
 		src: journal,
 	},
 	{
@@ -239,7 +235,7 @@ const lightboxPreviewsToPreload = [
 						<div
 							class:list={[
 								"showcase-grid",
-								group === "Design system" && "design-grid",
+								group === "Design system" ? "design-grid" : "screens-grid",
 							]}
 						>
 							{showcaseItems.map(
@@ -252,6 +248,7 @@ const lightboxPreviewsToPreload = [
 												item.colSpan === 2 && "col-span-2",
 												item.colSpan === "full" && "col-span-full",
 												item.rowSpan === 2 && "row-span-2",
+												group === "Screens" && !item.colSpan && "phone",
 												item.background === "surface" && "has-surface-bg",
 											]}
 											data-lightbox-index={index}
@@ -320,6 +317,21 @@ const lightboxPreviewsToPreload = [
 		grid-template-columns: repeat(3, 1fr);
 		grid-auto-rows: 150px;
 		gap: 16px;
+	}
+
+	/* Screens size by width: the desktop shot keeps its own ratio and the
+	   phones share one 3:4 crop from the top, so they line up. */
+	.screens-grid {
+		grid-auto-rows: auto;
+	}
+
+	.phone {
+		aspect-ratio: 3 / 4;
+	}
+
+	.phone img {
+		object-fit: cover;
+		object-position: top;
 	}
 
 	.showcase-item {
@@ -470,13 +482,12 @@ const lightboxPreviewsToPreload = [
 			padding: 1rem;
 		}
 
-		/* Screens keep three columns, so the phones show whole side by side. */
+		/* One column, so each screen stays legible. */
 		.showcase-grid {
-			grid-auto-rows: 100px;
+			grid-template-columns: 1fr;
 		}
 
 		.design-grid {
-			grid-template-columns: 1fr;
 			grid-auto-rows: 200px;
 		}
 
