@@ -38,6 +38,7 @@ const groupClass = buttonStyles({
 					aria-current={pathname.startsWith(href) ? "page" : undefined}
 					href={href}
 				>
+					<span aria-hidden="true" class="pill" />
 					{href === "/work" ? "Work" : "Notes"}
 				</a>
 			))}
@@ -55,8 +56,9 @@ const groupClass = buttonStyles({
 
 <script>
 	// The header persists across client navigation, so keep the current page
-	// marked here as well.
-	document.addEventListener("astro:page-load", () => {
+	// marked here as well. after-swap runs inside the view transition's update,
+	// so the new snapshot has the pill on the new link and the browser glides it.
+	document.addEventListener("astro:after-swap", () => {
 		for (const link of document.querySelectorAll<HTMLAnchorElement>(
 			"header nav a[href^='/']"
 		)) {
@@ -71,9 +73,11 @@ const groupClass = buttonStyles({
 
 <style>
 	nav a {
+		position: relative;
 		padding: 4px 8px;
 		color: var(--gray11);
 		border-radius: 6px;
+		isolation: isolate;
 		transition:
 			color 150ms,
 			background-color 150ms;
@@ -84,7 +88,21 @@ const groupClass = buttonStyles({
 		color: var(--gray12);
 	}
 
-	nav a[aria-current="page"] {
+	/* The current-page pill. Its shared view-transition-name makes it glide to
+	   the new link on client navigation. Astro's view-transition CSS already
+	   turns the animation off under prefers-reduced-motion. */
+	nav a[aria-current="page"] .pill {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
 		background: var(--gray-a4);
+		border-radius: inherit;
+		/* biome-ignore lint/suspicious/useBaseline: Without view transitions the pill just moves. */
+		view-transition-name: nav-pill;
+	}
+
+	:global(::view-transition-group(nav-pill)) {
+		animation-duration: 220ms;
+		animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 	}
 </style>
