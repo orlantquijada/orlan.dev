@@ -5,12 +5,12 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 
 ## Council
 
-| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
-| ----------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------- |
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     | 7.5     | 7.1     |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     | 8.0     | 8.0     |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     | 7.4     | 7.8     |
-| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** | **7.6** | **7.6** |
+| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 |
+| ----------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     | 7.5     | 7.1     | 7.5     |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     | 8.0     | 8.0     | 8.0     |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     | 7.4     | 7.8     | 7.2     |
+| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** | **7.6** | **7.6** | **7.6** |
 
 <!-- rounds:start -->
 ## Rounds
@@ -23,19 +23,20 @@ Each round after the baseline ships consensus fixes, recaptures the same pages a
 | 1 ([PR](https://github.com/orlantquijada/orlan.dev/pull/114)) | `e740fe4` | 6.4  | 7.8 | 6.0    | **6.73**  | +0.10       |
 | 2 ([PR](https://github.com/orlantquijada/orlan.dev/pull/117)) | `63a39fb` | 6.7  | 7.6 | 6.4    | **6.90**  | +0.27       |
 | 3 ([PR](https://github.com/orlantquijada/orlan.dev/pull/120)) | `b9aaac8` | 6.9  | 7.6 | 7.1    | **7.20**  | +0.57       |
-| 4                                                             | `f86494a` | 7.5  | 8.0 | 7.4    | **7.63**  | +1.00       |
-| 5                                                             | `e545e50` | 7.1  | 8.0 | 7.8    | **7.63**  | +1.00       |
+| 4 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `f86494a` | 7.5  | 8.0 | 7.4    | **7.63**  | +1.00       |
+| 5 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `e545e50` | 7.1  | 8.0 | 7.8    | **7.63**  | +1.00       |
+| 6 ([PR](https://github.com/orlantquijada/orlan.dev/pull/123)) | `1260873` | 7.5  | 8.0 | 7.2    | **7.57**  | +0.94       |
 
-| Criterion (mean)        | R0  | R1  | R2  | R3  | R4  | R5  |
-| ----------------------- | --- | --- | --- | --- | --- | --- |
-| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 | 7.8 | 7.7 |
-| typography              | 7.2 | 7.0 | 7.4 | 7.6 | 8.0 | 7.8 |
-| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 | 7.3 | 7.4 |
-| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 | 7.7 | 7.6 |
-| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 | 7.8 | 7.8 |
-| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 | 7.2 | 7.5 |
-| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 | 7.4 | 7.2 |
-| originality personality | 7.4 | 7.4 | 7.5 | 7.4 | 7.8 | 7.7 |
+| Criterion (mean)        | R0  | R1  | R2  | R3  | R4  | R5  | R6  |
+| ----------------------- | --- | --- | --- | --- | --- | --- | --- |
+| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 | 7.8 | 7.7 | 7.6 |
+| typography              | 7.2 | 7.0 | 7.4 | 7.6 | 8.0 | 7.8 | 7.7 |
+| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 | 7.3 | 7.4 | 7.4 |
+| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 | 7.7 | 7.6 | 7.6 |
+| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 | 7.8 | 7.8 | 7.6 |
+| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 | 7.2 | 7.5 | 7.2 |
+| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 | 7.4 | 7.2 | 7.5 |
+| originality personality | 7.4 | 7.4 | 7.5 | 7.4 | 7.8 | 7.7 | 7.7 |
 
 ### Round 1
 
@@ -95,6 +96,8 @@ Notes:
 
 ### Round 4
 
+Boards: [PR comment](https://github.com/orlantquijada/orlan.dev/pull/123#issuecomment-7456305142)
+
 Consensus fixes:
 
 - The code scroll fade is static, so it shows without animation (round 3's scroll-driven fade vanished under reduced motion).
@@ -114,6 +117,8 @@ Notes:
 
 ### Round 5
 
+Boards: [PR comment](https://github.com/orlantquijada/orlan.dev/pull/123#issuecomment-7456306403)
+
 Consensus fixes:
 
 - /work: the Spaceduck phone fans stay inside their cards.
@@ -126,6 +131,36 @@ Notes:
 - The orchestrator hit a Claude usage limit mid-round and resumed on another Claude Code instance (claudeC). The Opus judge ran on claudeC; GPT on codex; Gemini on antigravity (reported gemini-4-neon-high).
 - Opus scored every reference 0.3-1.4 lower than in round 4, so part of its subject drop (7.5 to 7.1) is calibration drift.
 - All three judges left the checkout clean.
+
+### Round 6
+
+Consensus fixes:
+
+- /notes tag chips wrap onto rows at every width; tighter gap to the list on mobile.
+- Note dates sit under the title on phones.
+- Long code lines wrap on phones with a hanging indent (judges rejected this; reverted in round 7).
+- Tighter mobile spacing, so the Work heading and the top of Spaceduck show in the first 844px screen.
+- Header menu reads 'Contact' on desktop and drops its duplicate Work/Notes links; mobile keeps 'Menu'.
+- /work Screens stack on phones; phone shots share equal 3:4 tiles.
+- Bio video chips are slimmer, so the paragraph keeps even 24px leading.
+
+Maintenance pass (`1260873`, 24 files changed, 291 insertions(+), 551 deletions(-)):
+
+- Chip folded into NoteTagsList; unused @radix-ui/react-slot dependency removed.
+- LightboxDialog folded into ImageLightbox; one step() drives keys and buttons.
+- buttonStyles applies twMerge itself (5 callers repeated it); motionSafe/withAnimations merged.
+- SpriteSheet folded into DuckSprite; NotesList renders one sorted list.
+- One-off cva helpers replaced by class strings; heading.styles.ts deleted.
+- Unused Inter .woff fonts and dead props/branches removed.
+- Verification: lint, typecheck, build and 11 Playwright tests pass; pixel diff of all 8 captures before vs after the pass: 0 differing files.
+
+Notes:
+
+- Round 6 was judged on 1260873, i.e. after the maintenance pass, so the pass is covered by these scores.
+- First round 6 attempt failed during a network outage: Opus (claudeC) sent nothing for 10 min and the Codex app-server did not start. The Gemini run from that attempt completed validly on the same captures and is the one recorded; its rerun was cancelled unscored so no score was chosen between two runs.
+- Rerun: Opus on claudeC, GPT on codex (no fallback needed). Opus returned 'overall' inside 'scores'; it was moved to the subject level unchanged.
+- Judges disagree on two round 6 changes: GPT asked for wrapped mobile code and dates under titles; Gemini (and Opus for code) marked both down.
+- All judges left the checkout clean.
 
 ### Backlog (non-consensus or human-only)
 
@@ -140,6 +175,7 @@ Notes:
 - /work: remove the stray 11/23/21 badges and neon glows baked into the Spaceduck screens (Gemini; asset change).
 - Add previous/next note links on note pages (Gemini).
 - Reconcile hero social links (GitHub, LinkedIn, Email) with footer links (Twitter, GitHub) (Gemini; Orlan's call).
+- Pin the footer near the bottom on short pages like /notes/choice (Opus).
 
 <!-- rounds:end -->
 
