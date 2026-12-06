@@ -2,7 +2,9 @@
 @import "@radix-ui/colors/olive.css";
 
 :root {
-  --liked: #f8312f;
+  /* The one ink accent: drop caps, the liked heart, the today marker. */
+  --accent: #8a2b1f;
+  --liked: var(--accent);
 }
 
 @theme inline {
@@ -22,6 +24,7 @@
   --color-olive-11: var(--olive-11);
   --color-olive-12: var(--olive-12);
 
+  --color-accent: var(--accent);
   --color-liked: var(--liked);
 
   --font-serif: var(--font-eb-garamond);
