@@ -32,7 +32,7 @@ export default function NotesList(props: Props) {
 
 	return (
 		<div
-			className={twMerge("grid gap-3 sm:grid-cols-2 md:grid-cols-3", className)}
+			className={twMerge("divide-gray-a4 flex flex-col divide-y", className)}
 		>
 			<LayoutGroup>
 				{filtered.map((note) => (

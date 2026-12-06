@@ -6,7 +6,9 @@ import { buildTagGraph } from "@/lib/notes";
 
 const notesData = await getCollection("notes");
 
-const filteredNotes = notesData.filter(({ data: { draft } }) => !draft);
+const filteredNotes = notesData
+	.filter(({ data: { draft } }) => !draft)
+	.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 const notes = filteredNotes.map((note) => ({
 	...note.data,
 	href: `/notes/${note.id}`,
