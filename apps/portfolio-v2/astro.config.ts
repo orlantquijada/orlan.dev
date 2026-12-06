@@ -27,7 +27,7 @@ const config = defineConfig({
 		shikiConfig: {
 			themes: {
 				dark: "material-theme-ocean",
-				light: "solarized-light",
+				light: "github-light-high-contrast",
 			},
 		},
 	},

@@ -16,7 +16,7 @@ export default function NoteCard(props: NoteCardProps) {
 		<a className={twMerge(noteCardStyles())} href={href}>
 			<h3 className="font-medium">{title}</h3>
 			{description ? (
-				<p className="text-gray10 dark:text-gray11 text-sm">{description}</p>
+				<p className="text-gray11 text-sm">{description}</p>
 			) : null}
 		</a>
 	);
@@ -52,7 +52,7 @@ export function MotionNoteCard(props: MotionNoteCardProps) {
 				{title}
 			</h2>
 			{description ? (
-				<p className="text-gray10 dark:text-gray11 text-sm">{description}</p>
+				<p className="text-gray11 text-sm">{description}</p>
 			) : null}
 		</motion.a>
 	);

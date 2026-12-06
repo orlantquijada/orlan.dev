@@ -31,7 +31,8 @@
 	--gray8: hsl(0, 0%, 78%);
 	--gray9: hsl(0, 0%, 56.1%);
 	--gray10: hsl(0, 0%, 52.3%);
-	--gray11: hsl(0, 0%, 43.5%);
+	/* darker than Radix (43.5%) so secondary text holds 4.5:1 on the gradient wash */
+	--gray11: hsl(0, 0%, 38%);
 	--gray12: hsl(0, 0%, 9%);
 
 	--gray-a1: hsla(0, 0%, 0%, 0.012);
