@@ -5,12 +5,12 @@ Method: three read-only judges, one per provider, at high reasoning. Each judge 
 
 ## Council
 
-| Delegate                                        | Round 0 | Round 1 | Round 2 |
-| ----------------------------------------------- | ------- | ------- | ------- |
-| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     |
-| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     |
-| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     |
-| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** |
+| Delegate                                        | Round 0 | Round 1 | Round 2 | Round 3 |
+| ----------------------------------------------- | ------- | ------- | ------- | ------- |
+| Claude Opus 5.5 (`claudeC` / `claude-opus-5-5`) | 6.5     | 6.4     | 6.7     | 6.9     |
+| GPT-6.2 Sol (`codex` / `gpt-6.2-sol`)           | 7.4     | 7.8     | 7.6     | 7.6     |
+| Gemini 4 Neon (`antigravity` / `gemini-4-neon`) | 6.0     | 6.0     | 6.4     | 7.1     |
+| **Consensus (mean)**                            | **6.6** | **6.7** | **6.9** | **7.2** |
 
 <!-- rounds:start -->
 ## Rounds
@@ -22,17 +22,18 @@ Each round after the baseline ships consensus fixes, recaptures the same pages a
 | 0                                                             | `67c1cd5` | 6.5  | 7.4 | 6.0    | **6.63**  | +0.00       |
 | 1 ([PR](https://github.com/orlantquijada/orlan.dev/pull/114)) | `e740fe4` | 6.4  | 7.8 | 6.0    | **6.73**  | +0.10       |
 | 2 ([PR](https://github.com/orlantquijada/orlan.dev/pull/117)) | `63a39fb` | 6.7  | 7.6 | 6.4    | **6.90**  | +0.27       |
+| 3 ([PR](https://github.com/orlantquijada/orlan.dev/pull/120)) | `b9aaac8` | 6.9  | 7.6 | 7.1    | **7.20**  | +0.57       |
 
-| Criterion (mean)        | R0  | R1  | R2  |
-| ----------------------- | --- | --- | --- |
-| visual hierarchy        | 6.8 | 6.8 | 7.0 |
-| typography              | 7.2 | 7.0 | 7.4 |
-| spacing layout rhythm   | 6.3 | 6.4 | 6.4 |
-| color contrast          | 6.5 | 6.8 | 7.1 |
-| components consistency  | 6.7 | 6.7 | 6.9 |
-| polish detail           | 6.2 | 6.1 | 6.4 |
-| mobile responsive       | 5.9 | 6.5 | 6.9 |
-| originality personality | 7.4 | 7.4 | 7.5 |
+| Criterion (mean)        | R0  | R1  | R2  | R3  |
+| ----------------------- | --- | --- | --- | --- |
+| visual hierarchy        | 6.8 | 6.8 | 7.0 | 7.3 |
+| typography              | 7.2 | 7.0 | 7.4 | 7.6 |
+| spacing layout rhythm   | 6.3 | 6.4 | 6.4 | 7.1 |
+| color contrast          | 6.5 | 6.8 | 7.1 | 7.3 |
+| components consistency  | 6.7 | 6.7 | 6.9 | 7.3 |
+| polish detail           | 6.2 | 6.1 | 6.4 | 6.8 |
+| mobile responsive       | 5.9 | 6.5 | 6.9 | 6.9 |
+| originality personality | 7.4 | 7.4 | 7.5 | 7.4 |
 
 ### Round 1
 
@@ -70,6 +71,34 @@ Notes:
 - The Opus judge failed on claudeC (rate limit) and reran on the claudeAgent provider, same model (claude-opus-5-5, effort high).
 - Antigravity reported running gemini-4-neon-high for the Gemini judge (plain Gemini 4 Neon at high thought level, not an Orchestrator variant).
 - All three judges left the checkout clean.
+
+### Round 3
+
+Boards: [PR comment](https://github.com/orlantquijada/orlan.dev/pull/120#issuecomment-7455050705)
+
+Consensus fixes:
+
+- The background wash scrolls with the page and fades into the page color (no seam). Design call flagged for Orlan.
+- Side Projects is an even two-column grid (stacked on mobile, same order) with a name and one-line caption per card; overlap code deleted.
+- Code blocks scroll horizontally again with a scroll-driven right-edge fade (the round 2 wrap transformer is gone).
+- Desktop header shows Work, Notes and Daily inline; Menu stays for the contact dialog.
+- Home section heads use the italic serif; inactive tag pills and social icons have more contrast.
+- View Resume and social icons share one row, so Work starts higher.
+
+Notes:
+
+- The Opus judge ran on the claudeAgent provider (same model, effort high) because claudeC was still rate-limited.
+- The scroll-driven code fade does not render under reduced motion, which the captures use, so judges saw no scroll cue. Fixed in round 4.
+- All three judges left the checkout clean.
+
+### Backlog (non-consensus or human-only)
+
+- Replace or tone down the pastel wash with flat near-white (Opus only; GPT and Gemini credit the wash as personality).
+- Add prose context to note pages like /notes/choice (Opus; needs Orlan's copy).
+- /work case-study captions: problem, role, outcome (all judges; needs Orlan's copy).
+- Re-capture the Daily Stoic video without the browser URL tooltip, and frame Money Manager in phone chrome (Gemini; needs new assets).
+- Footer: drop the '● •' glyphs and 'Open Sourced!' copy, use X instead of Twitter (Opus).
+- Move earlier-career bio paragraphs below Spaceduck on mobile (GPT).
 
 <!-- rounds:end -->
 
