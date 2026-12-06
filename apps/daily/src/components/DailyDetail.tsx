@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import Link from "next/link";
 import type {
   MDXComponents,
   MDXRemoteOptions,
@@ -9,9 +10,9 @@ import remarkSmartypants from "remark-smartypants";
 import Actions from "@/components/Actions";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
-import { getValidDates } from "@/lib/content";
+import { getDaily, getValidDates } from "@/lib/content";
 import type { Daily, DailyDate } from "@/lib/like";
-import { getAdjacentDates, toDate } from "@/lib/utils";
+import { cn, getAdjacentDates, toDate } from "@/lib/utils";
 import { bodyComponents, quoteComponents } from "./DailyDetail.components";
 import styles from "./DailyDetail.module.css";
 
@@ -19,6 +20,10 @@ import styles from "./DailyDetail.module.css";
 const mdxOptions: MDXRemoteOptions = {
   mdxOptions: { remarkPlugins: [remarkSmartypants] },
 };
+
+const inlineComponents = {
+  p: ({ children }) => children,
+} satisfies MDXComponents;
 
 type DailyDetailProps = {
   // biome-ignore lint/suspicious/noExplicitAny: mdx content
@@ -48,7 +53,7 @@ export default async function DailyDetail({
 
           <main className="mx-auto flex max-w-(--content-max-width) flex-col px-(--content-px) pt-(--header-height) pb-24">
             <header className="flex flex-col items-center text-center">
-              <p className="text-olive-11 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
+              <p className="text-olive-12 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
                 {dateFormat}
               </p>
               <MDXRemote
@@ -68,7 +73,7 @@ export default async function DailyDetail({
               <Actions day={day} month={month} next={next} prev={prev} />
             </header>
 
-            <figure className="text-olive-11 mx-3 mt-10 md:mx-8">
+            <figure className="mx-3 mt-6 md:mx-8 md:mt-10">
               <blockquote className={`${styles.quote} italic`}>
                 <MDXRemote
                   components={quoteComponents}
@@ -76,7 +81,7 @@ export default async function DailyDetail({
                   source={frontmatter.quote}
                 />
               </blockquote>
-              <figcaption className="mt-3 text-right text-lg tracking-[0.04em] [font-variant-caps:small-caps]">
+              <figcaption className="mt-2 text-right text-lg tracking-[0.04em] [font-variant-caps:small-caps] md:mt-3">
                 — {frontmatter.author},{" "}
                 <cite className="[font-variant-caps:normal]">
                   {frontmatter.book}
@@ -85,13 +90,75 @@ export default async function DailyDetail({
               </figcaption>
             </figure>
 
-            <article className={`${styles.body} mt-10 text-xl`}>
+            <article className={`${styles.body} mt-7 text-xl md:mt-10`}>
               <Body components={bodyComponents} />
             </article>
+
+            <EntryFooter month={month} next={next} prev={prev} />
           </main>
         </div>
       </LikeWrapper>
     </LikedContentProvider>
+  );
+}
+
+function EntryFooter({
+  month,
+  prev,
+  next,
+}: {
+  month: string;
+  prev: DailyDate;
+  next: DailyDate;
+}) {
+  return (
+    <nav
+      aria-label="More entries"
+      className="border-olive-6 mt-16 flex flex-col gap-8 border-t pt-8"
+    >
+      <div className="grid gap-6 sm:grid-cols-2 sm:gap-10">
+        <AdjacentEntry date={prev} direction="Previous" />
+        <AdjacentEntry date={next} direction="Next" />
+      </div>
+      <Link
+        className="decoration-olive-8 hover:decoration-olive-12 self-center text-lg tracking-[0.08em] underline underline-offset-4 [font-variant-caps:all-small-caps]"
+        href={`/${month}`}
+      >
+        All of {format(toDate({ day: "1", month }), "LLLL")}
+      </Link>
+    </nav>
+  );
+}
+
+async function AdjacentEntry({
+  date,
+  direction,
+}: {
+  date: DailyDate;
+  direction: "Previous" | "Next";
+}) {
+  const { frontmatter } = await getDaily(date);
+  const isNext = direction === "Next";
+
+  return (
+    <Link
+      className={cn("group flex flex-col gap-1", isNext && "text-right")}
+      href={`/${date.month}/${date.day}`}
+      rel={isNext ? "next" : "prev"}
+    >
+      <span className="text-lg tracking-[0.08em] [font-variant-caps:all-small-caps]">
+        {isNext
+          ? `${format(toDate(date), "LLLL do")} ›`
+          : `‹ ${format(toDate(date), "LLLL do")}`}
+      </span>
+      <span className="group-hover:decoration-olive-8 text-xl text-balance italic group-hover:underline group-hover:underline-offset-4 [&_em]:not-italic">
+        <MDXRemote
+          components={inlineComponents}
+          options={mdxOptions}
+          source={frontmatter.title}
+        />
+      </span>
+    </Link>
   );
 }
 
