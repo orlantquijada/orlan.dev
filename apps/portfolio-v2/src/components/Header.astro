@@ -1,4 +1,5 @@
 ---
+import { buttonStyles } from "./Button";
 import { Menu } from "./Menu/Menu";
 
 type Props = {
@@ -6,6 +7,12 @@ type Props = {
 };
 
 const { class: className } = Astro.props;
+
+const navClass = buttonStyles({
+	className: "hidden items-center gap-5 text-sm md:flex",
+	translucent: true,
+	withAnimations: false,
+});
 ---
 
 <header
@@ -22,5 +29,28 @@ const { class: className } = Astro.props;
 			Orlan Quijada
 		</span>
 	</a>
-	<Menu client:idle />
+	<div class="flex items-center gap-2">
+		<nav aria-label="Main" class={navClass}>
+			<a href="/work">Work</a>
+			<a href="/notes">Notes</a>
+			<a
+				href="https://daily.orlan.dev"
+				rel="noopener noreferrer"
+				target="_blank"
+				>Daily</a
+			>
+		</nav>
+		<Menu client:idle />
+	</div>
 </header>
+
+<style>
+	nav a {
+		color: var(--gray11);
+		transition: color 150ms;
+	}
+
+	nav a:hover {
+		color: var(--gray12);
+	}
+</style>
