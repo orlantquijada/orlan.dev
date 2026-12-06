@@ -55,12 +55,15 @@ const spaceduckImages = await Promise.all(
 	})
 );
 
+const showcaseGroups = ["Screens", "Design system"] as const;
+
 type ShowcaseItem = {
 	alt: string;
-	background?: "surface" | "none";
-	colSpan?: 1 | 2 | 3;
+	background?: "surface";
+	colSpan?: 2 | "full";
 	component?: "swatch";
-	rowSpan?: 1 | 2 | 3;
+	group: (typeof showcaseGroups)[number];
+	rowSpan?: 2;
 	src: ImageMetadata | string;
 };
 
@@ -72,59 +75,70 @@ const swatchColors = [
 	{ hex: "#f5f5f7", name: "Surface Five", neutral: "Neutral 99" },
 ];
 
+// Each group tiles a 3-column grid with no empty cells.
 const showcaseItems: ShowcaseItem[] = [
 	{
 		alt: "Spaceduck desktop dashboard",
-		colSpan: 3,
+		colSpan: "full",
+		group: "Screens",
 		rowSpan: 2,
 		src: desktop,
 	},
 	{
 		alt: "Spaceduck app home screen",
+		group: "Screens",
 		rowSpan: 2,
 		src: home1,
 	},
 	{
-		alt: "Typography specimen",
-		background: "surface",
-		colSpan: 2,
-		src: typography,
-	},
-	{
-		alt: "Spaceduck icon set",
-		background: "surface",
-		colSpan: 2,
-		src: icons,
-	},
-	{
-		alt: "Spaceduck color palette",
-		colSpan: 2,
-		component: "swatch",
-		src: swatch,
-	},
-	{
-		alt: "Spaceduck wordmark",
-		background: "surface",
-		colSpan: 2,
-		src: "/projects/spaceduck/showcase/wordmark.svg",
-	},
-	{
 		alt: "Spaceduck app drafts view",
+		group: "Screens",
 		rowSpan: 2,
 		src: home2,
 	},
 	{
 		alt: "Spaceduck journal feature",
+		group: "Screens",
 		rowSpan: 2,
 		src: journal,
 	},
 	{
+		alt: "Typography specimen",
+		background: "surface",
+		colSpan: 2,
+		group: "Design system",
+		src: typography,
+	},
+	{
 		alt: "Spaceduck logo",
 		background: "surface",
+		group: "Design system",
+		rowSpan: 2,
 		src: "/projects/spaceduck/showcase/logo.svg",
 	},
+	{
+		alt: "Spaceduck icon set",
+		background: "surface",
+		colSpan: 2,
+		group: "Design system",
+		src: icons,
+	},
+	{
+		alt: "Spaceduck color palette",
+		colSpan: "full",
+		component: "swatch",
+		group: "Design system",
+		src: swatch,
+	},
+	{
+		alt: "Spaceduck wordmark",
+		background: "surface",
+		colSpan: "full",
+		group: "Design system",
+		src: "/projects/spaceduck/showcase/wordmark.svg",
+	},
 ];
-const showcaseWidthBySpan = { 1: 420, 2: 640, 3: 960 };
+const showcaseWidthBySpan = { 1: 420, 2: 640, full: 960 };
 
 function showcasePreviewWidth(item: ShowcaseItem) {
 	return item.component === "swatch"
@@ -218,59 +232,79 @@ const lightboxPreviewsToPreload = [
 				</ImageLightbox>
 
 				<ImageLightbox images={showcaseItemsForLightbox} client:visible>
-					<div class="showcase-grid">
-						{showcaseItems.map((item, index) => (
-							<button
-								aria-label={`View ${item.alt}`}
+					{showcaseGroups.map((group) => (
+						<>
+							<h3 class="font-family-redaction mt-12 mb-4 text-xl italic">
+								{group}
+							</h3>
+							<div
 								class:list={[
-									"showcase-item",
-									item.colSpan === 2 && "col-span-2",
-									item.colSpan === 3 && "col-span-3",
-									item.rowSpan === 2 && "row-span-2",
-									item.rowSpan === 3 && "row-span-3",
-									item.background === "surface" && "has-surface-bg",
+									"showcase-grid",
+									group === "Design system" && "design-grid",
 								]}
-								data-lightbox-index={index}
-								type="button"
 							>
-								{item.component === "swatch" ? (
-									<div class="swatch-grid">
-										{swatchColors.map((color) => (
-											<div
+								{showcaseItems.map(
+									(item, index) =>
+										item.group === group && (
+											<button
+												aria-label={`View ${item.alt}`}
 												class:list={[
-													"swatch-item",
-													color.hex === "#f5f5f7" && "swatch-item-light",
+													"showcase-item",
+													item.colSpan === 2 && "col-span-2",
+													item.colSpan === "full" && "col-span-full",
+													item.rowSpan === 2 && "row-span-2",
+													item.background === "surface" && "has-surface-bg",
 												]}
-												style={`background: ${color.hex}`}
+												data-lightbox-index={index}
+												type="button"
 											>
-												<span class="swatch-name">{color.name}</span>
-												<span class="swatch-neutral">{color.neutral}</span>
-											</div>
-										))}
-									</div>
-								) : // biome-ignore lint/style/noNestedTernary: three-way branch on item type is clearest as nested ternary here
-								typeof item.src === "string" ? (
-									// biome-ignore lint/correctness/useImageSize: showcase item dimensions are dynamic/CSS-controlled
-									<img
-										alt={item.alt}
-										class="h-full w-full object-contain"
-										loading="lazy"
-										src={item.src}
-									/>
-								) : (
-									<Image
-										alt={item.alt}
-										class="h-full w-full object-contain"
-										format="webp"
-										loading="lazy"
-										quality={75}
-										src={item.src}
-										width={Math.min(item.src.width, showcasePreviewWidth(item))}
-									/>
+												{item.component === "swatch" ? (
+													<div class="swatch-grid">
+														{swatchColors.map((color) => (
+															<div
+																class:list={[
+																	"swatch-item",
+																	color.hex === "#f5f5f7" &&
+																		"swatch-item-light",
+																]}
+																style={`background: ${color.hex}`}
+															>
+																<span class="swatch-name">{color.name}</span>
+																<span class="swatch-neutral">
+																	{color.neutral}
+																</span>
+															</div>
+														))}
+													</div>
+												) : // biome-ignore lint/style/noNestedTernary: three-way branch on item type is clearest as nested ternary here
+												typeof item.src === "string" ? (
+													// biome-ignore lint/correctness/useImageSize: showcase item dimensions are dynamic/CSS-controlled
+													<img
+														alt={item.alt}
+														class="h-full w-full object-contain"
+														loading="lazy"
+														src={item.src}
+													/>
+												) : (
+													<Image
+														alt={item.alt}
+														class="h-full w-full object-contain"
+														format="webp"
+														loading="lazy"
+														quality={75}
+														src={item.src}
+														width={Math.min(
+															item.src.width,
+															showcasePreviewWidth(item)
+														)}
+													/>
+												)}
+											</button>
+										)
 								)}
-							</button>
-						))}
-					</div>
+							</div>
+						</>
+					))}
 				</ImageLightbox>
 			</div>
 		</div>
@@ -297,9 +331,7 @@ const lightboxPreviewsToPreload = [
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		grid-auto-rows: 150px;
-		grid-auto-flow: dense;
 		gap: 16px;
-		margin-top: 2rem;
 	}
 
 	.showcase-item {
@@ -443,11 +475,6 @@ const lightboxPreviewsToPreload = [
 		.project-workspace {
 			padding: 1.5rem;
 		}
-
-		.showcase-grid {
-			grid-template-columns: repeat(2, 1fr);
-			grid-auto-rows: 120px;
-		}
 	}
 
 	@media (max-width: 480px) {
@@ -455,7 +482,12 @@ const lightboxPreviewsToPreload = [
 			padding: 1rem;
 		}
 
+		/* Screens keep three columns, so the phones show whole side by side. */
 		.showcase-grid {
+			grid-auto-rows: 100px;
+		}
+
+		.design-grid {
 			grid-template-columns: 1fr;
 			grid-auto-rows: 200px;
 		}
@@ -464,14 +496,9 @@ const lightboxPreviewsToPreload = [
 			transform: scale(1.02);
 		}
 
-		.showcase-item.col-span-2,
-		.showcase-item.col-span-3 {
-			grid-column: span 1;
-		}
-
-		.showcase-item.row-span-2,
-		.showcase-item.row-span-3 {
-			grid-row: span 1;
+		.design-grid > .showcase-item {
+			grid-row: auto;
+			grid-column: 1;
 		}
 
 		.hero-gallery {
