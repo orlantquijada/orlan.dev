@@ -72,10 +72,10 @@ export default function VideoPreviewDialog({
 					<HoverCard.Portal>
 						<HoverCard.Content
 							align="center"
-							className={`${styles.hoverContent} z-10 overflow-clip rounded-xl`}
+							className={`${styles.hoverContent} bg-gray3 relative z-10 overflow-clip rounded-xl`}
 							side="top"
 						>
-							<Video
+							<PreviewVideo
 								autoPlay={!shouldReduceMotion}
 								height={435}
 								loop
@@ -125,6 +125,38 @@ function Video({ src, type, ...props }: VideoProps) {
 		<video muted playsInline preload="metadata" {...props}>
 			<source src={src} type={type} />
 		</video>
+	);
+}
+
+function PreviewVideo(props: VideoProps) {
+	// Remounts on every open, so each hover starts back in the loading state.
+	const [ready, setReady] = useState(false);
+	const handleCanPlay = useCallback(() => setReady(true), []);
+
+	return (
+		<>
+			<Video
+				{...props}
+				className={cn(
+					"motion-safe:transition-opacity motion-safe:duration-150",
+					!ready && "opacity-0"
+				)}
+				onCanPlay={handleCanPlay}
+				preload="auto"
+			/>
+			{!ready && (
+				<span
+					className="absolute inset-0 grid place-items-center"
+					role="status"
+				>
+					<span className="sr-only">Loading video</span>
+					<span
+						aria-hidden="true"
+						className="border-gray-a5 border-t-gray-a11 size-5 rounded-full border-2 motion-safe:animate-spin"
+					/>
+				</span>
+			)}
+		</>
 	);
 }
 
