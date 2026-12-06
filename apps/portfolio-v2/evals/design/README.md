@@ -279,6 +279,26 @@ Notes:
 - Screenshots are light theme only. Dark theme wasn't judged.
 - Animations were disabled and shots taken at the top of the page. Scroll-driven sections (Side Projects on mobile) and hover video previews aren't represented faithfully.
 
+## Dark-mode baseline (not part of the light climb)
+
+One judging pass of the dark theme at `aa2a900`, logged in `dark.json`. Same judges, rubric, viewports and references; the subject was captured with `prefers-color-scheme: dark`. References use their own dark theme where they have one. rauno.me (home), emilkowal.ski and delba.dev have none, so they appear in light. Boards: [PR comment](https://github.com/orlantquijada/orlan.dev/pull/123#issuecomment-7461477880).
+
+| Judge                | Dark (`aa2a900`) | Light (`5e26701`, round 8) |
+| -------------------- | ---------------- | -------------------------- |
+| Claude Opus 5.5      | 7.4              | 7.1                        |
+| GPT-6.2 Sol          | 8.2              | 7.9                        |
+| Gemini 4 Neon        | 7.3              | 7.4                        |
+| **Consensus (mean)** | **7.63**         | 7.47                       |
+
+Dark-specific issues, ranked:
+
+1. Bright white Daily Stoic footage glares on the dark page, and its white expand chip almost disappears on it.
+2. Secondary text and controls are too dim on near-black: inactive nav, unselected tags, dates, descriptions, the back link, View project, and the list/grid icons.
+3. Side-project play and expand buttons are large white circles over the footage.
+4. The white active "all" tag pill outshines the /notes heading.
+5. The Design system icon tile and Neutral 0 label are hard to read (raster asset).
+6. Cyan and violet glows on the Spaceduck screens clash with the warm charcoal (baked into the assets).
+
 ## Running the next round
 
 1. Ship one scoped fix, or a small batch from the top fixes. Don't chase points with nits.
