@@ -1,25 +1,15 @@
 import type { MouseEvent } from "react";
-import { useRef, useState } from "react";
-
+import { useCopy } from "@/hooks/useCopy";
 import Check from "@/icons/check.svg?react";
-import { copyToClipboard } from "@/lib/general";
 
 export default function CopyButton() {
-	const [copied, setCopied] = useState(false);
-	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+	const [copied, copy] = useCopy();
 
-	const copyCode = async (event: MouseEvent<HTMLButtonElement>) => {
+	const copyCode = (event: MouseEvent<HTMLButtonElement>) => {
 		const pre = event.currentTarget.closest(".root")?.querySelector("pre");
-		if (!pre) {
-			return;
+		if (pre) {
+			copy(pre.textContent);
 		}
-		const ok = await copyToClipboard(pre.textContent);
-		if (!ok) {
-			return;
-		}
-		setCopied(true);
-		clearTimeout(timer.current);
-		timer.current = setTimeout(() => setCopied(false), 2000);
 	};
 
 	return (
