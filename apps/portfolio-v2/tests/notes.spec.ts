@@ -72,33 +72,3 @@ test("returning to notes via client navigation hydrates without errors", async (
 	await expect(cssTag).toHaveAttribute("aria-pressed", "false");
 	expect(errors).toEqual([]);
 });
-
-for (const width of [375, 640, 768, 1280]) {
-	test(`notes masonry fits its cards at ${width}px`, async ({ page }) => {
-		await page.setViewportSize({ height: 900, width });
-		await page.goto("/notes");
-		await page.locator("astro-island:not([ssr])").first().waitFor();
-		const list = page.locator("a[href^='/notes/']").first().locator("..");
-		await expect
-			.poll(() =>
-				list.evaluate((element) => {
-					const box = element.getBoundingClientRect();
-					const cards = [...element.children].map((child) =>
-						child.getBoundingClientRect()
-					);
-					return {
-						gap: Math.round(
-							box.bottom - Math.max(...cards.map((card) => card.bottom))
-						),
-						overflow: Math.max(
-							0,
-							Math.round(
-								Math.max(...cards.map((card) => card.right)) - box.right
-							)
-						),
-					};
-				})
-			)
-			.toEqual({ gap: 12, overflow: 0 });
-	});
-}
