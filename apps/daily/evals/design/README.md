@@ -21,6 +21,7 @@ Each round rescored the stacked branch with the same frozen brief, rubric, refer
 | 0     | `67c1cd5` | 6.3             | 7.7         | 5.3           | **6.43**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/108#issuecomment-7452970922) |
 | 1     | `a570f8e` | 7.4             | 8.1         | 6.9           | **7.47**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/113)                         |
 | 2     | `7f987c6` | 7.7             | 8.2         | 7.5           | **7.80**  | [boards](https://github.com/orlantquijada/orlan.dev/pull/116)                         |
+| 3     | `06fe8e4` | 7.5             | 8.4         | 7.6           | **7.83**  | —                                                                                     |
 
 ### Round 1
 
@@ -68,6 +69,27 @@ Backlog (outliers):
 - Gemini: narrow the desktop measure to 60-65ch.
 - Gemini: balance the mobile prev/next footer, which stacks diagonally.
 - Opus: prev and next appear twice on each entry, in the action row and the footer.
+
+### Round 3
+
+Shipped: A running-head site header on every page (a Daily Stoic wordmark, plus a Today link off today's entry). One oxblood ink accent on the drop cap, the liked heart and the today marker. The entry action row splits day navigation from Like and Copy link, with 44px targets and a visible Copy link label on mobile. Mobile hyphenation avoids short breaks. The calendar grid is one closed frame with a centered heading, the mobile grid looks tappable, and the title list has an 'All 30 entries' label. Every plain-text title gets curly quotes. A content typo in september/21 is fixed.
+
+Consensus fixes for the next round:
+
+1. Replace the ambiguous 'This month' link with its destination, such as 'December' (3/3).
+2. Declutter the entry's top row: drop prev/next day there, since the footer already has them, and keep the month link, Like and Copy link as one quiet, higher-contrast row. This also pulls the quotation up on mobile (3/3: Opus, Gemini drop the duplicate, GPT wants clearer separation and a smaller mobile gap).
+3. Darken and slightly enlarge the utility small caps: the header, the row labels and the weekday labels (3/3).
+4. Give the desktop calendar more craft and make it easier to scan: heavier tabular day numbers, better title setting and the accent on today (3/3).
+5. Add a Jan-Dec month strip on the archive, with the active month in the accent (2/3: Gemini, GPT's month picker).
+6. Align the header to the reading column on entry pages, and fill the empty right side of the header on / with an archive link (2/3: Opus, Gemini).
+7. End every page on purpose with a quiet footer: a rule or fleuron plus the site name (2/3: Opus, Gemini).
+
+Backlog (outliers):
+
+- Gemini: clamp desktop calendar titles to 2 lines. This conflicts with round 2's 3/3 call for whole titles.
+- Gemini: unify the chevron glyphs between the top nav and the footer.
+- Opus: add a visited or read state to calendar days.
+- Capture caveat: /september is not the current month and the capture has no likes, so judges still can't see the oxblood today marker or the liked hearts.
 
 ## Subject scores (1-10)
 
