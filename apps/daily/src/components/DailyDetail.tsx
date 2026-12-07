@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import Link from "next/link";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import ReactDOM from "react-dom";
@@ -6,7 +7,9 @@ import Actions from "@/components/Actions";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
 import { CONTENT_ID } from "@/hooks/useShowActions";
+import { getDaily, getValidDates } from "@/lib/content";
 import type { Daily, DailyDate } from "@/lib/like";
+import { cn, getAdjacentDates, toDate } from "@/lib/utils";
 import { bodyComponents, quoteComponents } from "./DailyDetail.components";
 import styles from "./DailyDetail.module.css";
 
@@ -24,13 +27,14 @@ type DailyDetailProps = {
   frontmatter: Daily;
 };
 
-export default function DailyDetail({
+export default async function DailyDetail({
   Body,
   date,
   frontmatter,
 }: DailyDetailProps) {
   const { day, month } = date;
   const dateFormat = toDateFormat(date);
+  const { prev, next } = getAdjacentDates(date, await getValidDates());
 
   ReactDOM.preload("/heart.webp", { as: "image", type: "image/webp" });
 
@@ -78,12 +82,83 @@ export default function DailyDetail({
             <article className={`${styles.body} mt-10 w-full`}>
               <Body components={bodyComponents} />
             </article>
+
+            <EntryFooter month={month} next={next} prev={prev} />
           </main>
 
           <Actions day={day} month={month} />
         </div>
       </LikeWrapper>
     </LikedContentProvider>
+  );
+}
+
+function EntryFooter({
+  month,
+  prev,
+  next,
+}: {
+  month: string;
+  prev: DailyDate;
+  next: DailyDate;
+}) {
+  return (
+    <nav
+      aria-label="More entries"
+      className="border-olive-6 mt-16 flex w-full flex-col gap-6 border-t pt-6"
+    >
+      <div className="grid grid-cols-2 gap-6 sm:gap-10">
+        <AdjacentEntry date={prev} direction="prev" />
+        <AdjacentEntry date={next} direction="next" />
+      </div>
+      <Link
+        className="text-olive-11 decoration-olive-7 hover:text-olive-12 hover:decoration-olive-12 self-start text-base underline underline-offset-4 transition-colors"
+        href={`/${month}`}
+      >
+        All of {format(toDate({ day: "1", month }), "LLLL")} →
+      </Link>
+    </nav>
+  );
+}
+
+async function AdjacentEntry({
+  date,
+  direction,
+}: {
+  date: DailyDate;
+  direction: "prev" | "next";
+}) {
+  const { frontmatter } = await getDaily(date);
+  const isNext = direction === "next";
+  const shortDate = format(toDate(date), "MMM d");
+
+  return (
+    <Link
+      className={cn("group flex flex-col gap-1", isNext && "text-right")}
+      href={`/${date.month}/${date.day}`}
+      rel={direction}
+    >
+      {/* The words drop on phones so the label stays on one line. */}
+      <span className="text-olive-11 text-base">
+        {isNext ? (
+          <>
+            <span className="max-sm:sr-only">the day after · </span>
+            {shortDate} →
+          </>
+        ) : (
+          <>
+            ← {shortDate}
+            <span className="max-sm:sr-only"> · the day before</span>
+          </>
+        )}
+      </span>
+      <span className="text-lg leading-snug font-bold text-balance group-hover:underline group-hover:underline-offset-4">
+        <MDXRemote
+          components={{ p: ({ children }) => children } satisfies MDXComponents}
+          source={frontmatter.title}
+        />
+      </span>
+    </Link>
   );
 }
 
