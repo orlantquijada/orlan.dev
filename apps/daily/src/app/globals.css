@@ -57,3 +57,55 @@ body {
     "SOFT" 100,
     "WONK" 1;
 }
+
+/* Entry micro-interactions. Each runs only with motion allowed; otherwise the
+   element simply sits in its final state. */
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  45% {
+    transform: scale(1.25);
+  }
+  75% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(-0.7rem) scaleY(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-1.25rem) scaleY(0.2);
+  }
+}
+
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@utility animate-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pop 380ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+}
+
+@utility animate-burst {
+  display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    display: block;
+    animation: burst 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+}
+
+@utility animate-roll-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: roll-in 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
