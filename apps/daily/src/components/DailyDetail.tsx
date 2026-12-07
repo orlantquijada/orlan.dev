@@ -80,7 +80,7 @@ export default async function DailyDetail({
             next={`/${next.month}/${next.day}`}
             prev={`/${prev.month}/${prev.day}`}
           >
-            <main className={styles.page}>
+            <main className={styles.page} data-rail>
               <header className={styles.date}>
                 <p className="text-accent font-display wonky text-[clamp(8.5rem,22vw,13rem)] leading-[0.8] font-semibold tracking-tight tabular-nums">
                   <span className="sr-only">{day}</span>
@@ -101,6 +101,11 @@ export default async function DailyDetail({
                   <span className="sr-only">day </span>
                   {getDayOfYear(dayDate)} of 366
                 </p>
+                <Actions
+                  className="mt-8 flex flex-col items-start max-lg:hidden"
+                  day={day}
+                  month={month}
+                />
               </header>
 
               <div className={styles.content}>
@@ -141,7 +146,12 @@ export default async function DailyDetail({
                     options={mdxOptions}
                     source={frontmatter.title}
                   />
-                  <Actions day={day} month={month} />
+                  {/* Mobile: two even columns, sharing gets the full second row. */}
+                  <Actions
+                    className="mt-4 grid grid-cols-2 justify-items-start gap-y-1 *:last:col-span-2 sm:flex sm:flex-wrap sm:gap-x-4 lg:hidden"
+                    day={day}
+                    month={month}
+                  />
                 </div>
 
                 <article

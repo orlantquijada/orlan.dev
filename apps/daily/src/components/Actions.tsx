@@ -36,7 +36,11 @@ const rollStyles = {
   idle: "-translate-y-full",
 };
 
-export default function Actions({ day, month }: DailyDate) {
+export default function Actions({
+  className,
+  day,
+  month,
+}: DailyDate & { className: string }) {
   const [isLiked, setIsLiked] = useLikedContext();
   const [shared, setShared] = useState<keyof typeof shareLabels>("idle");
   // Bumped on each click so the pop (and the burst, when liking) replays.
@@ -59,7 +63,7 @@ export default function Actions({ day, month }: DailyDate) {
   };
 
   return (
-    <div className="-mx-2 mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-4">
+    <div className={cn("-mx-2 items-center", className)}>
       <Link
         aria-label={copy.monthLink(monthName)}
         className={buttonStyles}
