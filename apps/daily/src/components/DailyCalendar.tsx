@@ -262,7 +262,7 @@ function DayButton({
         "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-auto md:min-h-28 md:place-items-start md:content-start md:gap-2 md:border md:p-3 md:text-left",
         // Today gets the ink disc behind its number.
         isToday &&
-          "before:bg-olive-12 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.25em] md:before:left-[0.25em]",
+          "before:bg-olive-12 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.25em] md:before:left-[0.05em]",
         isSelected && "underline",
         !isInCurrentMonth && "text-olive-8"
       )}
