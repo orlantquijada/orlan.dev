@@ -336,8 +336,11 @@ test("side project play/pause and title link do not open the lightbox", async ({
 		project.getByRole("button", { name: "Play video" })
 	).toBeVisible();
 	await expect(page.getByRole("dialog")).toHaveCount(0);
-	// The title bar link stays on top: a trial click fails if anything covers it.
-	const link = project.getByRole("link", { exact: true, name: "Daily Stoic" });
+	// The site link stays on top: a trial click fails if anything covers it.
+	const link = project.getByRole("link", {
+		exact: true,
+		name: "daily.orlan.dev",
+	});
 	await expect(link).toHaveAttribute("href", "https://daily.orlan.dev");
 	await link.click({ trial: true });
 });

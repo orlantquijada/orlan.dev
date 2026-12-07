@@ -1,27 +1,31 @@
 ---
 import { Icon } from "astro-icon/components";
-import { cn } from "@/lib/general";
 
-import BrowserBox from "./BrowserBox.astro";
 import ImageLightbox from "./ImageLightbox";
-import Video, { footageButtonClass } from "./Video.tsx";
+import Video from "./Video.tsx";
 
+// `frame` picks the device the recording sits in, and with it the tile's
+// stage colour and caption voice.
 const projects = [
 	{
 		caption: "366 Meditations on Wisdom, Perseverance, and The Art of Living",
+		frame: "page",
 		height: 576,
 		href: "https://daily.orlan.dev",
 		id: "daily",
+		link: "daily.orlan.dev",
 		poster: "/posters/stoic-demo.webp",
 		src: "/stoic-demo2.mp4",
 		title: "Daily Stoic",
 		width: 670,
 	},
 	{
-		caption: "Source on GitHub",
+		caption: undefined,
+		frame: "phone",
 		height: 1170,
 		href: "https://github.com/orlantquijada/money-manager",
 		id: "money-manager",
+		link: "Source on GitHub",
 		poster: "/posters/jamm-add-fund.webp",
 		src: "/jamm-add-fund2.mp4",
 		title: "Money Manager",
@@ -36,55 +40,239 @@ const demos = projects.map(({ height, poster, src, title, width }) => ({
 	src,
 	width,
 }));
+
+const ratio = (frame: string) => {
+	const project = projects.find((p) => p.frame === frame);
+	return project ? project.width / project.height : 1;
+};
 ---
 
 <section class="w-full" data-animate style="--stagger: 7;">
 	<h2 class="font-family-redaction mb-4 text-xl italic">Side Projects</h2>
 
 	<ImageLightbox images={demos} title="Side project demos" client:visible>
-		<div class="grid gap-6 md:grid-cols-2">
-			{projects.map((project, index) => (
-				<div id={project.id}>
-					<BrowserBox href={project.href} title={project.title}>
-						<div class="relative">
-							<Video
-								client:visible
-								poster={project.poster}
-								src={project.src}
-								type="video/mp4"
-							>
-								<Icon name="pause" slot="pausedIcon" />
-								<Icon height={12} name="play" slot="playingIcon" width={10} />
-							</Video>
-							<!-- Covers the footage, so a click anywhere opens the demo; the
-							     play/pause and new-tab buttons sit above it. -->
+		<div class="tiles-wrap">
+			<div
+				class="tiles"
+				style={`--page-ratio: ${ratio("page")}; --phone-ratio: ${ratio("phone")};`}
+			>
+				{projects.map((project, index) => (
+					<div class="tile" data-frame={project.frame} id={project.id}>
+						<div class="stage group">
+							<div class="frame">
+								<div class="screen">
+									<Video
+										aspect={`${project.width} / ${project.height}`}
+										client:visible
+										poster={project.poster}
+										src={project.src}
+										type="video/mp4"
+									>
+										<Icon name="pause" slot="pausedIcon" />
+										<Icon
+											height={12}
+											name="play"
+											slot="playingIcon"
+											width={10}
+										/>
+									</Video>
+								</div>
+							</div>
+							<!-- Covers the stage, so a click anywhere opens the demo; the
+							     play/pause button sits above it. Its chip hangs below the
+							     stage, beside the title, clear of the footage. -->
 							<button
 								aria-label={`Open ${project.title} demo`}
-								class="expand absolute inset-0 cursor-zoom-in"
+								class="expand"
 								data-lightbox-index={index}
 								type="button"
 							>
-								<span
-									class={cn(
-										footageButtonClass,
-										"chip absolute top-3 right-3 h-8"
-									)}
-								>
+								<span class="chip">
 									<Icon class="size-4" name="expand" />
 								</span>
 							</button>
 						</div>
-					</BrowserBox>
-					<h3 class="mt-3 font-medium">{project.title}</h3>
-					<p class="text-gray11 text-sm">{project.caption}</p>
-				</div>
-			))}
+
+						<div class="mt-3 pr-11">
+							<h3 class="title">{project.title}</h3>
+							{project.caption && (
+								<p class="text-gray11 text-sm">{project.caption}</p>
+							)}
+							<a
+								class="link"
+								href={project.href}
+								rel="noopener noreferrer"
+								target="_blank"
+							>
+								{project.link}
+							</a>
+						</div>
+					</div>
+				))}
+			</div>
 		</div>
 	</ImageLightbox>
 </section>
 
 <style>
-	/* The whole footage is the button; its chip carries the focus ring. */
+	.tiles-wrap {
+		container-type: inline-size;
+	}
+
+	.tiles {
+		--pad: 1rem;
+		--gap: 1.5rem;
+		--bezel: 6px;
+		--screen-w: 13rem;
+
+		display: grid;
+		gap: var(--gap);
+	}
+
+	/* Side by side, the page and the phone share one height. Solve that height
+	   from the row width, then size the columns from it. */
+	@media (min-width: 48rem) {
+		.tiles {
+			--h: calc(
+				(
+					100cqw -
+					4 *
+					var(--pad) -
+					var(--gap) -
+					2 *
+					var(--bezel) *
+					(1 - var(--phone-ratio))
+				) /
+				(var(--page-ratio) + var(--phone-ratio))
+			);
+			--screen-w: calc((var(--h) - 2 * var(--bezel)) * var(--phone-ratio));
+
+			grid-template-columns: calc(var(--h) * var(--page-ratio) + 2 * var(--pad)) 1fr;
+		}
+	}
+
+	.stage {
+		position: relative;
+		display: grid;
+		place-items: center;
+		padding: var(--pad);
+		border-radius: 16px;
+		/* An inset ring, not a border, so the edge takes no room from the frame. */
+		box-shadow: inset 0 0 0 1px var(--edge, var(--gray-a5));
+	}
+
+	/* Daily Stoic: a sheet on warm paper. */
+	[data-frame="page"] .stage {
+		background: hsl(40, 38%, 90%);
+	}
+
+	[data-frame="page"] .frame {
+		width: 100%;
+	}
+
+	[data-frame="page"] .screen {
+		overflow: hidden;
+		border-radius: 6px;
+		box-shadow:
+			0 1px 2px rgb(40 25 0 / 0.12),
+			0 10px 24px -12px rgb(40 25 0 / 0.35);
+	}
+
+	/* Money Manager: a phone on a near-black desk, in both themes. */
+	[data-frame="phone"] .stage {
+		--edge: hsl(0, 0%, 100%, 0.1);
+
+		background: hsl(0, 0%, 6%);
+	}
+
+	:global(.dark) [data-frame="page"] .stage {
+		background: hsl(38, 12%, 19%);
+	}
+
+	[data-frame="phone"] .frame {
+		width: calc(var(--screen-w) + 2 * var(--bezel));
+		max-width: 100%;
+		padding: var(--bezel);
+		background: hsl(240, 3%, 13%);
+		border-radius: calc(var(--screen-w) * 0.12 + var(--bezel));
+		box-shadow:
+			0 0 0 1px hsl(0, 0%, 100%, 0.14),
+			0 8px 16px -10px rgb(0 0 0 / 0.7);
+	}
+
+	[data-frame="phone"] .screen {
+		overflow: hidden;
+		border-radius: calc(var(--screen-w) * 0.12);
+	}
+
+	.title {
+		font-weight: 500;
+	}
+
+	[data-frame="page"] .title {
+		font-family: var(--font-family-redaction);
+		font-size: 1.125rem;
+		font-style: italic;
+		font-weight: 400;
+	}
+
+	[data-frame="phone"] :is(.title, .link) {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.02em;
+	}
+
+	[data-frame="phone"] .title {
+		font-size: 0.875rem;
+		line-height: 1.75rem;
+	}
+
+	.link {
+		font-size: 0.875rem;
+		color: var(--gray11);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--gray9);
+		text-underline-offset: 4px;
+		border-radius: 4px;
+	}
+
+	.link:hover {
+		color: var(--gray12);
+	}
+
+	[data-frame="phone"] .link:hover {
+		text-decoration-color: var(--accent-violet);
+	}
+
+	.expand {
+		position: absolute;
+		inset: 0;
+		cursor: zoom-in;
+	}
+
+	.chip {
+		position: absolute;
+		top: calc(100% + 0.625rem);
+		right: 0;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		color: var(--gray11);
+		background: var(--gray-a3);
+		border-radius: 999px;
+		transition:
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.expand:hover .chip {
+		color: var(--gray12);
+		background: var(--gray-a5);
+	}
+
+	/* The whole stage is the button; its chip carries the focus ring. */
 	.expand:focus-visible {
 		outline: none;
 	}

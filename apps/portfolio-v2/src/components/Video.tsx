@@ -11,6 +11,8 @@ export const footageButtonClass =
 	"grid aspect-square h-10 place-items-center rounded-full bg-white/90 text-neutral-800 shadow-[0_1px_4px_rgb(0_0_0/0.25)] backdrop-blur-sm transition-all duration-300 hover:bg-white hover:duration-150";
 
 type Props = {
+	/** The recording's own ratio, as CSS `aspect-ratio`. */
+	aspect: string;
 	children?: ReactNode;
 	pausedIcon?: ReactNode;
 	playingIcon?: ReactNode;
@@ -20,6 +22,7 @@ type Props = {
 };
 
 export default function Video({
+	aspect,
 	src,
 	poster,
 	type = "video/mp4",
@@ -44,8 +47,7 @@ export default function Video({
 	}, [shouldReduceMotion, videoRef]);
 
 	return (
-		// Frames share one aspect; phone recordings crop from the top.
-		<div className="relative aspect-93/80">
+		<div className="relative" style={{ aspectRatio: aspect }}>
 			<video
 				className="size-full object-cover object-top"
 				controls={false}
