@@ -14,6 +14,7 @@ import { accentStyle } from "@/lib/accents";
 import { getDaily, getValidDates } from "@/lib/content";
 import { copy } from "@/lib/copy";
 import type { Daily, DailyDate } from "@/lib/like";
+import { rehypeWords } from "@/lib/motion";
 import { cn, getAdjacentDates, markQuote, toDate } from "@/lib/utils";
 import { bodyComponents, quoteComponents } from "./DailyDetail.components";
 import styles from "./DailyDetail.module.css";
@@ -21,6 +22,13 @@ import styles from "./DailyDetail.module.css";
 // Frontmatter skips the next.config MDX pipeline, so curl its quotes here.
 const mdxOptions: MDXRemoteOptions = {
   mdxOptions: { remarkPlugins: [remarkSmartypants] },
+};
+
+const quoteOptions: MDXRemoteOptions = {
+  mdxOptions: {
+    rehypePlugins: [rehypeWords],
+    remarkPlugins: [remarkSmartypants],
+  },
 };
 
 const inlineComponents = {
@@ -70,7 +78,15 @@ export default async function DailyDetail({
           <main className={styles.page}>
             <header className={styles.date}>
               <p className="text-accent font-display wonky text-[clamp(8.5rem,22vw,13rem)] leading-[0.8] font-semibold tracking-tight tabular-nums">
-                {day.padStart(2, "0")}
+                <span className="sr-only">{day}</span>
+                <span aria-hidden className={styles.digits}>
+                  {[...day.padStart(2, "0")].map((digit, i) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: digits are positional
+                    <span className={styles.digit} key={i}>
+                      {digit}
+                    </span>
+                  ))}
+                </span>
               </p>
               <p className={cn(tagStyles, "mt-3 md:mt-5")}>
                 {format(dayDate, "LLLL")}{" "}
@@ -94,7 +110,7 @@ export default async function DailyDetail({
                 >
                   <MDXRemote
                     components={quoteComponents}
-                    options={mdxOptions}
+                    options={quoteOptions}
                     source={markQuote(frontmatter.quote)}
                   />
                 </blockquote>
