@@ -17,8 +17,6 @@ type Props = {
 };
 
 const INSTANT = { duration: 0 };
-// Tag chips and their highlight: critically damped (no bounce) and quick.
-const GLIDE = { bounce: 0, duration: 0.25, type: "spring" } as const;
 
 // wrapper component necessary for layout animations
 export default function NotesWrapper({ notes, tags, tagsGraph }: Props) {
@@ -35,13 +33,11 @@ export default function NotesWrapper({ notes, tags, tagsGraph }: Props) {
 			    for elements it hydrated from server HTML, so the first chip clicks
 			    after a page load would jump instead of slide. */}
 			<LayoutGroup key={hasMounted ? "client" : "server"}>
-				<MotionConfig transition={animationsEnabled ? GLIDE : INSTANT}>
-					<NoteTagsList
-						hasRemounted={hasMounted}
-						tags={tags}
-						tagsGraph={tagsGraph}
-					/>
-				</MotionConfig>
+				<NoteTagsList
+					hasRemounted={hasMounted}
+					tags={tags}
+					tagsGraph={tagsGraph}
+				/>
 				<NotesList notes={notes} />
 			</LayoutGroup>
 		</MotionConfig>

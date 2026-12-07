@@ -7,6 +7,10 @@
 	fill: var(--gray11);
 }
 
+.chip[data-selected]:not(:last-of-type) {
+	box-shadow: 0 0 0 2px var(--gray1);
+}
+
 /* Grid view: a CSS-columns masonry of cards with the shared .surface look.
    <html data-notes-view> is set before paint (see BaseLayout). */
 :global([data-notes-view="grid"]) .list {
