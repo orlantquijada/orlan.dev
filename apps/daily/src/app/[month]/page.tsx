@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DailyCalendar from "@/components/DailyCalendar";
 import { Likes } from "@/components/Likes";
-import { accentStyle } from "@/lib/accents";
+import { columnStyles } from "@/components/SiteFooter";
 import { getTitles } from "@/lib/content";
 import type { Month } from "@/lib/like";
 import { isValidMonth, monthSchema, monthSubjectsMap } from "@/lib/like";
-import { capitalize } from "@/lib/utils";
+import { capitalize, cn } from "@/lib/utils";
 import styles from "./page.module.css";
 
 type Props = {
@@ -54,10 +54,7 @@ export default async function MonthPage({ params }: Props) {
   }
 
   return (
-    <main
-      className={`${styles.main} mx-auto flex min-h-screen max-w-(--content-max-width) flex-col items-center gap-6 px-(--content-padding-x)`}
-      style={accentStyle(month)}
-    >
+    <main className={cn(styles.main, columnStyles, "min-h-screen")}>
       <Suspense>
         <DailyCalendar titles={await getTitles()} />
       </Suspense>

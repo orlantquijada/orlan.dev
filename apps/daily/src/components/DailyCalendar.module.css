@@ -1,3 +1,46 @@
 .day {
   -webkit-tap-highlight-color: transparent;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cells lift and tip a little, alternating direction, like loose cards. */
+  @media (hover: hover) and (width >= 48rem) {
+    .day {
+      transition:
+        transform 180ms cubic-bezier(0.3, 1.5, 0.6, 1),
+        background-color 120ms;
+    }
+
+    .day:hover {
+      transform: translateY(-3px) rotate(-1deg);
+    }
+
+    .day:nth-child(even):hover {
+      transform: translateY(-3px) rotate(1deg);
+    }
+  }
+
+  /* Today breathes: a soft accent ring on the cell (desktop) or disc (mobile). */
+  .today {
+    @media (width >= 48rem) {
+      animation: pulse 2.4s ease-out infinite;
+    }
+  }
+
+  .todayDisc {
+    @media (width < 48rem) {
+      animation: pulse 2.4s ease-out infinite;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}

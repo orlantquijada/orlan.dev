@@ -4,7 +4,7 @@ import type { Month } from "@/lib/like";
 import { getAllLikedDates } from "@/lib/like";
 
 export function useLikes(month?: Month) {
-  const [likes, setLikes] = useState<Like[]>([]);
+  const [likes, setLikes] = useState<Like[] | null>(null);
 
   useEffect(() => {
     if (typeof localStorage === "object") {
@@ -17,6 +17,7 @@ export function useLikes(month?: Month) {
     }
   }, [month]);
 
+  // null until localStorage is read, so callers can tell "none" from "not yet".
   return likes;
 }
 

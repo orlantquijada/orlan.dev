@@ -1,8 +1,9 @@
 .likeContainer {
-  grid-template-areas: "title title" "author date";
+  grid-template-areas: "date author" "title title";
+  grid-template-columns: auto 1fr;
 
   @media (width >= 48rem) {
     grid-template-areas: "date title author";
-    grid-template-columns: 5rem auto auto;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
   }
 }

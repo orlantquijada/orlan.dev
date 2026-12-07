@@ -7,10 +7,12 @@ import { motion, useMotionValue, useTransform } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { DragEvent, MouseEvent as ReactMouseEvent } from "react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { buttonStyles } from "@/components/Actions";
 import { getMonthDays } from "@/components/Calendar";
+import { useTodayKey } from "@/hooks/useToday";
 import type { Titles } from "@/lib/content";
+import { copy } from "@/lib/copy";
 import type { Month } from "@/lib/like";
 import { getAllLikedDates, monthSchema, monthSubjectsMap } from "@/lib/like";
 import { cn } from "@/lib/utils";
@@ -19,7 +21,7 @@ import styles from "./DailyCalendar.module.css";
 const Months = monthSchema.options;
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const NAVIGATION_OFFSET = 100;
-const labelStyles = "tracking-[0.08em] [font-variant-caps:all-small-caps]";
+const tagStyles = "font-mono text-sm text-muted uppercase tracking-wide";
 
 function toMonth(date: Date) {
   return Months[date.getMonth()];
@@ -27,22 +29,6 @@ function toMonth(date: Date) {
 
 function monthToDate(month: Month) {
   return new Date(new Date().getFullYear(), Months.indexOf(month), 1);
-}
-
-function dayKey(date: Date) {
-  return format(date, "yyyy-MM-dd");
-}
-
-const subscribeNever = () => () => undefined;
-
-// Read on the client only: the page is prerendered, so a build-time "today"
-// would be stale.
-function useTodayKey() {
-  return useSyncExternalStore(
-    subscribeNever,
-    () => dayKey(new Date()),
-    () => null
-  );
 }
 
 function useLikedDays(month: Month) {
@@ -80,20 +66,21 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
   const days: Day[] = getMonthDays(monthDate).map(
     ({ date, isInCurrentMonth }) => {
       const day = String(date.getDate());
+      const path = `${toMonth(date)}/${day}`;
       const title = isInCurrentMonth ? titles[month]?.[day] : undefined;
       const isLiked = isInCurrentMonth && likedDays.includes(day);
-      const isToday = dayKey(date) === todayKey;
+      const isToday = path === todayKey;
       return {
         date,
-        href: `/${toMonth(date)}/${day}`,
+        href: `/${path}`,
         isInCurrentMonth,
         isLiked,
         isToday,
         label: [
           format(date, "MMMM d"),
           title,
-          isToday && "today",
-          isLiked && "liked",
+          isToday && copy.navToday,
+          isLiked && copy.like,
         ]
           .filter(Boolean)
           .join(", "),
@@ -102,7 +89,11 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
     }
   );
   const entries = days.filter((day) => day.isInCurrentMonth);
-  const currentMonth = todayKey ? toMonth(new Date()) : null;
+  const currentMonth = todayKey?.split("/")[0];
+  const monthName = format(monthDate, "LLLL");
+  const [lead, ...rest] = copy
+    .archiveHeading(monthName, entries.length)
+    .split(" ");
 
   const x = useMotionValue(0);
   const opacity = useTransform(
@@ -134,21 +125,25 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
 
   return (
     <>
-      <header className="flex flex-col items-center text-center">
-        <p className="text-ink text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
-          {format(monthDate, "MMMM y")}
+      <header className="flex flex-col">
+        <p className={tagStyles}>
+          {format(monthDate, "y")}{" "}
+          <span aria-hidden className="text-rule">
+            /
+          </span>{" "}
+          {monthSubjectsMap[month]}
         </p>
         <motion.h1
-          className="text-ink mt-1 text-4xl leading-tight font-medium text-balance md:text-5xl"
+          className="font-display wonky mt-4 max-w-[13ch] text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.88] font-semibold tracking-[-0.035em] text-balance"
           style={{ opacity }}
         >
-          {monthSubjectsMap[month]}
+          <span className="text-accent">{lead}</span> {rest.join(" ")}
         </motion.h1>
 
         {/* A thumb index: every month one click away. */}
         <nav
           aria-label="Months"
-          className="mt-4 grid w-full max-w-sm grid-cols-6 sm:mt-5 md:w-auto md:max-w-none md:grid-cols-12"
+          className="-mx-2 mt-8 grid grid-cols-6 sm:flex sm:flex-wrap md:mt-10"
         >
           {Months.map((slug, i) => {
             const date = new Date(2024, i, 1);
@@ -157,20 +152,18 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
             return (
               <Link
                 aria-current={isActive ? "page" : undefined}
-                aria-label={`${format(date, "MMMM")}${isCurrent ? ", this month" : ""}`}
+                aria-label={`${format(date, "MMMM")}${isCurrent ? `, ${copy.thisMonth}` : ""}`}
                 className={cn(
                   buttonStyles,
-                  labelStyles,
-                  "relative text-lg",
-                  isActive &&
-                    "text-accent hover:text-accent underline decoration-1 underline-offset-[0.3em]"
+                  "relative lowercase",
+                  isActive && "bg-accent text-paper hover:bg-accent"
                 )}
                 href={`/${slug}`}
                 key={slug}
               >
                 {format(date, "MMM")}
                 {isCurrent && !isActive ? (
-                  <span className="bg-muted absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full" />
+                  <span className="bg-accent absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full" />
                 ) : null}
               </Link>
             );
@@ -179,7 +172,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
       </header>
 
       <motion.div
-        className="w-full"
+        className="mt-8 w-full md:mt-12"
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.3}
@@ -188,13 +181,10 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
         onDragEnd={handleDragEnd}
         style={{ opacity, x }}
       >
-        <div aria-hidden className="grid grid-cols-7 pb-2">
+        <div aria-hidden className="grid grid-cols-7 gap-1.5 pb-3">
           {weekdays.map((weekday) => (
             <span
-              className={cn(
-                labelStyles,
-                "text-muted text-center text-base font-medium md:px-2.5 md:text-left md:text-lg"
-              )}
+              className="text-muted text-center font-mono text-xs uppercase md:px-3 md:text-left"
               key={weekday}
             >
               {weekday}
@@ -202,21 +192,21 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
           ))}
         </div>
 
-        <div className="grid grid-cols-7 md:pt-px md:pl-px">
+        <div className="grid grid-cols-7 gap-y-1 md:gap-1.5">
           {days.map((day) => (
             <DayCell day={day} key={day.href} />
           ))}
         </div>
       </motion.div>
 
-      <section aria-labelledby="entries" className="w-full md:hidden">
+      <section aria-labelledby="entries" className="mt-12 md:hidden">
         <h2
-          className="text-muted text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]"
+          className="font-display wonky text-3xl font-semibold tracking-tight"
           id="entries"
         >
-          All {entries.length} entries
+          {copy.entriesHeading(entries.length)}
         </h2>
-        <ol className="list-none p-0">
+        <ol className="mt-3 list-none p-0">
           {entries.map((day) => (
             <DayRow day={day} key={day.href} />
           ))}
@@ -226,9 +216,12 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
   );
 }
 
-function Liked() {
+function Liked({ className }: { className?: string }) {
   return (
-    <HeartFilledIcon aria-hidden className="text-accent size-2.5 shrink-0" />
+    <HeartFilledIcon
+      aria-hidden
+      className={cn("text-accent size-3 shrink-0", className)}
+    />
   );
 }
 
@@ -238,44 +231,44 @@ function DayCell({ day }: { day: Day }) {
       aria-label={day.label}
       className={cn(
         styles.day,
-        "group focus-visible:outline-accent relative flex h-14 flex-col items-center justify-center transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
-        // Overlapping borders on every cell, so the grid reads as one rectangle.
-        "md:border-rule md:hover:bg-ink/6 md:-mt-px md:-ml-px md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:border md:p-2.5",
-        day.isToday && "md:bg-ink/4"
+        day.isToday && styles.today,
+        "group focus-visible:outline-accent relative flex h-14 flex-col items-center justify-center focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
+        "md:h-auto md:min-h-32 md:items-stretch md:justify-start md:gap-2 md:rounded-lg md:p-3",
+        day.isInCurrentMonth
+          ? "md:bg-ink/5 md:hover:bg-ink/9"
+          : "md:border-rule md:border md:border-dashed",
+        day.isToday && "md:bg-accent md:text-paper md:hover:bg-accent"
       )}
       href={day.href}
       onDragStart={preventDragStart}
       prefetch={false}
     >
-      <span className="flex items-center gap-1.5">
+      <span className="flex items-center justify-between">
         <span
           className={cn(
-            "grid size-8 place-items-center rounded-full text-base leading-none tabular-nums transition-colors md:size-7 md:text-lg md:font-semibold",
-            // Numbers sit flush with the title; only today's disc overhangs.
-            day.isToday ? "md:-ml-1.5" : "md:justify-items-start",
-            day.isInCurrentMonth ? "text-ink" : "text-muted/60",
+            "font-display grid size-9 place-items-center rounded-full text-lg leading-none font-semibold tabular-nums md:block md:size-auto md:text-3xl md:tracking-tight",
+            day.isInCurrentMonth ? "wonky" : "text-muted font-normal",
             // A soft disc makes each mobile day read as a button.
             day.isInCurrentMonth &&
               !day.isToday &&
-              "max-md:bg-ink/6 max-md:group-hover:bg-ink/9 max-md:group-active:bg-ink/12",
-            day.isToday && "bg-accent text-paper"
+              "max-md:bg-ink/6 max-md:group-active:bg-ink/12",
+            day.isToday && [
+              styles.todayDisc,
+              "max-md:bg-accent max-md:text-paper",
+            ]
           )}
         >
           {format(day.date, "d")}
         </span>
         {day.isLiked ? (
-          <span className="hidden md:inline">
-            <Liked />
-          </span>
+          <Liked
+            className={cn("hidden md:block", day.isToday && "md:text-paper")}
+          />
         ) : null}
       </span>
-      {day.isLiked ? (
-        <span className="absolute bottom-0 md:hidden">
-          <Liked />
-        </span>
-      ) : null}
+      {day.isLiked ? <Liked className="absolute bottom-0 md:hidden" /> : null}
       {day.title ? (
-        <span className="text-muted hidden text-[0.9375rem] leading-snug text-pretty md:block">
+        <span className="font-display hidden text-[0.9375rem] leading-snug text-pretty md:block">
           {day.title}
         </span>
       ) : null}
@@ -293,24 +286,24 @@ function DayRow({ day }: { day: Day }) {
       >
         <span
           className={cn(
-            "text-muted w-7 shrink-0 text-right tabular-nums",
-            day.isToday && "text-ink font-semibold"
+            "text-muted w-6 shrink-0 font-mono text-sm tabular-nums",
+            day.isToday && "text-accent font-semibold"
           )}
         >
-          {format(day.date, "d")}
+          {format(day.date, "dd")}
         </span>
-        <span className="text-ink flex-1 text-lg leading-snug">
-          {day.title ?? "Untitled"}
+        <span className="font-display flex-1 text-lg leading-snug">
+          {day.title ?? copy.untitled}
           {day.isToday ? (
-            <span className="text-muted ml-2 text-sm tracking-[0.14em] uppercase">
-              Today
+            <span className="text-accent ml-2 font-mono text-xs uppercase">
+              {copy.navToday}
             </span>
           ) : null}
         </span>
         {day.isLiked ? (
           <span className="self-center">
             <Liked />
-            <span className="sr-only">Liked</span>
+            <span className="sr-only">{copy.like}</span>
           </span>
         ) : null}
       </Link>

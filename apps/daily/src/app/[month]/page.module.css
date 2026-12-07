@@ -1,15 +1,9 @@
-/* Same column and top spacing as the entry page, wider on desktop for the grid. */
+/* Same top spacing as the entry page. */
 .main {
-  --content-max-width: 650px;
-  --content-padding-x: 1rem;
-
-  padding-block: min(15vw, 7rem) 10rem;
-
+  padding-block: clamp(1.5rem, 6vw, 4.5rem) 6rem;
   overflow-x: hidden;
 
   @media (width >= 48rem) {
-    --content-max-width: 56rem;
-
     overflow-x: initial;
   }
 }
