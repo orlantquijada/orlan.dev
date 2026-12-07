@@ -266,7 +266,9 @@ function DayCell({ day }: { day: Day }) {
           />
         ) : null}
       </span>
-      {day.isLiked ? <Liked className="absolute bottom-0 md:hidden" /> : null}
+      {day.isLiked ? (
+        <Liked className="absolute top-0 right-0 size-2.5 md:hidden" />
+      ) : null}
       {day.title ? (
         <span className="font-display hidden text-[0.9375rem] leading-snug text-pretty md:block">
           {day.title}
