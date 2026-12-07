@@ -1,5 +1,7 @@
 .main {
   --content-max-width: 650px;
+  /* The calendar gets a wider column on desktop so cell titles wrap to 2–3 lines. */
+  --calendar-max-width: var(--content-max-width);
   --content-padding-x: 1rem;
   --content-padding-y: 2rem;
   --toast-height: 4rem;
@@ -15,5 +17,9 @@
 
   @media (width >= 48rem) {
     overflow-x: initial;
+  }
+
+  @media (width >= 64rem) {
+    --calendar-max-width: 60rem;
   }
 }

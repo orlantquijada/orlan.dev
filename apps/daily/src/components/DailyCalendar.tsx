@@ -71,12 +71,12 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
     <>
       <CalendarRoot value={currentMonthDate}>
         <header className="flex w-full items-center md:justify-between">
-          <h1 className="text-base md:text-xl">
+          <h1 className="text-base md:text-xl lg:text-2xl">
             {format(currentMonthDate, "MMM y")}
           </h1>
 
           <motion.h2
-            className="text-olive-11 ml-2.5 text-base italic md:ml-[initial] md:text-xl"
+            className="text-olive-11 ml-2.5 text-base italic md:ml-[initial] md:text-xl lg:text-2xl"
             style={{ opacity }}
           >
             {monthSubjectsMap[month]}
