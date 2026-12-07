@@ -4,13 +4,14 @@ import { Icon } from "astro-icon/components";
 import ImageLightbox from "./ImageLightbox";
 import Video from "./Video.tsx";
 
-// `frame` picks the device the recording sits in, and with it the tile's
-// accent colour and caption voice.
+// `frame` picks the device the recording sits in.
 //
 // PLACEHOLDER COPY: every `notes` line below is a stand-in for Orlan to
-// rewrite in his own words. Each one only restates what the recording or the
-// code already shows. `y` is how far down the device a note sits (0 to 1); it
-// only applies on wide screens, where the notes move out into the margins.
+// rewrite in his own words. Each one only restates what the recording shows.
+// Keep them to two to four words. A note is a handwritten line in the margin
+// with a bracket beside the device; `from` and `to` say which part of the
+// device's height the bracket spans (0 is the top, 1 the bottom). They show
+// on wide screens only.
 const projects = [
 	{
 		caption: "366 Meditations on Wisdom, Perseverance, and The Art of Living",
@@ -20,8 +21,8 @@ const projects = [
 		id: "daily",
 		link: "daily.orlan.dev",
 		notes: [
-			{ text: "a new page every morning", y: 0.08 }, // PLACEHOLDER
-			{ text: "heart the ones worth keeping", y: 0.6 }, // PLACEHOLDER
+			{ from: 0.08, text: "new every morning", to: 0.3 }, // PLACEHOLDER
+			{ from: 0.6, text: "worth keeping", to: 0.94 }, // PLACEHOLDER
 		],
 		poster: "/posters/stoic-demo.webp",
 		src: "/stoic-demo2.mp4",
@@ -36,8 +37,7 @@ const projects = [
 		id: "money-manager",
 		link: "Source on GitHub",
 		notes: [
-			{ text: "funds for spending, non-negotiables and targets", y: 0.12 }, // PLACEHOLDER
-			{ text: "weekly, monthly, or twice a month", y: 0.58 }, // PLACEHOLDER
+			{ from: 0.3, text: "three kinds of funds", to: 0.68 }, // PLACEHOLDER
 		],
 		poster: "/posters/jamm-add-fund.webp",
 		src: "/jamm-add-fund2.mp4",
@@ -70,7 +70,7 @@ const ratio = (frame: string) => {
 				style={`--page-ratio: ${ratio("page")}; --phone-ratio: ${ratio("phone")};`}
 			>
 				{projects.map((project, index) => (
-					<div class="tile" data-frame={project.frame} id={project.id}>
+					<div data-frame={project.frame} id={project.id}>
 						<!-- The stage stays still and catches the hover; the device inside
 						     it is what tilts, so it never slips out from under the pointer. -->
 						<div class="stage group">
@@ -104,54 +104,61 @@ const ratio = (frame: string) => {
 									tabindex="-1"
 									type="button"
 								/>
+								<!-- Decoration only. The notes live inside the device, so they
+								     lean and tilt with it and never drift onto it. -->
+								<div aria-hidden="true" class="notes">
+									{project.notes.map((note) => (
+										<p
+											class="note"
+											style={`--from: ${note.from}; --to: ${note.to};`}
+										>
+											<svg
+												aria-hidden="true"
+												class="bracket"
+												fill="none"
+												preserveAspectRatio="none"
+												stroke="currentColor"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="1.25"
+												viewBox="0 0 10 100"
+											>
+												<path
+													d="M.8 1C3.5.6 6.5 1.1 9 .9c.6 25.1-.5 60.1.2 98.1-3 .3-5.8-.2-8.2.2"
+													vector-effect="non-scaling-stroke"
+												/>
+											</svg>
+											<span>{note.text}</span>
+										</p>
+									))}
+								</div>
 							</div>
 						</div>
 
-						<div class="mt-5">
-							<div class="flex items-center justify-between gap-3">
-								<h3 class="title">{project.title}</h3>
-								<button
-									aria-label={`Open ${project.title} demo`}
-									class="chip"
-									data-lightbox-index={index}
-									type="button"
+						<div class="mt-5 flex items-start justify-between gap-3">
+							<div>
+								<h3 class="font-medium">{project.title}</h3>
+								{project.caption && (
+									<p class="text-gray11 text-sm">{project.caption}</p>
+								)}
+								<a
+									class="link"
+									href={project.href}
+									rel="noopener noreferrer"
+									target="_blank"
 								>
-									<Icon class="size-4" name="expand" />
-								</button>
+									{project.link}
+								</a>
 							</div>
-							{project.caption && (
-								<p class="text-gray11 text-sm">{project.caption}</p>
-							)}
-							<a
-								class="link"
-								href={project.href}
-								rel="noopener noreferrer"
-								target="_blank"
+							<button
+								aria-label={`Open ${project.title} demo`}
+								class="chip"
+								data-lightbox-index={index}
+								type="button"
 							>
-								{project.link}
-							</a>
+								<Icon class="size-4" name="expand" />
+							</button>
 						</div>
-
-						<ul class="notes">
-							{project.notes.map((note) => (
-								<li class="note" style={`--y: ${note.y};`}>
-									<span>{note.text}</span>
-									<svg
-										aria-hidden="true"
-										class="arrow"
-										fill="none"
-										stroke="currentColor"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="1.5"
-										viewBox="0 0 48 20"
-									>
-										<path d="M2 13C13 3 28 2 44 9" />
-										<path d="M36 3.5 44.5 9l-9 4.5" />
-									</svg>
-								</li>
-							))}
-						</ul>
 					</div>
 				))}
 			</div>
@@ -174,23 +181,6 @@ const ratio = (frame: string) => {
 		align-items: start;
 	}
 
-	/* Each project writes in its own ink. */
-	[data-frame="page"] {
-		--ink: hsl(28, 72%, 34%);
-	}
-
-	[data-frame="phone"] {
-		--ink: hsl(256, 62%, 50%);
-	}
-
-	:global(.dark) [data-frame="page"] {
-		--ink: hsl(38, 78%, 70%);
-	}
-
-	:global(.dark) [data-frame="phone"] {
-		--ink: hsl(256, 99%, 78%);
-	}
-
 	.stage {
 		display: flex;
 		justify-content: center;
@@ -206,33 +196,18 @@ const ratio = (frame: string) => {
 		cursor: zoom-in;
 	}
 
-	/* Daily Stoic: a sheet of warm paper, straight on the page. */
+	/* Daily Stoic: a plain page, straight on the background. */
 	[data-frame="page"] .device {
 		width: 100%;
 	}
 
 	[data-frame="page"] .screen {
-		position: relative;
 		overflow: hidden;
 		border-radius: 3px;
 		box-shadow:
 			0 1px 1px rgb(0 0 0 / 0.1),
 			0 4px 8px rgb(0 0 0 / 0.08),
 			0 18px 36px -10px rgb(0 0 0 / 0.3);
-	}
-
-	/* Tints the white recording to paper; the play button stays above it. */
-	[data-frame="page"] .screen::after {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		content: "";
-		background: hsl(42, 60%, 90%);
-		mix-blend-mode: multiply;
-	}
-
-	:global(.dark) [data-frame="page"] .screen::after {
-		background: hsl(40, 45%, 82%);
 	}
 
 	/* Money Manager: a phone, bezel and all. */
@@ -253,29 +228,6 @@ const ratio = (frame: string) => {
 		border-radius: calc(var(--screen-w) * 0.12);
 	}
 
-	.title {
-		color: var(--ink);
-	}
-
-	[data-frame="page"] .title {
-		font-family: var(--font-family-redaction);
-		font-size: 1.375rem;
-		font-style: italic;
-		line-height: 2rem;
-	}
-
-	[data-frame="phone"] :is(.title, .link) {
-		font-family: var(--font-mono);
-		font-variant-numeric: tabular-nums;
-		letter-spacing: -0.02em;
-	}
-
-	[data-frame="phone"] .title {
-		font-size: 0.875rem;
-		font-weight: 500;
-		line-height: 2rem;
-	}
-
 	.link {
 		font-size: 0.875rem;
 		color: var(--gray11);
@@ -288,7 +240,6 @@ const ratio = (frame: string) => {
 
 	.link:hover {
 		color: var(--gray12);
-		text-decoration-color: var(--ink);
 	}
 
 	.chip {
@@ -311,20 +262,8 @@ const ratio = (frame: string) => {
 		background: var(--gray-a5);
 	}
 
-	/* Notes: plain lines under the caption by default. */
 	.notes {
-		margin-top: 0.5rem;
-		font-family: var(--font-family-redaction);
-		font-size: 0.9375rem;
-		font-style: italic;
-		line-height: 1.35;
-		color: var(--ink);
-	}
-
-	.arrow {
 		display: none;
-		flex-shrink: 0;
-		width: 3rem;
 	}
 
 	/* Side by side, the page and the phone share one height. Solve that height
@@ -375,45 +314,45 @@ const ratio = (frame: string) => {
 		}
 	}
 
-	/* With room in the margins, the notes move out beside the device they
-	   describe and point at it. */
+	/* With room in the margins, each note sits beside the part of the device it
+	   is about: a hand-drawn bracket as tall as that part, then a few words. */
 	@media (min-width: 72rem) {
-		.tile {
-			position: relative;
-		}
-
 		.notes {
-			margin-top: 0;
+			display: block;
 		}
 
 		.note {
 			position: absolute;
-			top: calc(var(--h) * var(--y));
+			top: calc(var(--from) * 100%);
 			display: flex;
-			gap: 0.375rem;
+			gap: 0.625rem;
 			align-items: center;
-			width: 12rem;
+			width: 11rem;
+			height: calc((var(--to) - var(--from)) * 100%);
+			font-family: var(--font-caveat), cursive;
+			font-size: 1.375rem;
+			line-height: 0.95;
+			color: var(--gray11);
+			pointer-events: none;
 		}
 
-		.arrow {
-			display: block;
-		}
-
-		[data-frame="page"] .note {
-			right: calc(100% + 0.5rem);
-			justify-content: flex-end;
-			text-align: right;
-			rotate: -2deg;
+		.bracket {
+			flex-shrink: 0;
+			width: 0.5rem;
+			height: 100%;
 		}
 
 		[data-frame="phone"] .note {
-			left: calc(100% + 0.5rem);
-			flex-direction: row-reverse;
-			justify-content: flex-end;
-			rotate: 2deg;
+			left: calc(100% + 1rem);
 		}
 
-		[data-frame="phone"] .arrow {
+		[data-frame="page"] .note {
+			right: calc(100% + 1rem);
+			flex-direction: row-reverse;
+			text-align: right;
+		}
+
+		[data-frame="page"] .bracket {
 			scale: -1 1;
 		}
 	}

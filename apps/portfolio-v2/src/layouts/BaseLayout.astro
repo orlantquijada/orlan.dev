@@ -44,6 +44,7 @@ const previewUrl = new URL(previewImage, Astro.site).href;
 		<ClientRouter />
 		<slot name="head" />
 		<Font cssVariable="--font-jetbrains-mono" preload />
+		<Font cssVariable="--font-caveat" />
 		<Fonts />
 		<ThemeToggle />
 		<!-- /notes list or grid view, set before paint. It also runs on every page
