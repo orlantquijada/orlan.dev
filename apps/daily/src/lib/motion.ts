@@ -1,4 +1,4 @@
-// Pure helpers behind the entry's motion.
+// Pure helpers behind the entry's motion and day navigation.
 
 type Node = { type: string; value?: string; children?: Node[] };
 
@@ -53,4 +53,67 @@ export function rehypeWords() {
     };
     walk(tree);
   };
+}
+
+export type Direction = "prev" | "next";
+
+type KeyLike = {
+  key: string;
+  altKey: boolean;
+  ctrlKey: boolean;
+  metaKey: boolean;
+  shiftKey: boolean;
+  defaultPrevented: boolean;
+  target: EventTarget | null;
+};
+
+const EDITABLE =
+  "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
+
+// ArrowLeft/ArrowRight -> previous/next day, unless a modifier is held or the
+// user is typing.
+export function keyDirection(event: KeyLike): Direction | null {
+  if (
+    event.defaultPrevented ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  ) {
+    return null;
+  }
+  const target = event.target as Element | null;
+  if (target?.closest?.(EDITABLE)) {
+    return null;
+  }
+  if (event.key === "ArrowLeft") {
+    return "prev";
+  }
+  if (event.key === "ArrowRight") {
+    return "next";
+  }
+  return null;
+}
+
+const SWIPE_PX = 60;
+const EDGE_PX = 24;
+
+// A swipe counts when it travels SWIPE_PX sideways and at least twice as far
+// sideways as down, so vertical scrolling never navigates. Touches starting at
+// the screen edge belong to the browser's own back/forward gesture.
+export function swipeDirection(
+  start: { x: number; y: number },
+  end: { x: number; y: number },
+  width: number
+): Direction | null {
+  if (start.x < EDGE_PX || start.x > width - EDGE_PX) {
+    return null;
+  }
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < 2 * Math.abs(dy)) {
+    return null;
+  }
+  // Swipe left pulls in the next page, like turning one.
+  return dx < 0 ? "next" : "prev";
 }

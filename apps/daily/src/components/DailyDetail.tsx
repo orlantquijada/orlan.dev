@@ -8,6 +8,7 @@ import { MDXRemote } from "next-mdx-remote-client/rsc";
 import ReactDOM from "react-dom";
 import remarkSmartypants from "remark-smartypants";
 import Actions from "@/components/Actions";
+import DayNav from "@/components/DayNav";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
 import { accentStyle } from "@/lib/accents";
@@ -75,79 +76,85 @@ export default async function DailyDetail({
             frontmatter={frontmatter}
           />
 
-          <main className={styles.page}>
-            <header className={styles.date}>
-              <p className="text-accent font-display wonky text-[clamp(8.5rem,22vw,13rem)] leading-[0.8] font-semibold tracking-tight tabular-nums">
-                <span className="sr-only">{day}</span>
-                <span aria-hidden className={styles.digits}>
-                  {[...day.padStart(2, "0")].map((digit, i) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: digits are positional
-                    <span className={styles.digit} key={i}>
-                      {digit}
-                    </span>
-                  ))}
-                </span>
-              </p>
-              <p className={cn(tagStyles, "mt-3 md:mt-5")}>
-                {format(dayDate, "LLLL")}{" "}
-                <span aria-hidden className="text-rule">
-                  /
-                </span>{" "}
-                <span className="sr-only">day </span>
-                {getDayOfYear(dayDate)} of 366
-              </p>
-            </header>
+          <DayNav
+            key={`${month}/${day}`}
+            next={`/${next.month}/${next.day}`}
+            prev={`/${prev.month}/${prev.day}`}
+          >
+            <main className={styles.page}>
+              <header className={styles.date}>
+                <p className="text-accent font-display wonky text-[clamp(8.5rem,22vw,13rem)] leading-[0.8] font-semibold tracking-tight tabular-nums">
+                  <span className="sr-only">{day}</span>
+                  <span aria-hidden className={styles.digits}>
+                    {[...day.padStart(2, "0")].map((digit, i) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: digits are positional
+                      <span className={styles.digit} key={i}>
+                        {digit}
+                      </span>
+                    ))}
+                  </span>
+                </p>
+                <p className={cn(tagStyles, "mt-3 md:mt-5")}>
+                  {format(dayDate, "LLLL")}{" "}
+                  <span aria-hidden className="text-rule">
+                    /
+                  </span>{" "}
+                  <span className="sr-only">day </span>
+                  {getDayOfYear(dayDate)} of 366
+                </p>
+              </header>
 
-            <div className={styles.content}>
-              <figure>
-                <blockquote
-                  className={cn(
-                    styles.quote,
-                    quoteSize(frontmatter.quote),
-                    // After the size: twMerge drops a leading set before it.
-                    "font-display wonky leading-[1.06] font-medium tracking-[-0.015em] text-pretty"
-                  )}
-                >
+              <div className={styles.content}>
+                <figure>
+                  <blockquote
+                    className={cn(
+                      styles.quote,
+                      quoteSize(frontmatter.quote),
+                      // After the size: twMerge drops a leading set before it.
+                      "font-display wonky leading-[1.06] font-medium tracking-[-0.015em] text-pretty"
+                    )}
+                  >
+                    <MDXRemote
+                      components={quoteComponents}
+                      options={quoteOptions}
+                      source={markQuote(frontmatter.quote)}
+                    />
+                  </blockquote>
+                  <figcaption className={cn(tagStyles, "mt-5 md:mt-7")}>
+                    {frontmatter.author} ·{" "}
+                    <cite className="not-italic">{frontmatter.book}</cite>{" "}
+                    {frontmatter.section}
+                  </figcaption>
+                </figure>
+
+                <div className="border-rule mt-12 border-t pt-8 md:mt-16 md:pt-10">
                   <MDXRemote
-                    components={quoteComponents}
-                    options={quoteOptions}
-                    source={markQuote(frontmatter.quote)}
+                    components={
+                      {
+                        p: (props) => (
+                          <h1
+                            {...props}
+                            className="font-display text-3xl leading-tight font-bold tracking-tight text-balance md:text-4xl"
+                          />
+                        ),
+                      } satisfies MDXComponents
+                    }
+                    options={mdxOptions}
+                    source={frontmatter.title}
                   />
-                </blockquote>
-                <figcaption className={cn(tagStyles, "mt-5 md:mt-7")}>
-                  {frontmatter.author} ·{" "}
-                  <cite className="not-italic">{frontmatter.book}</cite>{" "}
-                  {frontmatter.section}
-                </figcaption>
-              </figure>
+                  <Actions day={day} month={month} />
+                </div>
 
-              <div className="border-rule mt-12 border-t pt-8 md:mt-16 md:pt-10">
-                <MDXRemote
-                  components={
-                    {
-                      p: (props) => (
-                        <h1
-                          {...props}
-                          className="font-display text-3xl leading-tight font-bold tracking-tight text-balance md:text-4xl"
-                        />
-                      ),
-                    } satisfies MDXComponents
-                  }
-                  options={mdxOptions}
-                  source={frontmatter.title}
-                />
-                <Actions day={day} month={month} />
+                <article
+                  className={cn(styles.body, "mt-8 text-xl leading-relaxed")}
+                >
+                  <Body components={bodyComponents} />
+                </article>
+
+                <EntryFooter month={month} next={next} prev={prev} />
               </div>
-
-              <article
-                className={cn(styles.body, "mt-8 text-xl leading-relaxed")}
-              >
-                <Body components={bodyComponents} />
-              </article>
-
-              <EntryFooter month={month} next={next} prev={prev} />
-            </div>
-          </main>
+            </main>
+          </DayNav>
         </div>
       </LikeWrapper>
     </LikedContentProvider>
