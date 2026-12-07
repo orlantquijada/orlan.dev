@@ -231,7 +231,10 @@ function ControlsBar({
 			</BarButton>
 			<Scrubber buffered={buffered} controls={controls} time={time} />
 			<TimeReadout
-				className="h-full rounded-full px-1.5 text-xs hover:bg-white/15"
+				className={cn(
+					styles.readout,
+					"h-full rounded-full px-1.5 text-xs hover:bg-white/15"
+				)}
 				duration={controls.duration}
 				time={time}
 			/>
@@ -243,6 +246,7 @@ function ControlsBar({
 			</BarButton>
 			{controls.pipSupported && (
 				<BarButton
+					className={styles.pip}
 					label={pip ? "Exit picture-in-picture" : "Enter picture-in-picture"}
 					onClick={controls.togglePip}
 				>
@@ -262,6 +266,7 @@ function ControlsBar({
 }
 
 function BarButton({
+	className,
 	label,
 	...props
 }: { label: string } & ComponentProps<"button">) {
@@ -269,7 +274,10 @@ function BarButton({
 		<button
 			{...props}
 			aria-label={label}
-			className="grid shrink-0 cursor-pointer place-items-center rounded-full p-1.5 hover:bg-white/15 pointer-coarse:p-3 [&_svg]:size-3.5"
+			className={cn(
+				"grid shrink-0 cursor-pointer place-items-center rounded-full p-1.5 hover:bg-white/15 pointer-coarse:size-11 pointer-coarse:p-0 [&_svg]:size-3.5",
+				className
+			)}
 			type="button"
 		/>
 	);
@@ -302,14 +310,16 @@ function TimeReadout({
 			onClick={toggleTimeMode}
 			type="button"
 		>
-			{mode === "elapsed" ? (
-				`${clock(time)} / ${clock(duration)}`
-			) : (
-				<>
-					-{clock(remaining, true)}
-					<span className="opacity-70">s</span>
-				</>
-			)}
+			<span className={styles.readoutText}>
+				{mode === "elapsed" ? (
+					`${clock(time)} / ${clock(duration)}`
+				) : (
+					<>
+						-{clock(remaining, true)}
+						<span className="opacity-70">s</span>
+					</>
+				)}
+			</span>
 		</button>
 	);
 }
@@ -398,7 +408,7 @@ function ModalChrome({
 			<TimeReadout
 				className={cn(
 					styles.chrome,
-					"absolute bottom-2 left-2 rounded-md px-2 py-1.5 font-mono text-xs text-white hover:bg-white/15 pointer-coarse:py-3"
+					"absolute bottom-2 left-2 rounded-md px-2 py-1.5 font-mono text-xs text-white hover:bg-white/15 pointer-coarse:min-h-11"
 				)}
 				duration={controls.duration}
 				time={time}
@@ -412,7 +422,7 @@ function ModalChrome({
 					}
 					className={cn(
 						styles.chrome,
-						"absolute right-2 bottom-2 grid size-10 cursor-pointer place-items-center rounded-lg bg-white/15 text-white backdrop-blur-md hover:bg-white/25 [&_svg]:size-4"
+						"absolute right-2 bottom-2 grid size-10 cursor-pointer place-items-center rounded-lg bg-white/15 text-white backdrop-blur-md hover:bg-white/25 pointer-coarse:size-11 [&_svg]:size-4"
 					)}
 					onClick={controls.togglePip}
 					type="button"

@@ -1,3 +1,9 @@
+/* The player sizes to its video, portrait or landscape; the controls fit
+   themselves to its width. */
+.root {
+	container-type: inline-size;
+}
+
 /* Controls sit on footage, so they keep one light-on-dark look in both themes.
    `data-active` (set unless playing and idle) or keyboard focus inside shows
    them; hidden controls stay focusable and reveal themselves on focus. */
@@ -21,7 +27,8 @@
 .root:fullscreen {
 	border-radius: 0;
 
-	& .video {
+	& .video,
+	& .poster {
 		object-fit: contain;
 		transform: none;
 	}
@@ -74,4 +81,40 @@
 /* Modal: scaling a hair past the rounded edges hides any bleed. */
 .root[data-variant="modal"] .video {
 	transform: scale(1.01);
+}
+
+/* Narrow players, like a portrait phone recording (~350px): the time readout
+   lifts into its own pill above the bar, so the scrubber keeps ~120px+. */
+@container (width < 440px) {
+	/* The button keeps the full tap height; only its text wears the pill. */
+	.readout {
+		position: absolute;
+		bottom: 100%;
+		left: 0;
+		padding: 0;
+		background: none;
+
+		&:hover {
+			background: none;
+		}
+	}
+
+	/* biome-ignore-start lint/suspicious/useBaseline: the pill stays legible without blur. */
+	.readoutText {
+		padding: 0.25rem 0.625rem;
+		background: #0006;
+		border-radius: 9999px;
+		-webkit-backdrop-filter: blur(10px) brightness(0.8);
+		backdrop-filter: blur(10px) brightness(0.8);
+	}
+	/* biome-ignore-end lint/suspicious/useBaseline: the pill stays legible without blur. */
+}
+
+/* Under 340px, 44px touch targets leave no room for picture-in-picture. */
+@media (pointer: coarse) {
+	@container (width < 340px) {
+		.pip {
+			display: none;
+		}
+	}
 }
