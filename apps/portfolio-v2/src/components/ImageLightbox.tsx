@@ -4,10 +4,12 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { MouseEvent, ReactNode, SyntheticEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { fadeOutAndPause } from "@/hooks/useVideoControls";
 import ArrowRight from "@/icons/arrow-right.svg?react";
 import Close from "@/icons/cross.svg?react";
 import { cn } from "@/lib/general";
 import styles from "./ImageLightbox.module.css";
+import VideoPlayer from "./VideoPlayer/VideoPlayer";
 
 type ImageItem = {
 	alt: string;
@@ -91,16 +93,16 @@ function LightboxImage({ image }: { image: ImageItem }) {
 function LightboxVideo({ video }: { video: VideoItem }) {
 	const shouldReduceMotion = useReducedMotion();
 	return (
-		<video
-			aria-label={video.alt}
+		<VideoPlayer
+			// Left/Right step through the gallery; the scrubber still seeks.
+			arrowKeysSeek={false}
 			autoPlay={!shouldReduceMotion}
-			className="max-w-[90vw] rounded-xl bg-black md:max-w-[85vw]"
-			controls
+			// Above the side nav buttons, which overlap narrow screens' edges.
+			className="z-20 max-w-[90vw] rounded-xl md:max-w-[85vw]"
+			label={video.alt}
 			loop
 			muted
-			playsInline
 			poster={video.poster}
-			preload="metadata"
 			src={video.src}
 			style={fitStyle(video)}
 		/>
@@ -125,7 +127,7 @@ export default function ImageLightbox({
 	const triggerRef = useRef<HTMLElement | null>(null);
 
 	const close = useCallback(() => {
-		contentRef.current?.querySelector("video")?.pause();
+		fadeOutAndPause(contentRef.current?.querySelector("video"));
 		setView((v) => ({ ...v, open: false }));
 	}, []);
 	const handleOpenChange = useCallback(
@@ -169,6 +171,10 @@ export default function ImageLightbox({
 		}
 
 		const handleKeyDown = (e: KeyboardEvent) => {
+			// A focused scrubber handles its own arrows.
+			if (e.defaultPrevented) {
+				return;
+			}
 			if (e.key === "ArrowLeft") {
 				e.preventDefault();
 				step(-1);

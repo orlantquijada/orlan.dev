@@ -278,7 +278,8 @@ test("work lightbox plays demos, steps with arrows and returns focus", async ({
 	const counter = dialog.getByRole("status");
 	await expect(counter).toHaveText("1 of 12");
 	const video = dialog.getByLabel("Spaceduck AI assistant demo");
-	await expect(video).toHaveAttribute("controls");
+	await expect(video).not.toHaveAttribute("controls");
+	await expect(dialog.getByRole("slider", { name: "Seek" })).toBeAttached();
 
 	await page.keyboard.press("ArrowRight");
 	await expect(counter).toHaveText("2 of 12");
