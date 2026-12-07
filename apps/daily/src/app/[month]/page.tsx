@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DailyCalendar from "@/components/DailyCalendar";
 import { Likes } from "@/components/Likes";
+import { getTitles } from "@/lib/content";
 import type { Month } from "@/lib/like";
 import { isValidMonth, monthSchema, monthSubjectsMap } from "@/lib/like";
 import { capitalize } from "@/lib/utils";
@@ -60,7 +61,7 @@ export default async function MonthPage({ params }: Props) {
       className={`${styles.main} mx-auto flex min-h-screen max-w-(--content-max-width) flex-col items-center gap-6 px-(--content-padding-x) pt-(--content-padding-y)`}
     >
       <Suspense>
-        <DailyCalendar />
+        <DailyCalendar titles={await getTitles()} />
       </Suspense>
       <Likes />
     </main>

@@ -13,6 +13,7 @@ import {
   useCalendarContext,
 } from "@/components/Calendar";
 import UTurnLeftIcon from "@/icons/UTurnLeftIcon";
+import type { Titles } from "@/lib/content";
 import type { Month } from "@/lib/like";
 import { monthSchema, monthSubjectsMap } from "@/lib/like";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,7 @@ function monthToDate(month: Month) {
   return new Date(new Date().getFullYear(), Months.indexOf(month), 1);
 }
 
-export default function DailyCalendar() {
+export default function DailyCalendar({ titles }: { titles: Titles }) {
   const pathname = usePathname();
   const month = pathname.slice(1) as Month;
 
@@ -110,6 +111,30 @@ export default function DailyCalendar() {
           </div>
         </header>
 
+        <nav
+          aria-label="Months"
+          className="-mt-2 grid w-full grid-cols-6 gap-1 md:grid-cols-12"
+        >
+          {Months.map((slug, i) => {
+            const isActive = slug === month;
+            return (
+              <Link
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "focus-visible:outline-olive-7 flex h-11 items-center justify-center rounded-sm text-base transition-colors focus-visible:outline-2",
+                  isActive
+                    ? "bg-olive-12 text-olive-1"
+                    : "text-olive-11 hover:bg-olive-3 hover:text-olive-12"
+                )}
+                href={`/${slug}`}
+                key={slug}
+              >
+                {format(new Date(2024, i, 1), "MMM")}
+              </Link>
+            );
+          })}
+        </nav>
+
         <div className="flex w-full flex-col gap-4">
           <div className="grid grid-cols-7">
             {weekdays.map((weekday) => (
@@ -123,11 +148,13 @@ export default function DailyCalendar() {
           </div>
 
           <Days
+            month={month}
             next={goToNextMonth}
             opacity={opacity}
             prev={goToPreviousMonth}
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
+            titles={titles}
             x={x}
           />
         </div>
@@ -141,6 +168,8 @@ export default function DailyCalendar() {
 }
 
 function Days({
+  month,
+  titles,
   selectedDate,
   setSelectedDate,
   next,
@@ -148,6 +177,8 @@ function Days({
   opacity,
   x,
 }: {
+  month: Month;
+  titles: Titles;
   next: () => void;
   prev: () => void;
   selectedDate: Date | undefined;
@@ -188,6 +219,11 @@ function Days({
             isToday={isToday}
             key={date.toString()}
             setSelectedDate={setSelectedDate}
+            title={
+              isInCurrentMonth
+                ? titles[month]?.[String(date.getDate())]
+                : undefined
+            }
           />
         ))}
       </div>
@@ -205,7 +241,9 @@ function DayButton({
   isSelected,
   isToday,
   setSelectedDate,
+  title,
 }: {
+  title: string | undefined;
   date: Date;
   isInCurrentMonth: boolean;
   isSelected: boolean;
@@ -221,9 +259,10 @@ function DayButton({
     <button
       className={cn(
         styles.day,
-        "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-25 md:place-items-start md:border",
+        "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-auto md:min-h-28 md:place-items-start md:content-start md:gap-2 md:border md:p-3 md:text-left",
+        // Today gets the ink disc behind its number.
         isToday &&
-          "text-olive-10 before:bg-olive-3 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.5em] md:before:left-[0.5em]",
+          "before:bg-olive-12 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.25em] md:before:left-[0.25em]",
         isSelected && "underline",
         !isInCurrentMonth && "text-olive-8"
       )}
@@ -231,7 +270,14 @@ function DayButton({
       onDragStart={preventDragStart}
       type="button"
     >
-      <span className="z-10">{format(date, "d")}</span>
+      <span className={cn("z-10", isToday && "text-olive-1")}>
+        {format(date, "d")}
+      </span>
+      {title ? (
+        <span className="text-olive-11 hidden text-sm leading-snug text-pretty md:block">
+          {title}
+        </span>
+      ) : null}
     </button>
   );
 }
