@@ -2,39 +2,61 @@
 import type { HTMLAttributes } from "astro/types";
 import CopyButton from "./CopyButton";
 
-type Props = HTMLAttributes<"pre">;
+type Props = HTMLAttributes<"pre"> & { "data-language"?: string };
 const { ...props } = Astro.props;
 
 const html = await Astro.slots.render("default");
 ---
 
-<div class="root">
+<div class="root surface">
+	<div class="bar">
+		<span>{props["data-language"]}</span>
+		{/* Idle without a timeout can wait forever on a busy main thread. */}
+		<CopyButton client:idle={{ timeout: 1000 }} />
+	</div>
 	<pre {...props}><Fragment set:html={html} /></pre>
-	<CopyButton client:idle />
 	<div class="shine" style="top: -1px; z-index: -1;" />
 </div>
 
 <style>
 	.root {
-		position: relative;
-	}
-
-	pre {
-		position: relative;
-		padding: 16px;
-		font-size: 13px;
-		line-height: 1.5;
-		background: var(--color-chip-bg) !important;
-		border: 1px solid var(--color-gray6);
 		border-radius: 12px;
-		box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
 
 		@supports (backdrop-filter: blur(10px)) {
 			backdrop-filter: blur(10px);
 		}
+	}
 
-		html.dark & {
-			background: var(--color-gray-a2) !important;
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 6px 8px 6px 16px;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--color-gray11);
+		border-bottom: 1px solid var(--color-gray-a4);
+	}
+
+	/* Long lines scroll sideways at every width, so indentation stays intact.
+	   The right padding is as wide as the static fade, so the fade only covers
+	   text that runs past the edge: blocks that fit show no fade. */
+	pre {
+		--fade: 40px;
+		padding: 12px var(--fade) 16px 16px;
+		overflow-x: auto;
+		font-size: 13px;
+		line-height: 1.5;
+		white-space: pre;
+		background: transparent !important;
+		mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+	}
+
+	/* Phones trim the padding to fit more code. */
+	@media (width < 48rem) {
+		pre {
+			--fade: 32px;
+			padding-left: 12px;
 		}
 	}
 

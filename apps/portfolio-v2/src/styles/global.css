@@ -4,13 +4,11 @@
 
 :root {
 	--lime: 75deg 99.8% 63.7%;
-	--pink: 343deg 68% 79%;
 	--violet: 256deg 99% 72%;
 	--blue: 222deg 67% 73%;
 
 	/* lime-a10 dark */
 	--accent: hsla(var(--lime) / 0.936);
-	--accent-pink: hsla(var(--pink) / 1);
 	--accent-violet: hsla(var(--violet) / 1);
 	--accent-blue: hsla(var(--blue) / 1);
 
@@ -31,7 +29,8 @@
 	--gray8: hsl(0, 0%, 78%);
 	--gray9: hsl(0, 0%, 56.1%);
 	--gray10: hsl(0, 0%, 52.3%);
-	--gray11: hsl(0, 0%, 43.5%);
+	/* darker than Radix (43.5%) so secondary text holds 4.5:1 on the gradient wash */
+	--gray11: hsl(0, 0%, 38%);
 	--gray12: hsl(0, 0%, 9%);
 
 	--gray-a1: hsla(0, 0%, 0%, 0.012);
@@ -47,7 +46,7 @@
 	--gray-a11: hsla(0, 0%, 0%, 0.565);
 	--gray-a12: hsla(0, 0%, 0%, 0.91);
 
-	--chip-bg: hsla(0, 0%, 99%, 0.4);
+	--chip-bg: hsla(0, 0%, 99%, 0.7);
 
 	--sans:
 		"Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
@@ -128,9 +127,7 @@
 	--color-overlay: var(--overlay);
 	--color-accent: var(--accent);
 	--color-accent-blue: var(--accent-blue);
-	--color-accent-pink: var(--accent-pink);
 	--color-accent-violet: var(--accent-violet);
-	--color-selectionColor: var(--selection-color);
 
 	--color-chip-bg: var(--chip-bg);
 
@@ -144,6 +141,19 @@
 :is(a, button, [role="button"]):focus-visible {
 	outline: 2px solid var(--gray12);
 	outline-offset: 3px;
+}
+
+/* The raised card surface shared by the Work cards and code blocks */
+.surface {
+	position: relative;
+	background: var(--chip-bg);
+	border: 1px solid var(--gray6);
+	border-radius: 16px;
+	box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
+}
+
+html.dark .surface {
+	background: var(--gray-a2);
 }
 
 /* Shine effect - gradient top border for cards, visible only in dark mode */
@@ -172,14 +182,12 @@ html.dark .shine {
 
 [data-animate] {
 	--stagger: 0;
-	--delay: 120ms;
-	--start: 0ms;
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	[data-animate] {
 		animation: enter 0.6s both;
-		animation-delay: calc(var(--stagger) * var(--delay) + var(--start));
+		animation-delay: calc(var(--stagger) * 120ms);
 	}
 }
 

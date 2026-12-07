@@ -31,9 +31,16 @@ const { class: className, ...props } = Astro.props;
 		display: inline-block;
 		width: 1rem;
 		margin-right: 1.5rem;
-		color: var(--color-gray-a6);
+		color: var(--color-gray11);
 		text-align: right;
 		content: counter(step);
 		counter-increment: step;
+	}
+
+	/* A narrower line-number gutter on phones. */
+	@media (width < 48rem) {
+		:global(code .line::before) {
+			margin-right: 1rem;
+		}
 	}
 </style>

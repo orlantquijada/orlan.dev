@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import { twMerge } from "tailwind-merge";
 import { EMAIL, GITHUB, LINKED_IN } from "@/utils/constants";
 import { buttonStyles } from "./Button";
 
@@ -16,7 +15,7 @@ const socials: Social[] = [
 	{
 		iconName: "github2",
 		id: "github",
-		title: "Github",
+		title: "GitHub",
 		url: GITHUB,
 	},
 	{
@@ -33,26 +32,22 @@ const socials: Social[] = [
 	},
 ];
 
-const btnClass = twMerge(
-	buttonStyles({
-		className: "flex items-center gap-2",
-		translucent: true,
-	})
-);
+const btnClass = buttonStyles({
+	className: "flex items-center gap-2",
+	translucent: true,
+});
 ---
 
-<div data-animate style="--stagger: 4;">
+<div class="mt-2 flex items-center gap-6" data-animate style="--stagger: 4;">
 	<a class={btnClass} href="/resume" rel="noopener noreferrer" target="_blank">
 		<Icon class="text-gray10 transition-all" name="file-download" size={16} />
 		<span>View Resume</span>
 	</a>
-</div>
 
-<div class="flex gap-x-5" data-animate style="--stagger: 5;">
 	{socials.map((social) => (
 		<a
 			aria-label={social.title}
-			class="text-gray9 hover:text-gray12 -mx-2 aspect-square px-2 transition-all ease-out hover:scale-110"
+			class="text-gray11 hover:text-gray12 -mx-2 grid aspect-square place-items-center px-2 transition-all ease-out hover:scale-110"
 			href={social.url}
 			title={social.title}
 		>

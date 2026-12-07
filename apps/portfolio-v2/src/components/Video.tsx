@@ -4,11 +4,16 @@ import { useEffect } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useVideoControls } from "@/hooks/useVideoControls";
 import { cn } from "@/lib/general";
-import { browserIconButtonStyles } from "./BrowserIconButton/styles";
+
+// The video and link buttons sit on footage, not on the page, so they keep
+// one light look in both themes and read on light and dark frames alike.
+export const footageButtonClass =
+	"grid aspect-square h-10 place-items-center rounded-full bg-white/90 text-neutral-800 shadow-[0_1px_4px_rgb(0_0_0/0.25)] backdrop-blur-sm transition-all duration-300 hover:bg-white hover:duration-150";
 
 type Props = {
+	/** The recording's own ratio, as CSS `aspect-ratio`. */
+	aspect: string;
 	children?: ReactNode;
-	className?: string;
 	pausedIcon?: ReactNode;
 	playingIcon?: ReactNode;
 	poster: string;
@@ -17,12 +22,12 @@ type Props = {
 };
 
 export default function Video({
+	aspect,
 	src,
 	poster,
 	type = "video/mp4",
 	pausedIcon,
 	playingIcon,
-	className,
 }: Props) {
 	const [videoRef, { state, toggle }] = useVideoControls();
 	const shouldReduceMotion = useReducedMotion();
@@ -42,8 +47,9 @@ export default function Video({
 	}, [shouldReduceMotion, videoRef]);
 
 	return (
-		<div className={cn("relative", className)}>
+		<div className="relative" style={{ aspectRatio: aspect }}>
 			<video
+				className="size-full object-cover object-top"
 				controls={false}
 				loop
 				muted
@@ -58,8 +64,8 @@ export default function Video({
 			<button
 				aria-label={state === "playing" ? "Pause video" : "Play video"}
 				className={cn(
-					browserIconButtonStyles(),
-					"absolute right-4 bottom-4 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 motion-safe:transition-all motion-reduce:transition-none",
+					footageButtonClass,
+					"absolute right-4 bottom-4 z-10 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 motion-safe:transition-all motion-reduce:transition-none",
 					state === "paused" && "translate-y-0 opacity-100"
 				)}
 				onClick={toggle}

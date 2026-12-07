@@ -1,4 +1,5 @@
 ---
+import { buttonStyles } from "./Button";
 import { Menu } from "./Menu/Menu";
 
 type Props = {
@@ -6,6 +7,14 @@ type Props = {
 };
 
 const { class: className } = Astro.props;
+const { pathname } = Astro.url;
+
+// One pill: page links on desktop, then the menu (contact, socials, theme).
+const groupClass = buttonStyles({
+	className: "flex items-stretch p-0 md:text-sm",
+	translucent: true,
+	withAnimations: false,
+});
 ---
 
 <header
@@ -22,5 +31,79 @@ const { class: className } = Astro.props;
 			Orlan Quijada
 		</span>
 	</a>
-	<Menu client:idle />
+	<div class={groupClass}>
+		<nav aria-label="Main" class="hidden items-center gap-1 pl-1.5 md:flex">
+			{["/work", "/notes"].map((href) => (
+				<a
+					aria-current={pathname.startsWith(href) ? "page" : undefined}
+					href={href}
+				>
+					<span aria-hidden="true" class="pill" />
+					{href === "/work" ? "Work" : "Notes"}
+				</a>
+			))}
+			<a
+				href="https://daily.orlan.dev"
+				rel="noopener noreferrer"
+				target="_blank"
+				>Daily</a
+			>
+			<span aria-hidden="true" class="bg-gray-a5 ml-1.5 h-4 w-px"></span>
+		</nav>
+		{/* Idle without a timeout can wait forever on a busy main thread. */}
+		<Menu client:idle={{ timeout: 1000 }} />
+	</div>
 </header>
+
+<script>
+	// The header persists across client navigation, so keep the current page
+	// marked here as well. after-swap runs inside the view transition's update,
+	// so the new snapshot has the pill on the new link and the browser glides it.
+	document.addEventListener("astro:after-swap", () => {
+		for (const link of document.querySelectorAll<HTMLAnchorElement>(
+			"header nav a[href^='/']"
+		)) {
+			if (location.pathname.startsWith(link.pathname)) {
+				link.setAttribute("aria-current", "page");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		}
+	});
+</script>
+
+<style>
+	nav a {
+		position: relative;
+		padding: 4px 8px;
+		color: var(--gray11);
+		border-radius: 6px;
+		isolation: isolate;
+		transition:
+			color 150ms,
+			background-color 150ms;
+	}
+
+	nav a:hover,
+	nav a[aria-current="page"] {
+		color: var(--gray12);
+	}
+
+	/* The current-page pill. Its shared view-transition-name makes it glide to
+	   the new link on client navigation. Astro's view-transition CSS already
+	   turns the animation off under prefers-reduced-motion. */
+	nav a[aria-current="page"] .pill {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--gray-a4);
+		border-radius: inherit;
+		/* biome-ignore lint/suspicious/useBaseline: Without view transitions the pill just moves. */
+		view-transition-name: nav-pill;
+	}
+
+	:global(::view-transition-group(nav-pill)) {
+		animation-duration: 220ms;
+		animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+	}
+</style>

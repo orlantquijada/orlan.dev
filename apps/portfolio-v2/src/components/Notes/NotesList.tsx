@@ -1,96 +1,59 @@
 import { useStore } from "@nanostores/react";
-import { cx } from "cva";
 import { LayoutGroup } from "motion/react";
 import type { CSSProperties } from "react";
 import { useLayoutEffect, useRef } from "react";
-import { twMerge } from "tailwind-merge";
 import type { NoteFrontmatter } from "@/lib/notes";
 import { $selectedTags } from "@/stores/notes";
 import { MotionNoteCard } from "../NoteCard/NoteCard";
 import styles from "./styles.module.css";
 
-type Note = NoteFrontmatter & { selected: boolean; href: string };
 type Props = {
-	className?: string;
-	notes: Omit<Note, "selected">[];
+	notes: Array<NoteFrontmatter & { href: string }>;
 };
 
-// estimated height per note (server render only; replaced by measured heights
-// once hydrated, see useFitMasonryHeight)
-const HEIGHT = 100;
-const CARD_MARGIN_BOTTOM = 12;
+// Estimated grid card height plus its bottom margin, in px. Only the server
+// render uses it, until useFitGridHeight measures the real columns. Erring
+// tall leaves a gap below the grid; erring short would spill a fourth column.
+const EST_CARD_HEIGHT = 160;
 
-const toRem = (num: number) => `${num / 16}rem`;
-
-export default function NotesList(props: Props) {
-	const { notes, className } = props;
+export default function NotesList({ notes }: Props) {
 	const _selectedTags = useStore($selectedTags);
-	const listRef = useFitMasonryHeight();
+	const listRef = useFitGridHeight();
+	const isMatch = (note: NoteFrontmatter) =>
+		_selectedTags.every((tag) => note.tags.includes(tag));
 
-	const isSelecting = Boolean(_selectedTags.length);
-
-	const filtered: Note[] = [];
-	const rest: Note[] = [];
-	for (const note of notes) {
-		if (
-			isSelecting &&
-			_selectedTags.every((selectedTag) => note.tags.includes(selectedTag))
-		) {
-			filtered.push({ ...note, selected: true });
-		} else {
-			rest.push({ ...note, selected: false });
-		}
-	}
-
-	// fixed height is needed (relative height will cause for the container to assume 100% height for its height)
-	const smHeight = toRem(
-		Math.ceil(notes.length / 2) * (HEIGHT + CARD_MARGIN_BOTTOM)
-	);
-	const mdHeight = toRem(
-		Math.ceil(notes.length / 3) * (HEIGHT + CARD_MARGIN_BOTTOM)
-	);
+	// Matching notes move to the top; the rest follow, dimmed.
+	const sorted = [
+		...notes.filter(isMatch),
+		...notes.filter((note) => !isMatch(note)),
+	];
 
 	return (
 		<div
-			className={twMerge(
-				cx(className, styles.notesList, [
-					"h-full sm:h-(--smHeight) md:h-(--mdHeight)",
-				])
-			)}
+			className={`divide-gray-a4 mt-6 flex flex-col divide-y md:mt-10 ${styles.list}`}
 			ref={listRef}
 			style={
 				{
-					"--mason-mb": toRem(CARD_MARGIN_BOTTOM),
-					"--mdHeight": mdHeight,
-					"--smHeight": smHeight,
+					"--md-height": `${Math.ceil(notes.length / 3) * EST_CARD_HEIGHT}px`,
+					"--sm-height": `${Math.ceil(notes.length / 2) * EST_CARD_HEIGHT}px`,
 				} as CSSProperties
 			}
 		>
 			<LayoutGroup>
-				{filtered.map((note) => (
-					<MotionNoteCard
-						{...note}
-						isSelecting={isSelecting}
-						key={note.title}
-					/>
-				))}
-				{rest.map((note) => (
-					<MotionNoteCard
-						{...note}
-						isSelecting={isSelecting}
-						key={note.title}
-					/>
+				{sorted.map((note) => (
+					<MotionNoteCard {...note} dimmed={!isMatch(note)} key={note.title} />
 				))}
 			</LayoutGroup>
 		</div>
 	);
 }
 
-// The masonry is a wrapping flex column, so its height decides where each
-// column breaks. Child i sits in column i % cols (see styles.module.css), so
-// size it to the tallest column. Re-runs after every render (filtering
-// reorders cards) and whenever the list or a card resizes.
-function useFitMasonryHeight() {
+// The grid is a wrapping flex column, so its height decides where each column
+// breaks. Child i sits in column i % cols (see styles.module.css), so set
+// --fit-height to the tallest column. Only the grid view reads it. Re-runs
+// after every render (filtering reorders cards), when the list or a card
+// resizes, and when the list | grid toggle flips <html data-notes-view>.
+function useFitGridHeight() {
 	const ref = useRef<HTMLDivElement>(null);
 
 	useLayoutEffect(() => {
@@ -100,23 +63,33 @@ function useFitMasonryHeight() {
 		}
 
 		const fit = () => {
-			const cards = [...list.children] as HTMLElement[];
 			const cols = getColumnCount();
+			const cards = [...list.children] as HTMLElement[];
 			const heights = Array.from({ length: cols }, (_, col) =>
 				cards
 					.filter((_card, i) => i % cols === col)
 					.reduce((sum, card) => sum + getOuterHeight(card), 0)
 			);
-			list.style.height = `${Math.ceil(Math.max(...heights))}px`;
+			list.style.setProperty(
+				"--fit-height",
+				`${Math.ceil(Math.max(...heights))}px`
+			);
 		};
 
 		fit();
-		const observer = new ResizeObserver(fit);
-		observer.observe(list);
+		const resize = new ResizeObserver(fit);
+		resize.observe(list);
 		for (const card of list.children) {
-			observer.observe(card);
+			resize.observe(card);
 		}
-		return () => observer.disconnect();
+		const view = new MutationObserver(fit);
+		view.observe(document.documentElement, {
+			attributeFilter: ["data-notes-view"],
+		});
+		return () => {
+			resize.disconnect();
+			view.disconnect();
+		};
 	});
 
 	return ref;

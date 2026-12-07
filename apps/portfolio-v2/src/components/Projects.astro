@@ -1,110 +1,355 @@
 ---
 import { Icon } from "astro-icon/components";
 
-import BrowserBox from "./BrowserBox.astro";
+import ImageLightbox from "./ImageLightbox";
 import Video from "./Video.tsx";
+
+// `frame` picks the device the recording sits in.
+//
+// A note is a handwritten line in the margin with a bracket beside the device.
+// Keep it to a few words. `from` and `to` say which part of the device's
+// height the bracket spans (0 is the top, 1 the bottom). Notes show on wide
+// screens only.
+const projects = [
+	{
+		caption: "366 Meditations on Wisdom, Perseverance, and The Art of Living",
+		frame: "page",
+		height: 576,
+		href: "https://daily.orlan.dev",
+		id: "daily",
+		link: "daily.orlan.dev",
+		notes: [
+			{ from: 0.08, text: "new every morning", to: 0.3 },
+			{ from: 0.6, text: "heart it, find it later", to: 0.94 },
+		],
+		poster: "/posters/stoic-demo.webp",
+		src: "/stoic-demo2.mp4",
+		title: "Daily Stoic",
+		width: 670,
+	},
+	{
+		caption: undefined,
+		frame: "phone",
+		height: 1170,
+		href: "https://github.com/orlantquijada/money-manager",
+		id: "money-manager",
+		link: "Source on GitHub",
+		notes: [{ from: 0.3, text: "envelope budgeting, by hand", to: 0.68 }],
+		poster: "/posters/jamm-add-fund.webp",
+		src: "/jamm-add-fund2.mp4",
+		title: "Money Manager",
+		width: 540,
+	},
+];
+
+const demos = projects.map(({ height, poster, src, title, width }) => ({
+	alt: `${title} demo`,
+	height,
+	poster,
+	src,
+	width,
+}));
+
+const ratio = (frame: string) => {
+	const project = projects.find((p) => p.frame === frame);
+	return project ? project.width / project.height : 1;
+};
 ---
 
-<section
-	data-animate
-	style="--stagger: 7;"
-	class:list={["flex w-full flex-col", "h-[200vh]", "md:h-208"]}
->
-	<h2
-		class:list={[
-			"text-gray11 mb-6 text-sm",
-			"sticky top-24",
-			"md:relative md:top-[initial]",
-		]}
-	>
-		Side Projects
-	</h2>
+<section class="w-full" data-animate style="--stagger: 7;">
+	<h2 class="font-family-redaction mb-6 text-xl italic">Side Projects</h2>
 
-	<div class="relative h-full w-full">
-		<div
-			id="daily"
-			class:list={[
-				"sticky top-35",
-				"md:absolute md:top-[initial] md:right-0 md:bottom-0 md:left-[initial] md:z-10 md:w-full md:max-w-lg",
-			]}
-		>
-			<BrowserBox
-				aspect="desktop"
-				className="md:min-w-lg"
-				href="https://daily.orlan.dev"
-				title="Daily Stoic"
+	<ImageLightbox images={demos} title="Side project demos" client:visible>
+		<div class="tiles-wrap">
+			<div
+				class="tiles"
+				style={`--page-ratio: ${ratio("page")}; --phone-ratio: ${ratio("phone")};`}
 			>
-				<Video
-					className="aspect-93/80"
-					poster="/posters/stoic-demo.webp"
-					src="/stoic-demo2.mp4"
-					type="video/mp4"
-					client:visible
-				>
-					<Icon name="pause" slot="pausedIcon" />
-					<Icon height={12} name="play" slot="playingIcon" width={10} />
-				</Video>
-			</BrowserBox>
-		</div>
+				{projects.map((project, index) => (
+					<div data-frame={project.frame} id={project.id}>
+						<!-- The stage stays still and catches the hover; the device inside
+						     it is what tilts, so it never slips out from under the pointer. -->
+						<div class="stage group">
+							<div class="device">
+								<div class="frame">
+									<div class="screen">
+										<Video
+											aspect={`${project.width} / ${project.height}`}
+											client:visible
+											poster={project.poster}
+											src={project.src}
+											type="video/mp4"
+										>
+											<Icon name="pause" slot="pausedIcon" />
+											<Icon
+												height={12}
+												name="play"
+												slot="playingIcon"
+												width={10}
+											/>
+										</Video>
+									</div>
+								</div>
+								<!-- Pointer shortcut: a click anywhere on the device opens the
+								     demo. The play/pause button sits above it. Keyboard and
+								     screen-reader users get the labelled button by the title. -->
+								<button
+									aria-hidden="true"
+									class="cover"
+									data-lightbox-index={index}
+									tabindex="-1"
+									type="button"
+								/>
+								<!-- Decoration only. The notes live inside the device, so they
+								     lean and tilt with it and never drift onto it. -->
+								<div aria-hidden="true" class="notes">
+									{project.notes.map((note) => (
+										<p
+											class="note"
+											style={`--from: ${note.from}; --to: ${note.to};`}
+										>
+											<svg
+												aria-hidden="true"
+												class="bracket"
+												fill="none"
+												preserveAspectRatio="none"
+												stroke="currentColor"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="1.25"
+												viewBox="0 0 10 100"
+											>
+												<path
+													d="M.8 1C3.5.6 6.5 1.1 9 .9c.6 25.1-.5 60.1.2 98.1-3 .3-5.8-.2-8.2.2"
+													vector-effect="non-scaling-stroke"
+												/>
+											</svg>
+											<span>{note.text}</span>
+										</p>
+									))}
+								</div>
+							</div>
+						</div>
 
-		<div
-			id="money"
-			class:list={[
-				"sticky top-35 mt-4 brightness-[.3]",
-				"md:absolute md:top-0 md:left-0 md:w-full md:max-w-xs md:brightness-100 md:hover:z-10",
-			]}
-		>
-			<BrowserBox
-				aspect="phone"
-				className="md:min-w-[20rem]"
-				href="https://github.com/orlantquijada/money-manager"
-				title="Money Manager"
-			>
-				<Video
-					className="aspect-6/13"
-					poster="/posters/jamm-add-fund.webp"
-					src="/jamm-add-fund2.mp4"
-					type="video/mp4"
-					client:visible
-				>
-					<Icon name="pause" slot="pausedIcon" />
-					<Icon height={12} name="play" slot="playingIcon" width={10} />
-				</Video>
-			</BrowserBox>
+						<div class="mt-5 flex items-start justify-between gap-3">
+							<div>
+								<h3 class="font-medium">{project.title}</h3>
+								{project.caption && (
+									<p class="text-gray11 text-sm">{project.caption}</p>
+								)}
+								<a
+									class="link"
+									href={project.href}
+									rel="noopener noreferrer"
+									target="_blank"
+								>
+									{project.link}
+								</a>
+							</div>
+							<button
+								aria-label={`Open ${project.title} demo`}
+								class="chip"
+								data-lightbox-index={index}
+								type="button"
+							>
+								<Icon class="size-4" name="expand" />
+							</button>
+						</div>
+					</div>
+				))}
+			</div>
 		</div>
-	</div>
+	</ImageLightbox>
 </section>
 
-<script>
-	import { animate, inView } from "motion";
+<style>
+	.tiles-wrap {
+		container-type: inline-size;
+	}
 
-	let stop: (() => void) | undefined;
+	.tiles {
+		--gap: 2.5rem;
+		--bezel: 6px;
+		--screen-w: 13rem;
 
-	document.addEventListener("astro:page-load", () => {
-		stop?.();
-		stop = undefined;
-		// Tailwind md breakpoint
-		if (
-			!document.querySelector("#money") ||
-			window.matchMedia("(min-width: 48rem)").matches
-		) {
-			return;
+		display: grid;
+		gap: var(--gap);
+		align-items: start;
+	}
+
+	.stage {
+		display: flex;
+		justify-content: center;
+	}
+
+	.device {
+		position: relative;
+	}
+
+	.cover {
+		position: absolute;
+		inset: 0;
+		cursor: zoom-in;
+	}
+
+	/* Daily Stoic: a plain page, straight on the background. */
+	[data-frame="page"] .device {
+		width: 100%;
+	}
+
+	[data-frame="page"] .screen {
+		overflow: hidden;
+		border-radius: 3px;
+		box-shadow:
+			0 1px 1px rgb(0 0 0 / 0.1),
+			0 4px 8px rgb(0 0 0 / 0.08),
+			0 18px 36px -10px rgb(0 0 0 / 0.3);
+	}
+
+	/* Money Manager: a phone, bezel and all. */
+	[data-frame="phone"] .frame {
+		width: calc(var(--screen-w) + 2 * var(--bezel));
+		max-width: 100%;
+		padding: var(--bezel);
+		background: hsl(240, 3%, 13%);
+		border-radius: calc(var(--screen-w) * 0.12 + var(--bezel));
+		box-shadow:
+			0 0 0 1px hsl(0, 0%, 100%, 0.14),
+			0 6px 12px rgb(0 0 0 / 0.2),
+			0 24px 40px -16px rgb(0 0 0 / 0.55);
+	}
+
+	[data-frame="phone"] .screen {
+		overflow: hidden;
+		border-radius: calc(var(--screen-w) * 0.12);
+	}
+
+	.link {
+		font-size: 0.875rem;
+		color: var(--gray11);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--gray9);
+		text-underline-offset: 4px;
+		border-radius: 4px;
+	}
+
+	.link:hover {
+		color: var(--gray12);
+	}
+
+	.chip {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		color: var(--gray11);
+		cursor: pointer;
+		background: var(--gray-a3);
+		border-radius: 999px;
+		transition:
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.chip:hover {
+		color: var(--gray12);
+		background: var(--gray-a5);
+	}
+
+	.notes {
+		display: none;
+	}
+
+	/* Side by side, the page and the phone share one height. Solve that height
+	   from the row width, then size the columns from it. The phone sits a little
+	   lower and both lean, like things left on a desk. */
+	@media (min-width: 48rem) {
+		.tiles {
+			--h: calc(
+				(100cqw - var(--gap) - 2 * var(--bezel) * (1 - var(--phone-ratio))) /
+				(var(--page-ratio) + var(--phone-ratio))
+			);
+			--screen-w: calc((var(--h) - 2 * var(--bezel)) * var(--phone-ratio));
+
+			grid-template-columns: calc(var(--h) * var(--page-ratio)) 1fr;
 		}
-		const hide = { filter: "brightness(0.3)" };
-		const show = { filter: "brightness(1)" };
 
-		stop = inView(
-			"#money",
-			(element) => {
-				animate(element, show);
-				animate("#daily", hide);
+		[data-frame="phone"] {
+			margin-top: 2.5rem;
+		}
 
-				return () => {
-					animate(element, hide);
-					animate("#daily", show);
-				};
-			},
-			{ amount: "all", margin: "50%" }
-		);
-	});
-</script>
+		[data-frame="page"] .device {
+			rotate: -1.2deg;
+		}
+
+		[data-frame="phone"] .device {
+			rotate: 3deg;
+		}
+	}
+
+	/* On hover the phone tilts upright and the page lifts off the desk. */
+	@media (min-width: 48rem) and (hover: hover) and (
+			prefers-reduced-motion: no-preference
+		) {
+		.device {
+			transition:
+				rotate 450ms cubic-bezier(0.34, 1.4, 0.64, 1),
+				translate 450ms cubic-bezier(0.34, 1.4, 0.64, 1);
+		}
+
+		[data-frame="page"] .stage:is(:hover, :focus-within) .device {
+			rotate: -0.2deg;
+			translate: 0 -6px;
+		}
+
+		[data-frame="phone"] .stage:is(:hover, :focus-within) .device {
+			rotate: 0deg;
+			translate: 0 -8px;
+		}
+	}
+
+	/* With room in the margins, each note sits beside the part of the device it
+	   is about: a hand-drawn bracket as tall as that part, then a few words. */
+	@media (min-width: 72rem) {
+		.notes {
+			display: block;
+		}
+
+		.note {
+			position: absolute;
+			top: calc(var(--from) * 100%);
+			display: flex;
+			gap: 0.625rem;
+			align-items: center;
+			width: 11rem;
+			height: calc((var(--to) - var(--from)) * 100%);
+			font-family: var(--font-caveat), cursive;
+			font-size: 1.375rem;
+			line-height: 0.95;
+			color: var(--gray11);
+			pointer-events: none;
+		}
+
+		.bracket {
+			flex-shrink: 0;
+			width: 0.5rem;
+			height: 100%;
+		}
+
+		[data-frame="phone"] .note {
+			left: calc(100% + 1rem);
+		}
+
+		[data-frame="page"] .note {
+			right: calc(100% + 1rem);
+			flex-direction: row-reverse;
+			text-align: right;
+		}
+
+		[data-frame="page"] .bracket {
+			scale: -1 1;
+		}
+	}
+</style>

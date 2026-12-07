@@ -1,30 +1,58 @@
-.gradientBg {
-	background: linear-gradient(
-		to bottom,
-		hsl(0, 0%, 0%) 0%,
-		hsla(0, 0%, 0%, 0.987) 1.3%,
-		hsla(0, 0%, 0%, 0.951) 4.9%,
-		hsla(0, 0%, 0%, 0.896) 10.4%,
-		hsla(0, 0%, 0%, 0.825) 17.5%,
-		hsla(0, 0%, 0%, 0.741) 25.9%,
-		hsla(0, 0%, 0%, 0.648) 35.2%,
-		hsla(0, 0%, 0%, 0.55) 45%,
-		hsla(0, 0%, 0%, 0.45) 55%,
-		hsla(0, 0%, 0%, 0.352) 64.8%,
-		hsla(0, 0%, 0%, 0.259) 74.1%,
-		hsla(0, 0%, 0%, 0.175) 82.5%,
-		hsla(0, 0%, 0%, 0.104) 89.6%,
-		hsla(0, 0%, 0%, 0.049) 95.1%,
-		hsla(0, 0%, 0%, 0.013) 98.7%,
-		hsla(0, 0%, 0%, 0) 100%
-	);
+/* The lightbox: the backdrop fades and blurs; the card fades and scales.
+   Reduced motion: every change is instant. */
+@media (prefers-reduced-motion: no-preference) {
+	.overlay[data-state="open"] {
+		animation: fadeIn 200ms ease-out both;
+	}
+
+	.overlay[data-state="closed"] {
+		animation: fadeOut 200ms ease-out both;
+	}
+
+	.content[data-state="open"] .card {
+		animation: cardIn 175ms ease-out both;
+	}
+
+	/* The content itself must animate, so Radix keeps it mounted to the end. */
+	.content[data-state="closed"] {
+		animation: fadeOut 150ms ease-out both;
+	}
+
+	.content[data-state="closed"] .card {
+		animation: cardOut 150ms ease-out both;
+	}
 }
 
-.close {
-	/* dark gray a3 */
-	color: hsl(0, 0%, 93%);
-	/* dark gray a3 */
-	background: hsla(0, 0%, 100%, 0.056);
+/* biome-ignore-start lint/suspicious/useBaseline: The backdrop still dims when blur is unsupported. */
+.overlay {
+	-webkit-backdrop-filter: blur(0.75rem);
+	backdrop-filter: blur(0.75rem);
+}
+/* biome-ignore-end lint/suspicious/useBaseline: The backdrop still dims when blur is unsupported. */
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes fadeOut {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes cardIn {
+	from {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+}
+
+@keyframes cardOut {
+	to {
+		transform: scale(0.94);
+	}
 }
 
 @keyframes enter {

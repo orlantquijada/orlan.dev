@@ -21,13 +21,22 @@ const config = defineConfig({
 			provider: fontProviders.google(),
 			subsets: ["latin"],
 		},
+		// Handwriting for the side project margin notes.
+		{
+			cssVariable: "--font-caveat",
+			fallbacks: ["cursive"],
+			name: "Caveat",
+			provider: fontProviders.google(),
+			subsets: ["latin"],
+			weights: [500],
+		},
 	],
 	integrations: [react(), mdx(), icon()],
 	markdown: {
 		shikiConfig: {
 			themes: {
 				dark: "material-theme-ocean",
-				light: "solarized-light",
+				light: "github-light-high-contrast",
 			},
 		},
 	},

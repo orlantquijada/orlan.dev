@@ -7,70 +7,94 @@
 	fill: var(--gray11);
 }
 
-.notesList {
-	display: flex;
-	flex-direction: column;
+.chip[data-selected]:not(:last-of-type) {
+	box-shadow: 0 0 0 2px var(--gray1);
+}
+
+/* Grid view: main's row-major masonry. A wrapping flex column whose items
+   are dealt into columns by `order` (child i goes to column i % cols), so the
+   first notes in the DOM run across the top row. Its height decides where
+   each column breaks: NotesList sets --fit-height to the tallest column, with
+   --sm-height/--md-height as a server-render estimate. The ::before/::after
+   breakers force the column breaks. <html data-notes-view> is set before
+   paint (see BaseLayout). */
+:global([data-notes-view="grid"]) .list {
 	flex-wrap: wrap;
 	align-content: space-between;
 }
 
-.notesList > * {
-	order: 1;
-	width: 100%;
-	margin-block-end: var(--mason-mb);
-}
-
 @media (min-width: 640px) {
-	.notesList > * {
+	:global([data-notes-view="grid"]) .list {
+		height: var(--fit-height, var(--sm-height));
+	}
+
+	:global([data-notes-view="grid"]) .list > * {
 		width: 49%;
 	}
+
+	:global([data-notes-view="grid"]) .list::after {
+		flex-basis: 100%;
+		order: 1;
+		width: 0;
+		content: "";
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(2n + 1) {
+		order: 1;
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(2n) {
+		order: 2;
+	}
 }
 
 @media (min-width: 768px) {
-	.notesList > * {
+	:global([data-notes-view="grid"]) .list {
+		height: var(--fit-height, var(--md-height));
+	}
+
+	:global([data-notes-view="grid"]) .list > * {
 		width: 32%;
 	}
-}
 
-@media (min-width: 640px) {
-	.notesList::after {
-		flex-basis: 100%;
-		order: 1;
-		width: 0;
-		content: "";
-	}
-
-	.notesList > *:nth-child(2n + 1) {
-		order: 1;
-	}
-
-	.notesList > *:nth-child(2n) {
-		order: 2;
-	}
-}
-
-@media (min-width: 768px) {
-	.notesList::before,
-	.notesList::after {
+	:global([data-notes-view="grid"]) .list::before,
+	:global([data-notes-view="grid"]) .list::after {
 		flex-basis: 100%;
 		order: 2;
 		width: 0;
 		content: "";
 	}
 
-	.notesList > *:nth-child(3n + 1) {
+	:global([data-notes-view="grid"]) .list > :nth-child(3n + 1) {
 		order: 1;
 	}
 
-	.notesList > *:nth-child(3n + 2) {
+	:global([data-notes-view="grid"]) .list > :nth-child(3n + 2) {
 		order: 2;
 	}
 
-	.notesList > *:nth-child(3n) {
+	:global([data-notes-view="grid"]) .list > :nth-child(3n) {
 		order: 3;
 	}
 }
 
-.chip[data-selected]:not(:last-of-type) {
-	box-shadow: 0 0 0 2px var(--gray1);
+:global([data-notes-view="grid"]) .list > * {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 1rem;
+	margin-block-end: 0.75rem;
+	background: var(--chip-bg);
+	border: 1px solid var(--gray6);
+	border-radius: 16px;
+	box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
+}
+
+:global(html.dark[data-notes-view="grid"]) .list > * {
+	background: var(--gray-a2);
+}
+
+:global([data-notes-view="grid"]) .list time {
+	order: 1;
+	margin-top: 0.5rem;
 }

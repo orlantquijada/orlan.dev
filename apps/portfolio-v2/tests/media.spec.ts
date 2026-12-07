@@ -222,7 +222,7 @@ test("work lightbox keeps the matching preview when full images cannot load", as
 	await page
 		.getByRole("button", { name: "View Spaceduck app screenshot 1" })
 		.click();
-	const dialog = page.getByRole("dialog", { name: "Spaceduck image gallery" });
+	const dialog = page.getByRole("dialog", { name: "Spaceduck gallery" });
 	const first = dialog.getByRole("img", { name: "Spaceduck app screenshot 1" });
 	await expect(first).toBeVisible();
 	await expect
@@ -260,4 +260,87 @@ test("work lightbox keeps the matching preview when full images cannot load", as
 			showcase.evaluate((image: HTMLImageElement) => image.naturalWidth)
 		)
 		.toBeGreaterThan(0);
+});
+
+test("work lightbox plays demos, steps with arrows and returns focus", async ({
+	page,
+}) => {
+	await installMediaProbe(page, false);
+	await page.goto("/work");
+	await page
+		.locator('astro-island[component-url*="ImageLightbox"]:not([ssr])')
+		.first()
+		.waitFor();
+	const trigger = page.getByRole("button", { name: "Watch demos" });
+	await trigger.click();
+
+	const dialog = page.getByRole("dialog", { name: "Spaceduck gallery" });
+	const counter = dialog.getByRole("status");
+	await expect(counter).toHaveText("1 of 12");
+	const video = dialog.getByLabel("Spaceduck AI assistant demo");
+	await expect(video).not.toHaveAttribute("controls");
+	await expect(dialog.getByRole("slider", { name: "Seek" })).toBeAttached();
+
+	await page.keyboard.press("ArrowRight");
+	await expect(counter).toHaveText("2 of 12");
+	await expect(
+		dialog.getByLabel("Spaceduck real-time multiplayer editor demo")
+	).toBeVisible();
+	await page.keyboard.press("ArrowLeft");
+	await page.keyboard.press("ArrowLeft");
+	await expect(counter).toHaveText("12 of 12");
+
+	await page.keyboard.press("Escape");
+	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
+});
+
+test("side project demos open in the lightbox from the keyboard", async ({
+	page,
+}) => {
+	await installMediaProbe(page, false);
+	await page.goto("/");
+	const trigger = page.getByRole("button", { name: "Open Daily Stoic demo" });
+	await trigger.scrollIntoViewIfNeeded();
+	await page
+		.locator('astro-island[component-url*="ImageLightbox"]:not([ssr])')
+		.waitFor();
+	await trigger.focus();
+	await page.keyboard.press("Enter");
+
+	const dialog = page.getByRole("dialog", { name: "Side project demos" });
+	await expect(dialog.getByLabel("Daily Stoic demo")).toBeVisible();
+	await expect(dialog.getByRole("status")).toHaveText("1 of 2");
+	await page.keyboard.press("ArrowRight");
+	await expect(dialog.getByLabel("Money Manager demo")).toBeVisible();
+
+	await page.keyboard.press("Escape");
+	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
+});
+
+test("side project play/pause and title link do not open the lightbox", async ({
+	page,
+}) => {
+	await installMediaProbe(page, false);
+	await page.goto("/");
+	const project = page.locator("#daily");
+	await project.scrollIntoViewIfNeeded();
+	await page
+		.locator('astro-island[component-url*="ImageLightbox"]:not([ssr])')
+		.waitFor();
+	await page.locator("#daily astro-island:not([ssr])").waitFor();
+	await project.hover();
+	await project.getByRole("button", { name: "Pause video" }).click();
+	await expect(
+		project.getByRole("button", { name: "Play video" })
+	).toBeVisible();
+	await expect(page.getByRole("dialog")).toHaveCount(0);
+	// The site link stays on top: a trial click fails if anything covers it.
+	const link = project.getByRole("link", {
+		exact: true,
+		name: "daily.orlan.dev",
+	});
+	await expect(link).toHaveAttribute("href", "https://daily.orlan.dev");
+	await link.click({ trial: true });
 });

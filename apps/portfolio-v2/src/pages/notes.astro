@@ -1,12 +1,15 @@
 ---
 import { getCollection } from "astro:content";
+import NotesViewToggle from "@/components/Notes/NotesViewToggle.astro";
 import NotesWrapper from "@/components/Notes/NotesWrapper";
 import Layout from "@/layouts/Layout.astro";
 import { buildTagGraph } from "@/lib/notes";
 
 const notesData = await getCollection("notes");
 
-const filteredNotes = notesData.filter(({ data: { draft } }) => !draft);
+const filteredNotes = notesData
+	.filter(({ data: { draft } }) => !draft)
+	.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 const notes = filteredNotes.map((note) => ({
 	...note.data,
 	href: `/notes/${note.id}`,
@@ -21,8 +24,11 @@ const tagsGraph = buildTagGraph(...tagsPerNote);
 	description="A personal wiki of notes, code snippets, and more stuff on the internet."
 	title="🌱 Notes — Orlan Quijada"
 >
-	<h1 class="text-3xl font-medium">Notes</h1>
-	<p class="mt-2 max-w-md text-xl">
+	<div class="flex items-center justify-between gap-4">
+		<h1 class="font-family-redaction text-4xl italic">Notes</h1>
+		<NotesViewToggle />
+	</div>
+	<p class="text-gray11 mt-2 max-w-md">
 		A personal wiki of notes, code snippets, and more stuff on the internet.
 	</p>
 	<NotesWrapper notes={notes} tags={tags} tagsGraph={tagsGraph} client:load />

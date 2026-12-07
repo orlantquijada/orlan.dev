@@ -1,9 +1,11 @@
 import { useStore } from "@nanostores/react";
+import { cva } from "cva";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import type { ComponentProps, Ref } from "react";
+import type { ComponentProps } from "react";
 import { useCallback, useEffect } from "react";
 import { useHasMounted } from "@/hooks/useHasMounted";
 import Close from "@/icons/cross.svg?react";
+import { cn } from "@/lib/general";
 import type { TagGraphMap } from "@/lib/notes";
 import { getNeighborhoodsIntersection } from "@/lib/notes";
 import {
@@ -14,9 +16,23 @@ import {
 	removeTag,
 	syncTagsToURL,
 } from "@/stores/notes";
-import Chip from "../Chip/Chip";
 
 import styles from "./styles.module.css";
+
+const chipStyles = cva(
+	"dark:border-gray-a6 dark:hover:border-gray-a10 dark:focus-within:border-gray-a10 grid h-6 min-w-10 shrink-0 cursor-pointer place-items-center rounded-full border px-2 text-xs leading-none transition-colors md:h-7 md:min-w-12 md:px-2.5 md:text-sm",
+	{
+		defaultVariants: {
+			color: "gray",
+		},
+		variants: {
+			color: {
+				gray: "border-gray7 bg-chip-bg text-gray12 focus-within:border-gray8 focus-within:bg-gray3 hover:border-gray8 hover:bg-gray3 dark:bg-gray-a3",
+				primary: "border-gray12 bg-gray12 text-gray1 focus-visible:bg-gray-a11",
+			},
+		},
+	}
+);
 
 type Props = {
 	hasRemounted: boolean;
@@ -40,73 +56,58 @@ export default function NoteTagsList(props: Props) {
 	return (
 		<LayoutGroup>
 			<div
-				className="mt-6 flex flex-wrap justify-start gap-2 sm:max-w-[85%] md:gap-y-3"
+				className="mt-5 flex flex-wrap gap-2 py-1 md:gap-1.5"
 				data-tags-ready={hasRemounted && hasMounted}
 			>
 				<AnimatePresence mode="popLayout">
 					{isSelecting ? (
-						<Chip asChild>
-							<motion.button
-								animate={{ opacity: 1 }}
-								aria-label="Clear selected tags"
-								initial={{ opacity: 0 }}
-								onClick={clearTags}
-							>
-								<Close className={styles.icon} />
-							</motion.button>
-						</Chip>
+						<motion.button
+							animate={{ opacity: 1 }}
+							aria-label="Clear selected tags"
+							className={chipStyles()}
+							initial={{ opacity: 0 }}
+							onClick={clearTags}
+						>
+							<Close className={styles.icon} />
+						</motion.button>
 					) : (
-						<Chip asChild color="primary">
-							<motion.span exit={{ opacity: 0 }}>all</motion.span>
-						</Chip>
+						<motion.span
+							className={chipStyles({ color: "primary" })}
+							exit={{ opacity: 0 }}
+						>
+							all
+						</motion.span>
 					)}
 
-					{_selectedTags.map((tag, index) =>
-						index === 0 ? (
-							<Tag
-								key={tag}
-								layoutId={tag}
-								style={{ zIndex: 5 - index }}
-								tag={tag}
-							/>
-						) : (
-							<Tag
-								custom={index}
-								key={tag}
-								layoutId={tag}
-								style={{
-									justifyContent: "flex-end",
-									marginLeft: -32,
+					{/* Selected tags overlap, each tucked under the one before it. */}
+					{_selectedTags.map((tag, index) => (
+						<Tag
+							key={tag}
+							layoutId={tag}
+							style={
+								index === 0
+									? { zIndex: 5 }
+									: {
+											justifyContent: "flex-end",
+											marginLeft: -32,
+											paddingLeft: 36,
+											zIndex: 5 - index,
+										}
+							}
+							tag={tag}
+						/>
+					))}
 
-									paddingLeft: 36,
-									zIndex: 5 - index,
-								}}
-								tag={tag}
-							/>
-						)
-					)}
-
-					{isSelecting
-						? visibleTags.map((tag) => (
-								<Tag
-									animate={{ opacity: 1 }}
-									exit={{ opacity: 0 }}
-									initial={{ opacity: initialOpacity }}
-									key={tag}
-									layoutId={tag}
-									tag={tag}
-								/>
-							))
-						: tags.map((tag) => (
-								<Tag
-									animate={{ opacity: 1 }}
-									exit={{ opacity: 0 }}
-									initial={{ opacity: initialOpacity }}
-									key={tag}
-									layoutId={tag}
-									tag={tag}
-								/>
-							))}
+					{(isSelecting ? visibleTags : tags).map((tag) => (
+						<Tag
+							animate={{ opacity: 1 }}
+							exit={{ opacity: 0 }}
+							initial={{ opacity: initialOpacity }}
+							key={tag}
+							layoutId={tag}
+							tag={tag}
+						/>
+					))}
 				</AnimatePresence>
 			</div>
 		</LayoutGroup>
@@ -138,15 +139,13 @@ function useTagsUrlSync(validTags: string[]) {
 	}, [validTags]);
 }
 
-type TagProps = { tag: string; ref?: Ref<HTMLButtonElement> } & ComponentProps<
-	typeof motion.button
->;
-
-const Tag = (props: TagProps) => {
-	const { tag, ref, ...rest } = props;
+function Tag({
+	tag,
+	...props
+}: { tag: string } & ComponentProps<typeof motion.button>) {
 	const _selectedTags = useStore($selectedTags);
 	const isSelected = _selectedTags.includes(tag);
-	const handleTagClick = useCallback(() => {
+	const handleClick = useCallback(() => {
 		if (isSelected) {
 			removeTag(tag);
 		} else {
@@ -155,28 +154,25 @@ const Tag = (props: TagProps) => {
 	}, [isSelected, tag]);
 
 	return (
-		<Chip
-			asChild
-			className="will-change-[opacity,transform]"
-			color={isSelected || tag === "all" ? "primary" : "gray"}
-			key={tag}
+		<motion.button
+			{...props}
+			aria-pressed={isSelected}
+			className={cn(
+				chipStyles({
+					className: "will-change-[opacity,transform]",
+					color: isSelected ? "primary" : "gray",
+				}),
+				_selectedTags.length > 1 && styles.chip
+			)}
+			data-selected={isSelected}
+			onClick={handleClick}
+			style={{
+				// An inline radius keeps the corners round while the size animates.
+				borderRadius: 999,
+				...props.style,
+			}}
 		>
-			<motion.button
-				{...rest}
-				aria-pressed={isSelected}
-				className={_selectedTags.length > 1 ? styles.chip : ""}
-				data-selected={isSelected}
-				onClick={handleTagClick}
-				ref={ref}
-				style={{
-					// fix to distorition on animation (border-radius distorts if size animates)
-					// solution is to set style inline
-					borderRadius: 999,
-					...rest.style,
-				}}
-			>
-				<motion.span layout>{tag}</motion.span>
-			</motion.button>
-		</Chip>
+			<motion.span layout>{tag}</motion.span>
+		</motion.button>
 	);
-};
+}

@@ -1,62 +1,63 @@
+import { formatDate } from "@repo/utils";
 import { motion } from "motion/react";
-import type { CSSProperties } from "react";
-import { twMerge } from "tailwind-merge";
 import type { NoteFrontmatter } from "@/lib/notes";
 import { getViewTransitionName } from "@/lib/notes";
-import { noteCardStyles } from "./styles";
 
-export type NoteCardProps = NoteFrontmatter & {
+type NoteCardProps = NoteFrontmatter & {
 	href: string;
 };
 
-export default function NoteCard(props: NoteCardProps) {
-	const { title, description, href } = props;
+// One note per row: title and date on one line, then the description if there
+// is one. Phones give the description the full row width.
+const rowClass =
+	"group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 py-3";
 
+function NoteRow({ title, description, publishedAt }: NoteCardProps) {
 	return (
-		<a className={twMerge(noteCardStyles())} href={href}>
-			<h3 className="font-medium">{title}</h3>
+		<>
+			<span
+				className="text-gray12 decoration-gray-a8 font-medium underline-offset-4 group-hover:underline"
+				style={{ viewTransitionName: getViewTransitionName(title) }}
+			>
+				{title}
+			</span>
+			<time
+				className="text-gray11 text-xs whitespace-nowrap tabular-nums md:text-sm"
+				dateTime={publishedAt.toISOString()}
+			>
+				{formatDate(publishedAt)}
+			</time>
 			{description ? (
-				<p className="text-gray10 dark:text-gray11 text-sm">{description}</p>
+				<span className="text-gray11 col-span-2 text-sm md:col-span-1">
+					{description}
+				</span>
 			) : null}
+		</>
+	);
+}
+
+export default function NoteCard(props: NoteCardProps) {
+	return (
+		<a className={rowClass} href={props.href}>
+			<NoteRow {...props} />
 		</a>
 	);
 }
 
-export type MotionNoteCardProps = NoteCardProps & {
-	selected: boolean;
-	isSelecting: boolean;
-};
-
-// ! temp solution cause i dont want a motion component wrapper div
-// e.g. <motion.div><NoteCard/></motion.div>
-export function MotionNoteCard(props: MotionNoteCardProps) {
-	const { title, description, href, selected, isSelecting, wip } = props;
+// Notes that don't match the selected tags fade back and drop out of focus,
+// clicks and the accessibility tree.
+export function MotionNoteCard(props: NoteCardProps & { dimmed: boolean }) {
+	const { dimmed, href, title } = props;
 
 	return (
 		<motion.a
-			animate={isSelecting ? { opacity: selected ? 1 : 0.3 } : {}}
-			className={twMerge(
-				noteCardStyles({
-					className: "will-change-[opacity,transform]",
-					stripes: wip,
-				})
-			)}
+			animate={{ opacity: dimmed ? 0.3 : 1 }}
+			className={`${rowClass} will-change-[opacity,transform]`}
 			href={href}
+			inert={dimmed}
 			layoutId={title}
 		>
-			<h2
-				className="font-medium"
-				style={
-					{
-						viewTransitionName: getViewTransitionName(title),
-					} as CSSProperties
-				}
-			>
-				{title}
-			</h2>
-			{description ? (
-				<p className="text-gray10 dark:text-gray11 text-sm">{description}</p>
-			) : null}
+			<NoteRow {...props} />
 		</motion.a>
 	);
 }

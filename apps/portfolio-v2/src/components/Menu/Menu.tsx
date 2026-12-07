@@ -1,11 +1,8 @@
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { transitions } from "@repo/utils";
-import { cva } from "cva";
 import type { Variants } from "motion/react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import type { RefObject } from "react";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { twMerge } from "tailwind-merge";
+import { useCallback, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 import { buttonStyles } from "../Button";
@@ -36,7 +33,7 @@ const buttonVariants: Variants = {
 
 export function Menu() {
 	const [open, setOpen] = useState(false);
-	const containerRef = useRef<HTMLElement>(null);
+	const containerRef = useRef<HTMLDivElement>(null);
 	const handleNavigate = useCallback(() => setOpen(false), []);
 	const shouldReduceMotion = useReducedMotion();
 
@@ -50,13 +47,10 @@ export function Menu() {
 					<PopoverPrimitive.Trigger asChild>
 						<motion.button
 							animate={open ? "open" : "closed"}
-							className={twMerge(
-								buttonStyles({
-									className: "z-10 flex items-center gap-3",
-									motionSafe: false,
-									withAnimations: false,
-								})
-							)}
+							className={buttonStyles({
+								className: "z-10 flex h-auto items-center gap-3",
+								withAnimations: false,
+							})}
 							initial="closed"
 							style={{
 								background: "none",
@@ -66,22 +60,20 @@ export function Menu() {
 							variants={buttonVariants}
 						>
 							<MenuIcon />
-							{open ? "Close" : "Menu"}
+							{/* Desktop shows the page links inline, so the menu only adds
+							    contact links and the theme toggle there. */}
+							{open ? (
+								"Close"
+							) : (
+								<>
+									<span className="md:hidden">Menu</span>
+									<span className="hidden md:inline">Contact</span>
+								</>
+							)}
 						</motion.button>
 					</PopoverPrimitive.Trigger>
 					<PopoverPrimitive.Anchor asChild>
-						<div
-							className={twMerge(
-								buttonStyles({
-									className: "absolute inset-0",
-									motionSafe: false,
-									translucent: true,
-									withAnimations: false,
-								})
-							)}
-							id="portal-container"
-							ref={containerRef as RefObject<HTMLDivElement>}
-						/>
+						<div className="absolute -inset-px" ref={containerRef} />
 					</PopoverPrimitive.Anchor>
 				</div>
 
@@ -100,7 +92,7 @@ export function Menu() {
 							>
 								<motion.div
 									animate="open"
-									className={twMerge(contentStyles({ translucent: true }))}
+									className={`${styles.menuContent} border-gray7 bg-gray1 dark:border-gray6 dark:bg-gray-a3 max-h-[80vh] overflow-hidden rounded-lg border p-8 pb-0 shadow-sm dark:backdrop-blur-md dark:backdrop-brightness-75`}
 									exit="closed"
 									initial="closed"
 									style={{
@@ -124,64 +116,32 @@ export function Menu() {
 	);
 }
 
-function getLineMotionProps(direction: -1 | 1) {
-	return {
-		variants: {
-			closed: {
-				rotate: 0,
-				y: 0,
-			},
-			open: {
-				rotate: 45 * direction,
-				y: 4 * direction,
-			},
-		},
-	};
-}
+const lineVariants = (direction: -1 | 1): Variants => ({
+	closed: { rotate: 0, y: 0 },
+	open: { rotate: 45 * direction, y: 4 * direction },
+});
+const topLineVariants = lineVariants(1);
+const bottomLineVariants = lineVariants(-1);
 
 function MenuIcon() {
-	const [topLineMotionProps, bottomLineMotionProps] = useMemo(
-		() => [getLineMotionProps(1), getLineMotionProps(-1)],
-		[]
-	);
-
 	return (
-		<svg className="stroke-gray10 h-[1em] w-[1em]" viewBox="0 0 24 24">
+		<svg
+			className="stroke-gray10 h-[1em] w-[1em] md:hidden"
+			viewBox="0 0 24 24"
+		>
 			<title>Menu Icon</title>
 			<motion.path
 				d="M1 8H23"
 				strokeLinecap="round"
 				strokeWidth="2"
-				{...topLineMotionProps}
+				variants={topLineVariants}
 			/>
 			<motion.path
 				d="M1 16H23"
 				strokeLinecap="round"
 				strokeWidth="2"
-				{...bottomLineMotionProps}
+				variants={bottomLineVariants}
 			/>
 		</svg>
 	);
 }
-
-const contentStyles = cva(
-	[
-		"max-h-[80vh] overflow-hidden p-8 pb-0",
-		"border-gray7 bg-gray1 dark:border-gray6 rounded-lg border shadow-sm",
-		styles.menuContent,
-	],
-	{
-		defaultVariants: {
-			translucent: false,
-		},
-		variants: {
-			translucent: {
-				false: ["dark:bg-gray3"],
-				true: [
-					"dark:bg-gray-a3",
-					"dark:backdrop-blur-md dark:backdrop-brightness-75",
-				],
-			},
-		},
-	}
-);

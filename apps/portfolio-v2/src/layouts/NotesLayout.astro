@@ -16,15 +16,21 @@ const data = Astro.props;
 	ogType="article"
 	title={data.title}
 >
-	<div class="grid place-items-start gap-2">
+	<a
+		class="text-gray11 hover:text-gray12 text-sm transition-colors"
+		href="/notes"
+		>← Notes</a
+	>
+
+	<div class="mt-8 grid place-items-start gap-2">
 		<h1
-			class="text-3xl font-medium text-balance"
+			class="font-family-redaction text-4xl text-balance italic"
 			style={`view-transition-name:${getViewTransitionName(data.title)}`}
 		>
 			{data.title}
 		</h1>
 		{data.description ? (
-			<p class="text-gray-a11 md:max-w-4/5">{data.description}</p>
+			<p class="text-gray11 max-w-md">{data.description}</p>
 		) : null}
 	</div>
 
@@ -33,7 +39,7 @@ const data = Astro.props;
 			<Icon name="tag" slot="icon" />
 
 			<ul class="flex items-center">
-				{[...data.tags].map((tag) => (
+				{data.tags.map((tag) => (
 					<li class="tag">
 						<a
 							class="hover:underline"
@@ -47,7 +53,7 @@ const data = Astro.props;
 		</MetaData>
 
 		<MetaData>
-			<Icon name="clock" slot="icon" />
+			<Icon name="calendar" slot="icon" />
 			<span>{formatDate(data.publishedAt)}</span>
 		</MetaData>
 
