@@ -11,7 +11,8 @@ const html = await Astro.slots.render("default");
 <div class="root surface">
 	<div class="bar">
 		<span>{props["data-language"]}</span>
-		<CopyButton client:idle />
+		{/* Idle without a timeout can wait forever on a busy main thread. */}
+		<CopyButton client:idle={{ timeout: 1000 }} />
 	</div>
 	<pre {...props}><Fragment set:html={html} /></pre>
 	<div class="shine" style="top: -1px; z-index: -1;" />

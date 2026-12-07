@@ -50,7 +50,8 @@ const groupClass = buttonStyles({
 			>
 			<span aria-hidden="true" class="bg-gray-a5 ml-1.5 h-4 w-px"></span>
 		</nav>
-		<Menu client:idle />
+		{/* Idle without a timeout can wait forever on a busy main thread. */}
+		<Menu client:idle={{ timeout: 1000 }} />
 	</div>
 </header>
 
