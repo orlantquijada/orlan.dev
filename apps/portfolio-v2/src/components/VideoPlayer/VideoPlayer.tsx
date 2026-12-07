@@ -383,7 +383,7 @@ function ModalChrome({
 			<div
 				className={cn(
 					styles.chrome,
-					"pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/35"
+					"pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/50"
 				)}
 			/>
 			<TimeReadout
