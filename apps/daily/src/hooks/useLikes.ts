@@ -3,8 +3,9 @@ import { getLikes } from "@/lib/actions";
 import type { Month } from "@/lib/like";
 import { getAllLikedDates } from "@/lib/like";
 
+// null until localStorage is read, so the empty state never flashes.
 export function useLikes(month?: Month) {
-  const [likes, setLikes] = useState<Like[]>([]);
+  const [likes, setLikes] = useState<Like[] | null>(null);
 
   useEffect(() => {
     if (typeof localStorage === "object") {

@@ -1,11 +1,13 @@
 "use client";
 
+import { format } from "date-fns";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Like } from "@/hooks/useLikes";
 import { useLikes } from "@/hooks/useLikes";
 import type { Month } from "@/lib/like";
+import { toDate } from "@/lib/utils";
 import styles from "./Likes.module.css";
 
 export function Likes() {
@@ -13,11 +15,11 @@ export function Likes() {
   const month = pathname.slice(1) as Month;
   const likes = useLikes(month);
 
-  if (!likes.length) {
+  if (!likes) {
     return null;
   }
 
-  const sortedLikes = likes.sort(
+  const sortedLikes = likes.toSorted(
     (current, next) => Number(current.day) - Number(next.day)
   );
 
@@ -32,11 +34,17 @@ export function Likes() {
       >
         <h2 className="text-olive-11 text-xl font-bold md:text-2xl">Liked</h2>
 
-        <ol className="list-none p-0">
-          {sortedLikes.map((like) => (
-            <Card key={`${like.month}/${like.day}`} like={like} />
-          ))}
-        </ol>
+        {sortedLikes.length ? (
+          <ol className="list-none p-0">
+            {sortedLikes.map((like) => (
+              <Card key={`${like.month}/${like.day}`} like={like} />
+            ))}
+          </ol>
+        ) : (
+          <p className="text-olive-11 py-4 text-base italic">
+            Nothing liked in {format(toDate({ day: "1", month }), "LLLL")} yet.
+          </p>
+        )}
       </motion.section>
     </AnimatePresence>
   );
@@ -56,7 +64,7 @@ function Card({ like }: { like: Like }) {
           {like.month.slice(0, 3)} {like.day}
         </span>
         <p
-          className="text-olive-11 block truncate text-base font-bold md:mt-0 md:text-lg"
+          className="text-olive-11 block text-base leading-snug font-bold text-pretty md:mt-0 md:text-lg"
           style={{ gridArea: "title" }}
         >
           {like.title}

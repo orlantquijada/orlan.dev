@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
+import { CalendarIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { motion } from "motion/react";
 import Link from "next/link";
 import type { ComponentProps } from "react";
@@ -79,14 +79,15 @@ export default function Actions({
       <footer
         className={cn(
           styles.footer,
-          "fixed inset-x-0 bottom-4 mx-auto flex flex-col md:bottom-10"
+          // The wide fixed box must not swallow clicks on the day nav beneath it.
+          "pointer-events-none fixed inset-x-0 bottom-4 mx-auto flex flex-col md:bottom-10"
         )}
       >
         <motion.div
           animate={open ? "visible" : "hidden"}
           className={cn(
             styles.actionsContainer,
-            "bg-olive-4 focus-within:bg-olive-4 focus-within:ring-background hover:bg-olive-4 flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg opacity-100 focus-within:opacity-100 focus-within:ring-2 hover:opacity-100 md:bg-transparent md:opacity-75",
+            "bg-olive-4 focus-within:bg-olive-4 focus-within:ring-background hover:bg-olive-4 pointer-events-auto flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg opacity-100 focus-within:opacity-100 focus-within:ring-2 hover:opacity-100 md:bg-transparent md:opacity-75",
             shouldShow ? "opacity-100 md:opacity-75" : "opacity-0"
           )}
           initial={open ? "visible" : "hidden"}
@@ -94,28 +95,42 @@ export default function Actions({
           transition={{ damping: 30, stiffness: 300, type: "spring" }}
           variants={list}
         >
-          <FooterButton className="mt-2 mb-1" onClick={toggleOpen} size="small">
+          <FooterButton
+            aria-expanded={open}
+            aria-label="Actions"
+            className="mt-2 mb-1"
+            onClick={toggleOpen}
+            size="small"
+          >
             <IconMotionWrapper>
               <DotsHorizontalIcon className={footerBtnIconStyles()} />
             </IconMotionWrapper>
           </FooterButton>
 
+          {/* A calendar, not a left arrow: the arrow read as "previous day". */}
           <Link
+            aria-label="Month archive"
             className={footerButtonStyles({ size: "small" })}
             href={`/${month}`}
           >
             <IconMotionWrapper>
-              <ArrowLeftIcon className={footerBtnIconStyles()} />
+              <CalendarIcon className={footerBtnIconStyles()} />
             </IconMotionWrapper>
           </Link>
 
-          <FooterButton onClick={copyLink} size="small">
+          <FooterButton aria-label="Copy link" onClick={copyLink} size="small">
             <IconMotionWrapper>
               <ShareSvg className={footerBtnIconStyles()} />
             </IconMotionWrapper>
           </FooterButton>
 
-          <FooterButton className="mt-1" onClick={toggleLiked} size="small">
+          <FooterButton
+            aria-label="Like"
+            aria-pressed={isLiked}
+            className="mt-1"
+            onClick={toggleLiked}
+            size="small"
+          >
             <IconMotionWrapper
               animate={
                 isLiked
