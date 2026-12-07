@@ -259,10 +259,10 @@ function DayButton({
     <button
       className={cn(
         styles.day,
-        "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-auto md:min-h-28 md:place-items-start md:content-start md:gap-2 md:border md:p-3 md:text-left",
+        "border-t-olive-3 bg-background text-foreground hover:bg-olive-2 focus:outline-olive-7 md:border-olive-3 grid h-16 cursor-pointer place-items-center border-t p-4 text-base leading-none transition-colors duration-75 md:h-25 md:place-items-start md:border lg:h-auto lg:min-h-28 lg:content-start lg:gap-2 lg:p-3 lg:text-left",
         // Today gets the ink disc behind its number.
         isToday &&
-          "before:bg-olive-12 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.25em] md:before:left-[0.05em]",
+          "before:bg-olive-12 relative before:absolute before:size-[2em] before:rounded-full md:before:top-[0.5em] md:before:left-[0.5em] lg:before:top-[0.25em] lg:before:left-[0.05em]",
         isSelected && "underline",
         !isInCurrentMonth && "text-olive-8"
       )}
@@ -274,7 +274,7 @@ function DayButton({
         {format(date, "d")}
       </span>
       {title ? (
-        <span className="text-olive-11 hidden text-sm leading-snug text-pretty md:block">
+        <span className="text-olive-11 hidden text-sm leading-snug text-pretty lg:block">
           {title}
         </span>
       ) : null}
