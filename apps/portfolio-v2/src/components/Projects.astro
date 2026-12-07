@@ -5,7 +5,12 @@ import ImageLightbox from "./ImageLightbox";
 import Video from "./Video.tsx";
 
 // `frame` picks the device the recording sits in, and with it the tile's
-// stage colour and caption voice.
+// accent colour and caption voice.
+//
+// PLACEHOLDER COPY: every `notes` line below is a stand-in for Orlan to
+// rewrite in his own words. Each one only restates what the recording or the
+// code already shows. `y` is how far down the device a note sits (0 to 1); it
+// only applies on wide screens, where the notes move out into the margins.
 const projects = [
 	{
 		caption: "366 Meditations on Wisdom, Perseverance, and The Art of Living",
@@ -14,6 +19,10 @@ const projects = [
 		href: "https://daily.orlan.dev",
 		id: "daily",
 		link: "daily.orlan.dev",
+		notes: [
+			{ text: "a new page every morning", y: 0.08 }, // PLACEHOLDER
+			{ text: "heart the ones worth keeping", y: 0.6 }, // PLACEHOLDER
+		],
 		poster: "/posters/stoic-demo.webp",
 		src: "/stoic-demo2.mp4",
 		title: "Daily Stoic",
@@ -26,6 +35,10 @@ const projects = [
 		href: "https://github.com/orlantquijada/money-manager",
 		id: "money-manager",
 		link: "Source on GitHub",
+		notes: [
+			{ text: "funds for spending, non-negotiables and targets", y: 0.12 }, // PLACEHOLDER
+			{ text: "weekly, monthly, or twice a month", y: 0.58 }, // PLACEHOLDER
+		],
 		poster: "/posters/jamm-add-fund.webp",
 		src: "/jamm-add-fund2.mp4",
 		title: "Money Manager",
@@ -48,7 +61,7 @@ const ratio = (frame: string) => {
 ---
 
 <section class="w-full" data-animate style="--stagger: 7;">
-	<h2 class="font-family-redaction mb-4 text-xl italic">Side Projects</h2>
+	<h2 class="font-family-redaction mb-6 text-xl italic">Side Projects</h2>
 
 	<ImageLightbox images={demos} title="Side project demos" client:visible>
 		<div class="tiles-wrap">
@@ -58,43 +71,54 @@ const ratio = (frame: string) => {
 			>
 				{projects.map((project, index) => (
 					<div class="tile" data-frame={project.frame} id={project.id}>
+						<!-- The stage stays still and catches the hover; the device inside
+						     it is what tilts, so it never slips out from under the pointer. -->
 						<div class="stage group">
-							<div class="frame">
-								<div class="screen">
-									<Video
-										aspect={`${project.width} / ${project.height}`}
-										client:visible
-										poster={project.poster}
-										src={project.src}
-										type="video/mp4"
-									>
-										<Icon name="pause" slot="pausedIcon" />
-										<Icon
-											height={12}
-											name="play"
-											slot="playingIcon"
-											width={10}
-										/>
-									</Video>
+							<div class="device">
+								<div class="frame">
+									<div class="screen">
+										<Video
+											aspect={`${project.width} / ${project.height}`}
+											client:visible
+											poster={project.poster}
+											src={project.src}
+											type="video/mp4"
+										>
+											<Icon name="pause" slot="pausedIcon" />
+											<Icon
+												height={12}
+												name="play"
+												slot="playingIcon"
+												width={10}
+											/>
+										</Video>
+									</div>
 								</div>
+								<!-- Pointer shortcut: a click anywhere on the device opens the
+								     demo. The play/pause button sits above it. Keyboard and
+								     screen-reader users get the labelled button by the title. -->
+								<button
+									aria-hidden="true"
+									class="cover"
+									data-lightbox-index={index}
+									tabindex="-1"
+									type="button"
+								/>
 							</div>
-							<!-- Covers the stage, so a click anywhere opens the demo; the
-							     play/pause button sits above it. Its chip hangs below the
-							     stage, beside the title, clear of the footage. -->
-							<button
-								aria-label={`Open ${project.title} demo`}
-								class="expand"
-								data-lightbox-index={index}
-								type="button"
-							>
-								<span class="chip">
-									<Icon class="size-4" name="expand" />
-								</span>
-							</button>
 						</div>
 
-						<div class="mt-3 pr-11">
-							<h3 class="title">{project.title}</h3>
+						<div class="mt-5">
+							<div class="flex items-center justify-between gap-3">
+								<h3 class="title">{project.title}</h3>
+								<button
+									aria-label={`Open ${project.title} demo`}
+									class="chip"
+									data-lightbox-index={index}
+									type="button"
+								>
+									<Icon class="size-4" name="expand" />
+								</button>
+							</div>
 							{project.caption && (
 								<p class="text-gray11 text-sm">{project.caption}</p>
 							)}
@@ -107,6 +131,27 @@ const ratio = (frame: string) => {
 								{project.link}
 							</a>
 						</div>
+
+						<ul class="notes">
+							{project.notes.map((note) => (
+								<li class="note" style={`--y: ${note.y};`}>
+									<span>{note.text}</span>
+									<svg
+										aria-hidden="true"
+										class="arrow"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.5"
+										viewBox="0 0 48 20"
+									>
+										<path d="M2 13C13 3 28 2 44 9" />
+										<path d="M36 3.5 44.5 9l-9 4.5" />
+									</svg>
+								</li>
+							))}
+						</ul>
 					</div>
 				))}
 			</div>
@@ -120,75 +165,77 @@ const ratio = (frame: string) => {
 	}
 
 	.tiles {
-		--pad: 1rem;
-		--gap: 1.5rem;
+		--gap: 2.5rem;
 		--bezel: 6px;
 		--screen-w: 13rem;
 
 		display: grid;
 		gap: var(--gap);
+		align-items: start;
 	}
 
-	/* Side by side, the page and the phone share one height. Solve that height
-	   from the row width, then size the columns from it. */
-	@media (min-width: 48rem) {
-		.tiles {
-			--h: calc(
-				(
-					100cqw -
-					4 *
-					var(--pad) -
-					var(--gap) -
-					2 *
-					var(--bezel) *
-					(1 - var(--phone-ratio))
-				) /
-				(var(--page-ratio) + var(--phone-ratio))
-			);
-			--screen-w: calc((var(--h) - 2 * var(--bezel)) * var(--phone-ratio));
+	/* Each project writes in its own ink. */
+	[data-frame="page"] {
+		--ink: hsl(28, 72%, 34%);
+	}
 
-			grid-template-columns: calc(var(--h) * var(--page-ratio) + 2 * var(--pad)) 1fr;
-		}
+	[data-frame="phone"] {
+		--ink: hsl(256, 62%, 50%);
+	}
+
+	:global(.dark) [data-frame="page"] {
+		--ink: hsl(38, 78%, 70%);
+	}
+
+	:global(.dark) [data-frame="phone"] {
+		--ink: hsl(256, 99%, 78%);
 	}
 
 	.stage {
+		display: flex;
+		justify-content: center;
+	}
+
+	.device {
 		position: relative;
-		display: grid;
-		place-items: center;
-		padding: var(--pad);
-		border-radius: 16px;
-		/* An inset ring, not a border, so the edge takes no room from the frame. */
-		box-shadow: inset 0 0 0 1px var(--edge, var(--gray-a5));
 	}
 
-	/* Daily Stoic: a sheet on warm paper. */
-	[data-frame="page"] .stage {
-		background: hsl(40, 38%, 90%);
+	.cover {
+		position: absolute;
+		inset: 0;
+		cursor: zoom-in;
 	}
 
-	[data-frame="page"] .frame {
+	/* Daily Stoic: a sheet of warm paper, straight on the page. */
+	[data-frame="page"] .device {
 		width: 100%;
 	}
 
 	[data-frame="page"] .screen {
+		position: relative;
 		overflow: hidden;
-		border-radius: 6px;
+		border-radius: 3px;
 		box-shadow:
-			0 1px 2px rgb(40 25 0 / 0.12),
-			0 10px 24px -12px rgb(40 25 0 / 0.35);
+			0 1px 1px rgb(0 0 0 / 0.1),
+			0 4px 8px rgb(0 0 0 / 0.08),
+			0 18px 36px -10px rgb(0 0 0 / 0.3);
 	}
 
-	/* Money Manager: a phone on a near-black desk, in both themes. */
-	[data-frame="phone"] .stage {
-		--edge: hsl(0, 0%, 100%, 0.1);
-
-		background: hsl(0, 0%, 6%);
+	/* Tints the white recording to paper; the play button stays above it. */
+	[data-frame="page"] .screen::after {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		content: "";
+		background: hsl(42, 60%, 90%);
+		mix-blend-mode: multiply;
 	}
 
-	:global(.dark) [data-frame="page"] .stage {
-		background: hsl(38, 12%, 19%);
+	:global(.dark) [data-frame="page"] .screen::after {
+		background: hsl(40, 45%, 82%);
 	}
 
+	/* Money Manager: a phone, bezel and all. */
 	[data-frame="phone"] .frame {
 		width: calc(var(--screen-w) + 2 * var(--bezel));
 		max-width: 100%;
@@ -197,7 +244,8 @@ const ratio = (frame: string) => {
 		border-radius: calc(var(--screen-w) * 0.12 + var(--bezel));
 		box-shadow:
 			0 0 0 1px hsl(0, 0%, 100%, 0.14),
-			0 8px 16px -10px rgb(0 0 0 / 0.7);
+			0 6px 12px rgb(0 0 0 / 0.2),
+			0 24px 40px -16px rgb(0 0 0 / 0.55);
 	}
 
 	[data-frame="phone"] .screen {
@@ -206,14 +254,14 @@ const ratio = (frame: string) => {
 	}
 
 	.title {
-		font-weight: 500;
+		color: var(--ink);
 	}
 
 	[data-frame="page"] .title {
 		font-family: var(--font-family-redaction);
-		font-size: 1.125rem;
+		font-size: 1.375rem;
 		font-style: italic;
-		font-weight: 400;
+		line-height: 2rem;
 	}
 
 	[data-frame="phone"] :is(.title, .link) {
@@ -224,7 +272,8 @@ const ratio = (frame: string) => {
 
 	[data-frame="phone"] .title {
 		font-size: 0.875rem;
-		line-height: 1.75rem;
+		font-weight: 500;
+		line-height: 2rem;
 	}
 
 	.link {
@@ -239,27 +288,17 @@ const ratio = (frame: string) => {
 
 	.link:hover {
 		color: var(--gray12);
-	}
-
-	[data-frame="phone"] .link:hover {
-		text-decoration-color: var(--accent-violet);
-	}
-
-	.expand {
-		position: absolute;
-		inset: 0;
-		cursor: zoom-in;
+		text-decoration-color: var(--ink);
 	}
 
 	.chip {
-		position: absolute;
-		top: calc(100% + 0.625rem);
-		right: 0;
 		display: grid;
+		flex-shrink: 0;
 		place-items: center;
 		width: 2rem;
 		height: 2rem;
 		color: var(--gray11);
+		cursor: pointer;
 		background: var(--gray-a3);
 		border-radius: 999px;
 		transition:
@@ -267,18 +306,115 @@ const ratio = (frame: string) => {
 			background-color 150ms ease;
 	}
 
-	.expand:hover .chip {
+	.chip:hover {
 		color: var(--gray12);
 		background: var(--gray-a5);
 	}
 
-	/* The whole stage is the button; its chip carries the focus ring. */
-	.expand:focus-visible {
-		outline: none;
+	/* Notes: plain lines under the caption by default. */
+	.notes {
+		margin-top: 0.5rem;
+		font-family: var(--font-family-redaction);
+		font-size: 0.9375rem;
+		font-style: italic;
+		line-height: 1.35;
+		color: var(--ink);
 	}
 
-	.expand:focus-visible .chip {
-		outline: 2px solid var(--gray12);
-		outline-offset: 2px;
+	.arrow {
+		display: none;
+		flex-shrink: 0;
+		width: 3rem;
+	}
+
+	/* Side by side, the page and the phone share one height. Solve that height
+	   from the row width, then size the columns from it. The phone sits a little
+	   lower and both lean, like things left on a desk. */
+	@media (min-width: 48rem) {
+		.tiles {
+			--h: calc(
+				(100cqw - var(--gap) - 2 * var(--bezel) * (1 - var(--phone-ratio))) /
+				(var(--page-ratio) + var(--phone-ratio))
+			);
+			--screen-w: calc((var(--h) - 2 * var(--bezel)) * var(--phone-ratio));
+
+			grid-template-columns: calc(var(--h) * var(--page-ratio)) 1fr;
+		}
+
+		[data-frame="phone"] {
+			margin-top: 2.5rem;
+		}
+
+		[data-frame="page"] .device {
+			rotate: -1.2deg;
+		}
+
+		[data-frame="phone"] .device {
+			rotate: 3deg;
+		}
+	}
+
+	/* On hover the phone tilts upright and the page lifts off the desk. */
+	@media (min-width: 48rem) and (hover: hover) and (
+			prefers-reduced-motion: no-preference
+		) {
+		.device {
+			transition:
+				rotate 450ms cubic-bezier(0.34, 1.4, 0.64, 1),
+				translate 450ms cubic-bezier(0.34, 1.4, 0.64, 1);
+		}
+
+		[data-frame="page"] .stage:is(:hover, :focus-within) .device {
+			rotate: -0.2deg;
+			translate: 0 -6px;
+		}
+
+		[data-frame="phone"] .stage:is(:hover, :focus-within) .device {
+			rotate: 0deg;
+			translate: 0 -8px;
+		}
+	}
+
+	/* With room in the margins, the notes move out beside the device they
+	   describe and point at it. */
+	@media (min-width: 72rem) {
+		.tile {
+			position: relative;
+		}
+
+		.notes {
+			margin-top: 0;
+		}
+
+		.note {
+			position: absolute;
+			top: calc(var(--h) * var(--y));
+			display: flex;
+			gap: 0.375rem;
+			align-items: center;
+			width: 12rem;
+		}
+
+		.arrow {
+			display: block;
+		}
+
+		[data-frame="page"] .note {
+			right: calc(100% + 0.5rem);
+			justify-content: flex-end;
+			text-align: right;
+			rotate: -2deg;
+		}
+
+		[data-frame="phone"] .note {
+			left: calc(100% + 0.5rem);
+			flex-direction: row-reverse;
+			justify-content: flex-end;
+			rotate: 2deg;
+		}
+
+		[data-frame="phone"] .arrow {
+			scale: -1 1;
+		}
 	}
 </style>
