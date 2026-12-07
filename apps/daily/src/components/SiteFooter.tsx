@@ -10,7 +10,8 @@ const [before, after] = copy.footer.split("alive");
 export default function SiteFooter() {
   return (
     <footer className={cn(columnStyles, "pt-8 pb-16")}>
-      <p className="border-rule font-display text-muted max-w-[24ch] border-t pt-6 text-2xl leading-tight font-medium text-balance">
+      {/* Pages with a numeral rail ([data-rail]) indent it to their content column. */}
+      <p className="border-rule font-display text-muted max-w-[24ch] border-t pt-6 text-2xl leading-tight font-medium text-balance lg:[body:has([data-rail])_&]:ml-76">
         {before}
         {after === undefined ? null : (
           <>

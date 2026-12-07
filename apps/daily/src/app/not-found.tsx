@@ -9,8 +9,9 @@ export default function NotFound() {
     <main
       className={cn(
         columnStyles,
-        "grid min-h-[70vh] content-start gap-y-10 pt-[clamp(1.5rem,6vw,4.5rem)] pb-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-16"
+        "grid content-start gap-y-10 pt-[clamp(1.5rem,6vw,4.5rem)] pb-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-16"
       )}
+      data-rail
     >
       <div>
         <p
