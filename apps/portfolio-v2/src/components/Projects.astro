@@ -6,12 +6,10 @@ import Video from "./Video.tsx";
 
 // `frame` picks the device the recording sits in.
 //
-// PLACEHOLDER COPY: every `notes` line below is a stand-in for Orlan to
-// rewrite in his own words. Each one only restates what the recording shows.
-// Keep them to two to four words. A note is a handwritten line in the margin
-// with a bracket beside the device; `from` and `to` say which part of the
-// device's height the bracket spans (0 is the top, 1 the bottom). They show
-// on wide screens only.
+// A note is a handwritten line in the margin with a bracket beside the device.
+// Keep it to a few words. `from` and `to` say which part of the device's
+// height the bracket spans (0 is the top, 1 the bottom). Notes show on wide
+// screens only.
 const projects = [
 	{
 		caption: "366 Meditations on Wisdom, Perseverance, and The Art of Living",
@@ -21,8 +19,8 @@ const projects = [
 		id: "daily",
 		link: "daily.orlan.dev",
 		notes: [
-			{ from: 0.08, text: "new every morning", to: 0.3 }, // PLACEHOLDER
-			{ from: 0.6, text: "worth keeping", to: 0.94 }, // PLACEHOLDER
+			{ from: 0.08, text: "new every morning", to: 0.3 },
+			{ from: 0.6, text: "heart it, find it later", to: 0.94 },
 		],
 		poster: "/posters/stoic-demo.webp",
 		src: "/stoic-demo2.mp4",
@@ -36,9 +34,7 @@ const projects = [
 		href: "https://github.com/orlantquijada/money-manager",
 		id: "money-manager",
 		link: "Source on GitHub",
-		notes: [
-			{ from: 0.3, text: "three kinds of funds", to: 0.68 }, // PLACEHOLDER
-		],
+		notes: [{ from: 0.3, text: "envelope budgeting, by hand", to: 0.68 }],
 		poster: "/posters/jamm-add-fund.webp",
 		src: "/jamm-add-fund2.mp4",
 		title: "Money Manager",
