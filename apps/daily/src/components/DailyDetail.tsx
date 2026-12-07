@@ -48,7 +48,9 @@ export default async function DailyDetail({
           <HiddenHeader dateFormat={dateFormat} frontmatter={frontmatter} />
 
           <main
-            className="mx-auto flex max-w-(--content-max-width) flex-col items-center px-(--content-px) pt-(--header-height) pb-[calc(2.5rem+var(--icon-button-size))]"
+            // On desktop the column fills the screen so the day nav sits at the bottom,
+            // level with the floating actions (bottom-10), even on short entries.
+            className="mx-auto flex max-w-(--content-max-width) flex-col items-center px-(--content-px) pt-(--header-height) pb-[calc(2.5rem+var(--icon-button-size))] lg:min-h-dvh lg:pb-10"
             id={CONTENT_ID}
           >
             <div className="mb-8 flex flex-col items-center self-center">
@@ -80,7 +82,7 @@ export default async function DailyDetail({
               {frontmatter.section}
             </address>
 
-            <article className={`${styles.body} mt-10 w-full`}>
+            <article className={`${styles.body} mt-10 w-full lg:mb-16`}>
               <Body components={bodyComponents} />
             </article>
 
@@ -106,7 +108,7 @@ function EntryFooter({
   return (
     <nav
       aria-label="More entries"
-      className="border-olive-6 mt-16 flex w-full flex-col gap-6 border-t pt-6"
+      className="border-olive-6 mt-16 flex w-full flex-col gap-6 border-t pt-6 lg:mt-auto"
     >
       <DayKeys
         next={`/${next.month}/${next.day}`}
