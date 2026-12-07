@@ -178,7 +178,14 @@ export function useVideoControls() {
 		video.play()?.catch(noop);
 	}, []);
 
-	const pause = useCallback(() => videoRef.current?.pause(), []);
+	// Returns whether it was playing, read from the element itself: React
+	// state can lag a just-dispatched pause.
+	const pause = useCallback(() => {
+		const video = videoRef.current;
+		const wasPlaying = Boolean(video && !video.paused && !video.ended);
+		video?.pause();
+		return wasPlaying;
+	}, []);
 
 	const toggle = useCallback(() => {
 		const video = videoRef.current;
@@ -351,7 +358,8 @@ export function fadeOutAndPause(video: HTMLVideoElement | null | undefined) {
 	const from = video.volume;
 	const start = performance.now();
 	const step = (now: number) => {
-		const progress = Math.min(1, (now - start) / 150);
+		// A frame's timestamp can predate `start`; a volume above 1 would throw.
+		const progress = Math.min(1, Math.max(0, (now - start) / 150));
 		video.volume = from * (1 - progress);
 		if (progress < 1) {
 			requestAnimationFrame(step);

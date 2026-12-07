@@ -28,8 +28,7 @@ export default function Scrubber({ buffered, controls, time }: Props) {
 			return;
 		}
 		event.currentTarget.setPointerCapture(event.pointerId);
-		resumeRef.current = state === "playing";
-		controls.pause();
+		resumeRef.current = controls.pause();
 		setDragging(true);
 		setHover(fractionAt(event));
 		seek(fractionAt(event) * duration);
