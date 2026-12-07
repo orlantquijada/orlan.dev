@@ -20,5 +20,11 @@ describe("month accents", () => {
       expect(contrast(light, paper.light)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(dark, paper.dark)).toBeGreaterThanOrEqual(4.5);
     });
+
+    // Accent fills (today cell and disc, active month pill) set text-paper on bg-accent.
+    it(`${month} fills keep paper text at 4.5:1 in both schemes`, () => {
+      expect(contrast(paper.light, light)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(paper.dark, dark)).toBeGreaterThanOrEqual(4.5);
+    });
   }
 });
