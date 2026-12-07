@@ -65,7 +65,7 @@ function Card({ like }: { like: Like }) {
           {like.month.slice(0, 3)} {like.day.padStart(2, "0")}
         </span>
         <p
-          className="font-display truncate text-lg font-semibold md:text-xl"
+          className="font-display text-lg leading-snug font-semibold text-pretty md:text-xl"
           style={{ gridArea: "title" }}
         >
           {like.title}
