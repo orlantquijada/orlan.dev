@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import DailyCalendar from "@/components/DailyCalendar";
 import DaysLeft from "@/components/DaysLeft";
 import { Likes } from "@/components/Likes";
@@ -58,15 +58,17 @@ export default async function MonthPage({ params }: Props) {
   }
 
   return (
-    <main
-      className={`${styles.main} mx-auto flex min-h-screen max-w-(--calendar-max-width) flex-col items-center gap-6 px-(--content-padding-x) pt-(--content-padding-y)`}
-    >
-      <Suspense>
-        <DailyCalendar titles={await getTitles()} />
-      </Suspense>
-      <Likes />
-      <DaysLeft />
-    </main>
+    <ViewTransition>
+      <main
+        className={`${styles.main} mx-auto flex min-h-screen max-w-(--calendar-max-width) flex-col items-center gap-6 px-(--content-padding-x) pt-(--content-padding-y)`}
+      >
+        <Suspense>
+          <DailyCalendar titles={await getTitles()} />
+        </Suspense>
+        <Likes />
+        <DaysLeft />
+      </main>
+    </ViewTransition>
   );
 }
 

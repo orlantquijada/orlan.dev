@@ -2,9 +2,11 @@ import { format } from "date-fns";
 import Link from "next/link";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
+import { ViewTransition } from "react";
 import ReactDOM from "react-dom";
 import Actions from "@/components/Actions";
 import DayKeys from "@/components/DayKeys";
+import FirstLoadFade from "@/components/FirstLoadFade";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
 import { CONTENT_ID } from "@/hooks/useShowActions";
@@ -40,59 +42,60 @@ export default async function DailyDetail({
   ReactDOM.preload("/heart.webp", { as: "image", type: "image/webp" });
 
   return (
-    <LikedContentProvider daily={{ day, month }}>
-      <LikeWrapper>
-        <div
-          className={`${styles.container} min-h-screen animate-[fade-in_1s_both]`}
-        >
-          <HiddenHeader dateFormat={dateFormat} frontmatter={frontmatter} />
+    // Outermost, so day-to-day navigations count as an exit and an enter.
+    <ViewTransition>
+      <LikedContentProvider daily={{ day, month }}>
+        <LikeWrapper>
+          <FirstLoadFade className={`${styles.container} min-h-screen`}>
+            <HiddenHeader dateFormat={dateFormat} frontmatter={frontmatter} />
 
-          <main
-            // On desktop the column fills the screen so the day nav sits at the bottom,
-            // level with the floating actions (bottom-10), even on short entries.
-            className="mx-auto flex max-w-(--content-max-width) flex-col items-center px-(--content-px) pt-(--header-height) pb-[calc(2.5rem+var(--icon-button-size))] lg:min-h-dvh lg:pb-10"
-            id={CONTENT_ID}
-          >
-            <div className="mb-8 flex flex-col items-center self-center">
-              <span className="text-base">{dateFormat}</span>
-              <MDXRemote
-                components={
-                  {
-                    p: (props) => (
-                      <h1
-                        {...props}
-                        className="text-center text-2xl font-bold"
-                      />
-                    ),
-                  } satisfies MDXComponents
-                }
-                source={frontmatter.title}
-              />
-            </div>
+            <main
+              // On desktop the column fills the screen so the day nav sits at the bottom,
+              // level with the floating actions (bottom-10), even on short entries.
+              className="mx-auto flex max-w-(--content-max-width) flex-col items-center px-(--content-px) pt-(--header-height) pb-[calc(2.5rem+var(--icon-button-size))] lg:min-h-dvh lg:pb-10"
+              id={CONTENT_ID}
+            >
+              <div className="mb-8 flex flex-col items-center self-center">
+                <span className="text-base">{dateFormat}</span>
+                <MDXRemote
+                  components={
+                    {
+                      p: (props) => (
+                        <h1
+                          {...props}
+                          className="text-center text-2xl font-bold"
+                        />
+                      ),
+                    } satisfies MDXComponents
+                  }
+                  source={frontmatter.title}
+                />
+              </div>
 
-            <q className={styles.quote}>
-              <MDXRemote
-                components={quoteComponents}
-                source={frontmatter.quote}
-              />
-            </q>
+              <q className={styles.quote}>
+                <MDXRemote
+                  components={quoteComponents}
+                  source={frontmatter.quote}
+                />
+              </q>
 
-            <address className="mt-2 self-end text-base not-italic">
-              — {frontmatter.author}, <em>{frontmatter.book}</em>,{" "}
-              {frontmatter.section}
-            </address>
+              <address className="mt-2 self-end text-base not-italic">
+                — {frontmatter.author}, <em>{frontmatter.book}</em>,{" "}
+                {frontmatter.section}
+              </address>
 
-            <article className={`${styles.body} mt-10 w-full lg:mb-16`}>
-              <Body components={bodyComponents} />
-            </article>
+              <article className={`${styles.body} mt-10 w-full lg:mb-16`}>
+                <Body components={bodyComponents} />
+              </article>
 
-            <EntryFooter month={month} next={next} prev={prev} />
-          </main>
+              <EntryFooter month={month} next={next} prev={prev} />
+            </main>
 
-          <Actions day={day} month={month} />
-        </div>
-      </LikeWrapper>
-    </LikedContentProvider>
+            <Actions day={day} month={month} />
+          </FirstLoadFade>
+        </LikeWrapper>
+      </LikedContentProvider>
+    </ViewTransition>
   );
 }
 

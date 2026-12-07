@@ -7,7 +7,7 @@ import { motion, useMotionValue, useTransform } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Dispatch, DragEvent, SetStateAction } from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useState, ViewTransition } from "react";
 import {
   Root as CalendarRoot,
   useCalendarContext,
@@ -117,7 +117,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
         >
           {Months.map((slug, i) => {
             const isActive = slug === month;
-            return (
+            const pill = (
               <Link
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
@@ -131,6 +131,15 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
               >
                 {format(new Date(2024, i, 1), "MMM")}
               </Link>
+            );
+            // One shared name, so the filled pill slides to the new month
+            // while the rest of the page crossfades.
+            return isActive ? (
+              <ViewTransition key={slug} name="month-pill">
+                {pill}
+              </ViewTransition>
+            ) : (
+              pill
             );
           })}
         </nav>
