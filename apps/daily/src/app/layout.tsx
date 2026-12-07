@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist_Mono } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
-import SiteHeader from "@/components/SiteHeader";
+import SiteHeader, { AccentFrame } from "@/components/SiteHeader";
 import { paper } from "@/lib/accents";
 import { BASE_URL } from "@/lib/constants";
+import { getDailyDateToday } from "@/lib/utils";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -43,9 +44,12 @@ export default function RootLayout({
       <body
         className={`${fraunces.variable} ${geistMono.variable} antialiased`}
       >
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        {/* Pages without a month (/, 404) take today's month. */}
+        <AccentFrame fallback={getDailyDateToday().month}>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </AccentFrame>
       </body>
     </html>
   );

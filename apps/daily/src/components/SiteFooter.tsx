@@ -1,12 +1,23 @@
-// Centered, so it sits in whichever column the page uses.
+import { copy } from "@/lib/copy";
+import { cn } from "@/lib/utils";
+
+// Header, pages and footer share one column, aligned with the entry's poster grid.
+export const columnStyles = "mx-auto w-full max-w-[72rem] px-4 lg:px-10";
+
+// "alive" gets the accent; if the line changes, it renders plain.
+const [before, after] = copy.footer.split("alive");
+
 export default function SiteFooter() {
   return (
-    <footer className="text-muted flex flex-col items-center gap-1 px-4 pb-16 text-center">
-      <span aria-hidden className="text-accent text-2xl">
-        ❧
-      </span>
-      <p className="text-lg tracking-[0.1em] [font-variant-caps:all-small-caps]">
-        Daily Stoic · 366 meditations
+    <footer className={cn(columnStyles, "pt-8 pb-16")}>
+      <p className="border-rule font-display text-muted max-w-[24ch] border-t pt-6 text-2xl leading-tight font-medium text-balance">
+        {before}
+        {after === undefined ? null : (
+          <>
+            <em className="wonky text-accent">alive</em>
+            {after}
+          </>
+        )}
       </p>
     </footer>
   );
