@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 const DEDUPED_URL = /\/notes\?tags=css$/u;
 const CSS_SELECTED_URL = /tags=css/u;
+const TWO_SELECTED_URL = /tags=js%2Ctypescript$/u;
 const MULTI_SELECTED_URL = /tags=js%2Csnippets%2Ctypescript$/u;
 const WORK_URL = /\/work/u;
 const NOTES_URL = /\/notes$/u;
-const AUTO_FILL_TITLE = /auto-fill vs auto-fit/u;
 
 test("draft notes have no public route while published notes remain reachable", async ({
 	page,
@@ -109,63 +109,79 @@ test("the notes view toggle persists across reloads without a flash", async ({
 	await expect(page.locator("html")).toHaveAttribute("data-notes-view", "list");
 });
 
-test("tag filters still work in the grid view", async ({ page }) => {
-	await page.addInitScript(() => localStorage.setItem("notes-view", "grid"));
-	await page.goto("/notes");
-	await expect(page.locator("html")).toHaveAttribute("data-notes-view", "grid");
-	await page
-		.locator('[data-tags-ready="true"]')
-		.getByRole("button", { exact: true, name: "css" })
-		.click();
-	await expect(page).toHaveURL(CSS_SELECTED_URL);
-	// Only matching notes stay in the masonry.
-	await expect(page.locator("main a[href^='/notes/']").first()).toHaveText(
-		AUTO_FILL_TITLE
-	);
-	await expect(page.locator("main a[href='/notes/choice']")).toHaveCount(0);
-});
+for (const view of ["list", "grid"]) {
+	for (const width of [1440, 390]) {
+		test(`selected tags dim non-matching notes in the ${view} view at ${width}px`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ height: 900, width });
+			await page.addInitScript(
+				(v) => localStorage.setItem("notes-view", v),
+				view
+			);
+			await page.goto("/notes");
+			await expect(page.locator("html")).toHaveAttribute(
+				"data-notes-view",
+				view
+			);
+			const notes = page.locator("main a[href^='/notes/']");
+			const total = await notes.count();
+			const tags = page.locator('[data-tags-ready="true"]');
+			await tags.getByRole("button", { exact: true, name: "js" }).click();
+			await tags.getByRole("button", { exact: true, name: "snippets" }).click();
+			await tags
+				.getByRole("button", { exact: true, name: "typescript" })
+				.click();
+			await expect(page).toHaveURL(MULTI_SELECTED_URL);
 
-for (const width of [1440, 390]) {
-	test(`three selected tags render as separate pills at ${width}px`, async ({
-		page,
-	}) => {
-		await page.setViewportSize({ height: 900, width });
-		await page.goto("/notes");
-		const tags = page.locator('[data-tags-ready="true"]');
-		await tags.getByRole("button", { exact: true, name: "js" }).click();
-		await tags.getByRole("button", { exact: true, name: "snippets" }).click();
-		await tags.getByRole("button", { exact: true, name: "typescript" }).click();
-		await expect(page).toHaveURL(MULTI_SELECTED_URL);
-		// Only notes with every selected tag remain.
-		await expect(page.locator("main a[href^='/notes/']")).toHaveCount(3);
+			// Every note stays rendered and in place; non-matching ones fade back.
+			await expect(notes).toHaveCount(total);
+			const match = page.locator("main a[href='/notes/choice']");
+			const dimmed = page.locator("main a[href='/notes/css-reset']");
+			await expect(match).toHaveCSS("opacity", "1");
+			await expect(match).not.toHaveAttribute("inert");
+			await expect(dimmed).toHaveCSS("opacity", "0.3");
+			await expect(dimmed).toHaveAttribute("inert", "");
+			await dimmed.focus();
+			await expect(dimmed).not.toBeFocused();
+			await expect(page.locator("main a[inert]")).toHaveCount(total - 3);
 
-		const pills = tags.getByRole("button", { pressed: true });
-		await expect(pills).toHaveCount(3);
-		// Wait for the layout glide to settle, then check that no pill overlaps or
-		// covers the next one.
-		await expect
-			.poll(() =>
-				pills.evaluateAll((buttons) => {
-					const boxes = buttons.map((b) => b.getBoundingClientRect());
-					const apart = boxes.every((box, i) => {
-						const next = boxes[i + 1];
-						return !next || box.right <= next.left || box.bottom <= next.top;
-					});
-					const uncovered = buttons.every((button, i) => {
-						const box = boxes[i] as DOMRect;
-						const y = box.top + box.height / 2;
-						return [box.left + 2, box.right - 2].every((x) =>
-							button.contains(document.elementFromPoint(x, y))
-						);
-					});
-					return apart && uncovered;
-				})
-			)
-			.toBe(true);
-		await Promise.all(
-			(await pills.all()).map((pill) =>
-				expect(pill).toBeInViewport({ ratio: 1 })
-			)
-		);
-	});
+			// Selected tags overlap, each tucked under the one before it.
+			const pills = tags.getByRole("button", { pressed: true });
+			await expect(pills).toHaveCount(3);
+			await expect
+				.poll(() =>
+					pills.evaluateAll((buttons) =>
+						buttons.every((button, i) => {
+							const next = buttons[i + 1];
+							return (
+								!next ||
+								next.getBoundingClientRect().left <
+									button.getBoundingClientRect().right
+							);
+						})
+					)
+				)
+				.toBe(true);
+
+			await tags.getByRole("button", { name: "Clear selected tags" }).click();
+			await expect(page).toHaveURL(NOTES_URL);
+			await expect(dimmed).toHaveCSS("opacity", "1");
+			await expect(page.locator("main a[inert]")).toHaveCount(0);
+		});
+	}
 }
+
+test("tag selection round-trips through ?tags=", async ({ page }) => {
+	await page.goto("/notes?tags=js,snippets,typescript");
+	const tags = page.locator('[data-tags-ready="true"]');
+	await expect(tags.getByRole("button", { pressed: true })).toHaveCount(3);
+	await expect(page.locator("main a[href='/notes/css-reset']")).toHaveCSS(
+		"opacity",
+		"0.3"
+	);
+	await tags.getByRole("button", { exact: true, name: "snippets" }).click();
+	await expect(page).toHaveURL(TWO_SELECTED_URL);
+	await page.reload();
+	await expect(tags.getByRole("button", { pressed: true })).toHaveCount(2);
+});

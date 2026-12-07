@@ -27,7 +27,10 @@ export default function NotesWrapper({ notes, tags, tagsGraph }: Props) {
 	return (
 		<MotionConfig
 			reducedMotion={shouldReduceMotion ? "always" : "never"}
-			transition={animationsEnabled ? transitions.snappy : INSTANT}
+			// Reduced motion only stops transforms; INSTANT also stops the fades.
+			transition={
+				animationsEnabled && !shouldReduceMotion ? transitions.snappy : INSTANT
+			}
 		>
 			{/* Remount once after hydration: Motion doesn't run layout animations
 			    for elements it hydrated from server HTML, so the first chip clicks

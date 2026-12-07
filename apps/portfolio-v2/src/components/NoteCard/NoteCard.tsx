@@ -44,20 +44,17 @@ export default function NoteCard(props: NoteCardProps) {
 	);
 }
 
-type MotionNoteCardProps = NoteCardProps & {
-	selected: boolean;
-	isSelecting: boolean;
-};
-
-export function MotionNoteCard(props: MotionNoteCardProps) {
-	const { href, selected, isSelecting, title } = props;
+// Notes that don't match the selected tags fade back and drop out of focus,
+// clicks and the accessibility tree.
+export function MotionNoteCard(props: NoteCardProps & { dimmed: boolean }) {
+	const { dimmed, href } = props;
 
 	return (
 		<motion.a
-			animate={isSelecting ? { opacity: selected ? 1 : 0.3 } : {}}
-			className={`${rowClass} will-change-[opacity,transform]`}
+			animate={{ opacity: dimmed ? 0.3 : 1 }}
+			className={rowClass}
 			href={href}
-			layoutId={title}
+			inert={dimmed}
 		>
 			<NoteRow {...props} />
 		</motion.a>
