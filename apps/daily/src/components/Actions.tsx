@@ -79,14 +79,15 @@ export default function Actions({
       <footer
         className={cn(
           styles.footer,
-          "fixed inset-x-0 bottom-4 mx-auto flex flex-col md:bottom-10"
+          // The wide fixed box must not swallow clicks on the day nav beneath it.
+          "pointer-events-none fixed inset-x-0 bottom-4 mx-auto flex flex-col md:bottom-10"
         )}
       >
         <motion.div
           animate={open ? "visible" : "hidden"}
           className={cn(
             styles.actionsContainer,
-            "bg-olive-4 focus-within:bg-olive-4 focus-within:ring-background hover:bg-olive-4 flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg opacity-100 focus-within:opacity-100 focus-within:ring-2 hover:opacity-100 md:bg-transparent md:opacity-75",
+            "bg-olive-4 focus-within:bg-olive-4 focus-within:ring-background hover:bg-olive-4 pointer-events-auto flex w-(--icon-button-size) flex-col-reverse items-center justify-start overflow-hidden rounded-lg opacity-100 focus-within:opacity-100 focus-within:ring-2 hover:opacity-100 md:bg-transparent md:opacity-75",
             shouldShow ? "opacity-100 md:opacity-75" : "opacity-0"
           )}
           initial={open ? "visible" : "hidden"}
