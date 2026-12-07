@@ -1,6 +1,11 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
+// Layout only: reduced motion keeps every video on the page paused (no
+// decoding next to other workers' tests) and skips the open animation, so
+// boxes are final as soon as the player shows. Paused controls stay visible.
+test.use({ reducedMotion: "reduce" });
+
 type Box = {
 	height: number;
 	name: string;
@@ -22,17 +27,6 @@ async function openMoneyManager(page: Page) {
 	const dialog = page.getByRole("dialog", { name: "Side project demos" });
 	const video = dialog.getByLabel("Money Manager demo");
 	await expect(video).toBeVisible();
-	// Measure after the open animation (the media scales in from 0.97).
-	await page.evaluate(() =>
-		Promise.all(
-			document
-				.getAnimations()
-				.filter(
-					(a) => a.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY
-				)
-				.map((a) => a.finished)
-		)
-	);
 	return { dialog, player: video.locator("..") };
 }
 

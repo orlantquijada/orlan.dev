@@ -36,8 +36,10 @@ const currentTime = (video: Locator) =>
 const isPaused = (video: Locator) =>
 	video.evaluate((v: HTMLVideoElement) => v.paused);
 
+// From the keyboard: an idle-hidden bar ignores the pointer until it moves,
+// and a slow runner can hide it between Playwright's hover and click.
 async function pause(dialog: Locator, video: Locator) {
-	await dialog.getByRole("button", { name: "Pause video" }).click();
+	await dialog.getByRole("button", { name: "Pause video" }).press("Enter");
 	await expect.poll(() => isPaused(video)).toBe(true);
 }
 
@@ -149,8 +151,10 @@ test("controls hide while playing idle and come back on movement", async ({
 	await page.mouse.move(box.x + box.width / 2 + 20, box.y + box.height / 2);
 	await expect(bar).toHaveCSS("opacity", "1");
 
-	// Paused controls never hide.
-	await dialog.getByRole("button", { name: "Pause video" }).click();
+	// Paused controls never hide. (Paused on the element, so no focus or
+	// pointer activity keeps them up instead.)
+	await video.evaluate((v: HTMLVideoElement) => v.pause());
+	await expect.poll(() => isPaused(video)).toBe(true);
 	await page.waitForTimeout(3000);
 	await expect(bar).toHaveCSS("opacity", "1");
 });
