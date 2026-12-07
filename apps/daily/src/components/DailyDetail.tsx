@@ -11,7 +11,6 @@ import Actions from "@/components/Actions";
 import DayNav from "@/components/DayNav";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
-import { accentStyle } from "@/lib/accents";
 import { getDaily, getValidDates } from "@/lib/content";
 import { copy } from "@/lib/copy";
 import type { Daily, DailyDate } from "@/lib/like";
@@ -70,7 +69,7 @@ export default async function DailyDetail({
   return (
     <LikedContentProvider daily={{ day, month }}>
       <LikeWrapper>
-        <div className="min-h-screen" style={accentStyle(month)}>
+        <div className="min-h-screen">
           <HiddenHeader
             dateFormat={format(dayDate, "MMM d")}
             frontmatter={frontmatter}
