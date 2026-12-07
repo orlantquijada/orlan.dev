@@ -94,9 +94,10 @@ test("the notes view toggle persists across reloads without a flash", async ({
 	await expect(grid).toHaveAttribute("aria-pressed", "true");
 
 	await page.reload();
-	expect(await page.evaluate(() => (window as FirstFrame).firstFrameView)).toBe(
-		"grid"
-	);
+	// The first frame may land after reload() resolves, so poll for it.
+	await expect
+		.poll(() => page.evaluate(() => (window as FirstFrame).firstFrameView))
+		.toBe("grid");
 	await expect(grid).toHaveAttribute("aria-pressed", "true");
 	await expect(page.locator("main a[href='/notes/choice']")).toHaveCSS(
 		"break-inside",
