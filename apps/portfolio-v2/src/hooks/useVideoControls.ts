@@ -16,18 +16,12 @@ type Snapshot = {
 };
 
 type FullscreenDocument = Document & {
-	mozCancelFullScreen?: () => void;
-	mozFullScreenElement?: Element | null;
-	msExitFullscreen?: () => void;
-	msFullscreenElement?: Element | null;
 	webkitExitFullscreen?: () => void;
 	webkitFullscreenElement?: Element | null;
 	webkitFullscreenEnabled?: boolean;
 };
 
 type FullscreenTarget = HTMLElement & {
-	mozRequestFullScreen?: () => void;
-	msRequestFullscreen?: () => void;
 	webkitRequestFullscreen?: () => void;
 };
 
@@ -56,12 +50,7 @@ const VIDEO_EVENTS = [
 	"webkitbeginfullscreen",
 	"webkitendfullscreen",
 ];
-const FULLSCREEN_EVENTS = [
-	"fullscreenchange",
-	"webkitfullscreenchange",
-	"mozfullscreenchange",
-	"MSFullscreenChange",
-];
+const FULLSCREEN_EVENTS = ["fullscreenchange", "webkitfullscreenchange"];
 
 const initial: Snapshot = {
 	duration: 0,
@@ -81,13 +70,7 @@ const clamp = (value: number, min: number, max: number) =>
 
 function fullscreenElement() {
 	const doc = document as FullscreenDocument;
-	return (
-		doc.fullscreenElement ??
-		doc.webkitFullscreenElement ??
-		doc.mozFullScreenElement ??
-		doc.msFullscreenElement ??
-		null
-	);
+	return doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
 }
 
 function canFullscreenElements() {
@@ -219,11 +202,17 @@ export function useVideoControls() {
 		[seek]
 	);
 
-	const setVolume = useCallback((volume: number) => {
+	// Lowering the volume never unmutes; raising it does.
+	const changeVolume = useCallback((delta: number) => {
 		const video = videoRef.current;
-		if (video) {
-			video.volume = clamp(volume, 0, 1);
-			video.muted = video.volume === 0;
+		if (!video) {
+			return;
+		}
+		video.volume = clamp(video.volume + delta, 0, 1);
+		if (video.volume === 0) {
+			video.muted = true;
+		} else if (delta > 0) {
+			video.muted = false;
 		}
 	}, []);
 
@@ -255,24 +244,21 @@ export function useVideoControls() {
 		const video = videoRef.current as IOSVideo | null;
 		const doc = document as FullscreenDocument;
 		if (fullscreenElement()) {
-			const exit =
-				doc.exitFullscreen ??
-				doc.webkitExitFullscreen ??
-				doc.mozCancelFullScreen ??
-				doc.msExitFullscreen;
+			const exit = doc.exitFullscreen ?? doc.webkitExitFullscreen;
 			Promise.resolve(exit?.call(doc)).catch(noop);
 			return;
 		}
 		const target = container as FullscreenTarget | null;
 		if (target && canFullscreenElements()) {
 			const request =
-				target.requestFullscreen ??
-				target.webkitRequestFullscreen ??
-				target.mozRequestFullScreen ??
-				target.msRequestFullscreen;
+				target.requestFullscreen ?? target.webkitRequestFullscreen;
 			Promise.resolve(request?.call(target)).catch(noop);
 		} else {
-			video?.webkitEnterFullscreen?.();
+			try {
+				video?.webkitEnterFullscreen?.();
+			} catch {
+				// iOS throws until metadata has loaded.
+			}
 		}
 	}, []);
 
@@ -282,7 +268,7 @@ export function useVideoControls() {
 		play,
 		seek,
 		seekBy,
-		setVolume,
+		changeVolume,
 		toggle,
 		toggleFullscreen,
 		toggleMute,

@@ -97,8 +97,7 @@ function LightboxVideo({ video }: { video: VideoItem }) {
 			// Left/Right step through the gallery; the scrubber still seeks.
 			arrowKeysSeek={false}
 			autoPlay={!shouldReduceMotion}
-			// Above the side nav buttons, which overlap narrow screens' edges.
-			className="z-20 max-w-[90vw] rounded-xl md:max-w-[85vw]"
+			className="max-w-[90vw] rounded-xl md:max-w-[85vw]"
 			label={video.alt}
 			loop
 			muted
@@ -225,7 +224,11 @@ export default function ImageLightbox({
 							{title}
 						</DialogPrimitive.Title>
 						{item && (
-							<div className={styles.media} key={view.index}>
+							<div
+								// Above the side nav buttons, which overlap narrow screens' edges.
+								className={cn(styles.media, "relative z-20")}
+								key={view.index}
+							>
 								{"poster" in item ? (
 									<LightboxVideo video={item} />
 								) : (

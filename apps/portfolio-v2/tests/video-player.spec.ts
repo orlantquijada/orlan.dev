@@ -5,12 +5,13 @@ const playButtonName = /^(?:Play|Pause) video$/u;
 const fiveSecondsText = /^5 seconds of \d+ seconds$/u;
 const midPreview = /^0:1\d$/u;
 const pipName = /picture-in-picture/u;
-const readoutName = /time, /u;
-const elapsedName = /^Elapsed time, \d+:\d\d of 0:28\. Show remaining time$/u;
+const readoutName = /(?:elapsed|remaining) time/u;
+const elapsedName = /^\d+:\d\d \/ 0:28, elapsed time\. Show remaining time$/u;
 const elapsedText = /^\d+:\d\d \/ 0:28$/u;
-const remainingName = /^Remaining time, \d+:\d\d of 0:28\. Show elapsed time$/u;
+const remainingName =
+	/^-\d\d:\d\ds, remaining time of 0:28\. Show elapsed time$/u;
 const remainingText = /^-\d\d:\d\ds$/u;
-const elapsedPrefix = /^Elapsed time/u;
+const elapsedPrefix = /elapsed time\./u;
 
 async function openGallery(page: Page, autoplays = true) {
 	await page.goto("/work");
@@ -73,12 +74,16 @@ test("keyboard shortcuts drive the focused player", async ({ page }) => {
 	await page.keyboard.press(".");
 	expect(await currentTime(video)).toBeCloseTo(duration / 2 - 9.96, 2);
 
+	// Lowering the volume keeps a muted video muted.
+	await page.keyboard.press("ArrowDown");
+	expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+
 	await page.keyboard.press("m");
 	await expect(dialog.getByRole("button", { name: "Mute" })).toBeVisible();
 	expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
 	await page.keyboard.press("ArrowDown");
 	expect(await video.evaluate((v: HTMLVideoElement) => v.volume)).toBeCloseTo(
-		0.9
+		0.8
 	);
 
 	// The slider owns the arrows while focused; elsewhere they page the gallery.

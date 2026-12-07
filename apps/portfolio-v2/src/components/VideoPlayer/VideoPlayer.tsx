@@ -4,6 +4,7 @@ import type {
 	ComponentProps,
 	CSSProperties,
 	KeyboardEvent,
+	MouseEvent,
 	PointerEvent,
 	ReactNode,
 } from "react";
@@ -73,16 +74,21 @@ export default function VideoPlayer({
 	const rootRef = useRef<HTMLDivElement>(null);
 	const [videoRef, controls] = useVideoControls();
 	const playing = controls.state === "playing";
-	const { buffered, time } = useVideoTime(videoRef, playing);
+	const { buffered, time } = useVideoTime(
+		videoRef,
+		playing && variant === "bar"
+	);
 	const { hidden, sleep, wake } = useAutoHide(playing);
 	// A touch on hidden controls only reveals them; it does not toggle playback.
 	const revealOnlyRef = useRef<boolean>(false);
 
 	const toggleFullscreen = () => controls.toggleFullscreen(rootRef.current);
 
-	const handleSurfaceClick = () => {
-		if (revealOnlyRef.current) {
-			revealOnlyRef.current = false;
+	const handleSurfaceClick = (event: MouseEvent) => {
+		const revealOnly = revealOnlyRef.current;
+		revealOnlyRef.current = false;
+		// Keyboard activation (detail 0) always toggles.
+		if (revealOnly && event.detail !== 0) {
 			return;
 		}
 		controls.toggle();
@@ -120,10 +126,10 @@ export default function VideoPlayer({
 			" ": !onButton && controls.toggle,
 			",": () => step(-FRAME),
 			".": () => step(FRAME),
-			arrowdown: () => controls.setVolume(controls.volume - 0.1),
+			arrowdown: () => controls.changeVolume(-0.1),
 			arrowleft: arrowKeysSeek && (() => controls.seekBy(-5)),
 			arrowright: arrowKeysSeek && (() => controls.seekBy(5)),
-			arrowup: () => controls.setVolume(controls.volume + 0.1),
+			arrowup: () => controls.changeVolume(0.1),
 			f: toggleFullscreen,
 			j: () => controls.seekBy(-10),
 			k: controls.toggle,
@@ -283,8 +289,8 @@ function TimeReadout({
 	const remaining = Math.ceil(Math.max(0, duration - time));
 	const label =
 		mode === "elapsed"
-			? `Elapsed time, ${clock(time)} of ${clock(duration)}. Show remaining time`
-			: `Remaining time, ${clock(remaining)} of ${clock(duration)}. Show elapsed time`;
+			? `${clock(time)} / ${clock(duration)}, elapsed time. Show remaining time`
+			: `-${clock(remaining, true)}s, remaining time of ${clock(duration)}. Show elapsed time`;
 
 	return (
 		<button
@@ -314,7 +320,10 @@ function ModalChrome({
 	onSurfaceClick,
 	poster,
 	time,
-}: ChromeProps & { onSurfaceClick: () => void; poster: string }) {
+}: ChromeProps & {
+	onSurfaceClick: (event: MouseEvent) => void;
+	poster: string;
+}) {
 	const { ready, state } = controls;
 	const shouldReduceMotion = useReducedMotion();
 
