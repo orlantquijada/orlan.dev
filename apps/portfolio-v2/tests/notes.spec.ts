@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 const DEDUPED_URL = /\/notes\?tags=css$/u;
@@ -6,6 +7,34 @@ const TWO_SELECTED_URL = /tags=js%2Ctypescript$/u;
 const MULTI_SELECTED_URL = /tags=js%2Csnippets%2Ctypescript$/u;
 const WORK_URL = /\/work/u;
 const NOTES_URL = /\/notes$/u;
+// Notes tagged js + snippets + typescript, newest first.
+const MATCHES = ["/notes/as-milliseconds", "/notes/range", "/notes/choice"];
+
+const noteHrefs = (page: Page) =>
+	page
+		.locator("main a[href^='/notes/']")
+		.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+
+// True once no note is mid-animation and no two notes overlap.
+const notesSettled = (page: Page) =>
+	page.locator("main a[href^='/notes/']").evaluateAll((links) => {
+		const boxes = links.map((link) => link.getBoundingClientRect());
+		const still = links.every(
+			(link) => getComputedStyle(link).transform === "none"
+		);
+		const apart = boxes.every((a, i) =>
+			boxes
+				.slice(i + 1)
+				.every(
+					(b) =>
+						a.right <= b.left + 1 ||
+						b.right <= a.left + 1 ||
+						a.bottom <= b.top + 1 ||
+						b.bottom <= a.top + 1
+				)
+		);
+		return still && apart;
+	});
 
 test("draft notes have no public route while published notes remain reachable", async ({
 	page,
@@ -126,6 +155,7 @@ for (const view of ["list", "grid"]) {
 			);
 			const notes = page.locator("main a[href^='/notes/']");
 			const total = await notes.count();
+			const original = await noteHrefs(page);
 			const tags = page.locator('[data-tags-ready="true"]');
 			await tags.getByRole("button", { exact: true, name: "js" }).click();
 			await tags.getByRole("button", { exact: true, name: "snippets" }).click();
@@ -134,8 +164,16 @@ for (const view of ["list", "grid"]) {
 				.click();
 			await expect(page).toHaveURL(MULTI_SELECTED_URL);
 
-			// Every note stays rendered and in place; non-matching ones fade back.
+			// Every note stays rendered: matches move to the top in their original
+			// order, and the rest follow, faded back.
 			await expect(notes).toHaveCount(total);
+			await expect
+				.poll(() => noteHrefs(page))
+				.toEqual([
+					...MATCHES,
+					...original.filter((href) => !MATCHES.includes(href as string)),
+				]);
+			await expect.poll(() => notesSettled(page)).toBe(true);
 			const match = page.locator("main a[href='/notes/choice']");
 			const dimmed = page.locator("main a[href='/notes/css-reset']");
 			await expect(match).toHaveCSS("opacity", "1");
@@ -168,6 +206,8 @@ for (const view of ["list", "grid"]) {
 			await expect(page).toHaveURL(NOTES_URL);
 			await expect(dimmed).toHaveCSS("opacity", "1");
 			await expect(page.locator("main a[inert]")).toHaveCount(0);
+			await expect.poll(() => noteHrefs(page)).toEqual(original);
+			await expect.poll(() => notesSettled(page)).toBe(true);
 		});
 	}
 }
@@ -184,4 +224,39 @@ test("tag selection round-trips through ?tags=", async ({ page }) => {
 	await expect(page).toHaveURL(TWO_SELECTED_URL);
 	await page.reload();
 	await expect(tags.getByRole("button", { pressed: true })).toHaveCount(2);
+});
+
+test("reduced motion reorders and dims notes instantly", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/notes");
+	await page
+		.locator('[data-tags-ready="true"]')
+		.getByRole("button", { exact: true, name: "snippets" })
+		.click();
+	// Two frames after the click: no layout move in flight, opacity already set.
+	const state = await page.evaluate(
+		() =>
+			new Promise<{ moving: boolean; opacity: string }>((resolve) =>
+				requestAnimationFrame(() =>
+					requestAnimationFrame(() => {
+						const links = [
+							...document.querySelectorAll<HTMLElement>(
+								"main a[href^='/notes/']"
+							),
+						];
+						resolve({
+							moving: links.some(
+								(link) => getComputedStyle(link).transform !== "none"
+							),
+							opacity: getComputedStyle(
+								document.querySelector(
+									"main a[href='/notes/css-reset']"
+								) as HTMLElement
+							).opacity,
+						});
+					})
+				)
+			)
+	);
+	expect(state).toEqual({ moving: false, opacity: "0.3" });
 });

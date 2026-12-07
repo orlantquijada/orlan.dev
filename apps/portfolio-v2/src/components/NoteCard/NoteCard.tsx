@@ -47,14 +47,15 @@ export default function NoteCard(props: NoteCardProps) {
 // Notes that don't match the selected tags fade back and drop out of focus,
 // clicks and the accessibility tree.
 export function MotionNoteCard(props: NoteCardProps & { dimmed: boolean }) {
-	const { dimmed, href } = props;
+	const { dimmed, href, title } = props;
 
 	return (
 		<motion.a
 			animate={{ opacity: dimmed ? 0.3 : 1 }}
-			className={rowClass}
+			className={`${rowClass} will-change-[opacity,transform]`}
 			href={href}
 			inert={dimmed}
+			layoutId={title}
 		>
 			<NoteRow {...props} />
 		</motion.a>
