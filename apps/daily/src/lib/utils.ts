@@ -77,3 +77,23 @@ export function getAdjacentDates(date: DailyDate, validDates: DailyDate[]) {
     prev: sorted[(i - 1 + sorted.length) % sorted.length],
   };
 }
+
+const SELF_MARKED = /[*_]|^\s*\d+\./mu;
+
+// Wraps the quote's last sentence (or last clause, if it is one sentence) in
+// <mark> for the highlighter swipe. Quotes with their own emphasis or a list
+// are left alone: the emphasis is the highlight.
+export function markQuote(quote: string) {
+  const text = quote.trim();
+  if (SELF_MARKED.test(text)) {
+    return text;
+  }
+  const paragraph = text.lastIndexOf("\n\n");
+  const start = paragraph < 0 ? 0 : paragraph + 2;
+  const last = text.slice(start);
+  const breaks = [...last.matchAll(/[.!?][)"'’”]*\s+(?=\S)/gu)];
+  const clauses = [...last.matchAll(/[;:—]\s*(?=\S)/gu)];
+  const cut = breaks.at(-1) ?? clauses.at(-1);
+  const at = start + (cut ? (cut.index ?? 0) + cut[0].length : 0);
+  return `${text.slice(0, at)}<mark>${text.slice(at)}</mark>`;
+}

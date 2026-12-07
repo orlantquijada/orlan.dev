@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { capitalize, getDailyDateToday, stripMarkdown } from "./utils";
+import {
+  capitalize,
+  getDailyDateToday,
+  markQuote,
+  stripMarkdown,
+} from "./utils";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -40,5 +45,34 @@ describe("stripMarkdown", () => {
         await stripMarkdown("The Philosopher's *School* Is a Hospital")
       ).trim()
     ).toBe("The Philosopher’s School Is a Hospital");
+  });
+});
+
+describe("markQuote", () => {
+  it("marks the last sentence", () => {
+    expect(markQuote("Get a hold. Keep the beat.\n")).toBe(
+      "Get a hold. <mark>Keep the beat.</mark>"
+    );
+  });
+
+  it("marks the last clause of a single sentence", () => {
+    expect(markQuote("Waste no more time; be one.")).toBe(
+      "Waste no more time; <mark>be one.</mark>"
+    );
+  });
+
+  it("marks the whole quote when it cannot split", () => {
+    expect(markQuote("Be one.")).toBe("<mark>Be one.</mark>");
+  });
+
+  it("stays inside the last paragraph", () => {
+    expect(markQuote("One. Two.\n\nThree")).toBe(
+      "One. Two.\n\n<mark>Three</mark>"
+    );
+  });
+
+  it("leaves emphasis and lists alone", () => {
+    expect(markQuote("Do *this*. Now.")).toBe("Do *this*. Now.");
+    expect(markQuote("1. One\n2. Two")).toBe("1. One\n2. Two");
   });
 });

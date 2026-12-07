@@ -13,43 +13,46 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLikedContext } from "@/hooks/useLikedContext";
 import { BASE_URL } from "@/lib/constants";
+import { copy } from "@/lib/copy";
 import type { DailyDate } from "@/lib/like";
 import { toDate } from "@/lib/utils";
 
 export const buttonStyles =
-  "text-olive-12 hover:bg-olive-3 focus-visible:outline-olive-8 flex h-11 min-w-11 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-md px-1.5 transition-colors focus-visible:outline-2";
+  "text-ink hover:bg-ink/6 focus-visible:outline-accent flex h-11 min-w-11 cursor-pointer whitespace-nowrap items-center justify-center gap-2 rounded-md px-2 font-mono text-sm transition-colors focus-visible:outline-2";
 
-const labelStyles =
-  "text-xl font-medium tracking-[0.08em] [font-variant-caps:all-small-caps]";
+const shareLabels = {
+  done: copy.shareDone,
+  failed: copy.copyFailed,
+  idle: copy.share,
+};
 
 export default function Actions({ day, month }: DailyDate) {
   const [isLiked, setIsLiked] = useLikedContext();
-  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState<keyof typeof shareLabels>("idle");
   const monthName = format(toDate({ day, month }), "LLLL");
 
   const toggleLiked = () => setIsLiked((liked) => !liked);
   const copyLink = () => {
     navigator.clipboard
       .writeText(`${BASE_URL}/${month}/${day}`)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {
-        // clipboard can reject on denied permission / insecure context
-      });
+      // clipboard can reject on denied permission / insecure context
+      .then(
+        () => setShared("done"),
+        () => setShared("failed")
+      )
+      .finally(() => setTimeout(() => setShared("idle"), 2500));
   };
 
   return (
-    <div className="mt-3 flex items-center justify-center gap-2 sm:mt-5 sm:gap-4">
+    <div className="-mx-2 mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-4">
       <Link
-        aria-label={`All of ${monthName}`}
+        aria-label={copy.monthLink(monthName)}
         className={buttonStyles}
         href={`/${month}`}
-        title={`All of ${monthName}`}
+        title={copy.monthLink(monthName)}
       >
         <CalendarIcon className="size-4" />
-        <span className={labelStyles}>{monthName}</span>
+        {monthName}
       </Link>
       <button
         aria-pressed={isLiked}
@@ -63,24 +66,21 @@ export default function Actions({ day, month }: DailyDate) {
           whileTap={{ scale: 0.8 }}
         >
           {isLiked ? (
-            <HeartFilledIcon className="text-liked size-[1.125rem]" />
+            <HeartFilledIcon className="text-accent size-[1.125rem]" />
           ) : (
             <HeartIcon className="size-[1.125rem]" />
           )}
         </motion.span>
-        <span className={labelStyles}>{isLiked ? "Liked" : "Like"}</span>
+        {copy.like}
       </button>
       <button className={buttonStyles} onClick={copyLink} type="button">
-        {copied ? (
-          <CheckIcon className="size-[1.125rem]" />
+        {shared === "done" ? (
+          <CheckIcon className="text-accent size-[1.125rem]" />
         ) : (
           <Link2Icon className="size-[1.125rem]" />
         )}
-        <span className={labelStyles}>{copied ? "Copied" : "Copy link"}</span>
+        <span aria-live="polite">{shareLabels[shared]}</span>
       </button>
-      <span className="sr-only" role="status">
-        {copied ? "Link copied" : ""}
-      </span>
     </div>
   );
 }

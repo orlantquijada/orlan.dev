@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { format, getDayOfYear } from "date-fns";
 import Link from "next/link";
 import type {
   MDXComponents,
@@ -10,9 +10,11 @@ import remarkSmartypants from "remark-smartypants";
 import Actions from "@/components/Actions";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
+import { accentStyle } from "@/lib/accents";
 import { getDaily, getValidDates } from "@/lib/content";
+import { copy } from "@/lib/copy";
 import type { Daily, DailyDate } from "@/lib/like";
-import { cn, getAdjacentDates, toDate } from "@/lib/utils";
+import { cn, getAdjacentDates, markQuote, toDate } from "@/lib/utils";
 import { bodyComponents, quoteComponents } from "./DailyDetail.components";
 import styles from "./DailyDetail.module.css";
 
@@ -24,6 +26,19 @@ const mdxOptions: MDXRemoteOptions = {
 const inlineComponents = {
   p: ({ children }) => children,
 } satisfies MDXComponents;
+
+const tagStyles = "font-mono text-sm text-muted uppercase tracking-wide";
+
+// Shorter quotes get bigger type, so every quote fills about one poster.
+function quoteSize(quote: string) {
+  if (quote.length <= 160) {
+    return "text-[clamp(2.25rem,6.4vw,4.5rem)] max-w-[20ch]";
+  }
+  if (quote.length <= 360) {
+    return "text-[clamp(1.875rem,4.6vw,3.375rem)] max-w-[24ch]";
+  }
+  return "text-[clamp(1.5rem,3.3vw,2.5rem)] max-w-[30ch]";
+}
 
 type DailyDetailProps = {
   // biome-ignore lint/suspicious/noExplicitAny: mdx content
@@ -38,7 +53,7 @@ export default async function DailyDetail({
   frontmatter,
 }: DailyDetailProps) {
   const { day, month } = date;
-  const dateFormat = format(toDate(date), "LLLL do");
+  const dayDate = toDate(date);
   const { prev, next } = getAdjacentDates(date, await getValidDates());
 
   ReactDOM.preload("/heart.webp", { as: "image", type: "image/webp" });
@@ -46,55 +61,76 @@ export default async function DailyDetail({
   return (
     <LikedContentProvider daily={{ day, month }}>
       <LikeWrapper>
-        <div
-          className={`${styles.container} min-h-screen animate-[fade-in_1s_both]`}
-        >
-          <HiddenHeader dateFormat={dateFormat} frontmatter={frontmatter} />
+        <div className="min-h-screen" style={accentStyle(month)}>
+          <HiddenHeader
+            dateFormat={format(dayDate, "MMM d")}
+            frontmatter={frontmatter}
+          />
 
-          <main className="mx-auto flex max-w-(--content-max-width) flex-col px-(--content-px) pt-(--header-height) pb-16">
-            <header className="flex flex-col items-center text-center">
-              <p className="text-olive-12 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
-                {dateFormat}
+          <main className={styles.page}>
+            <header className={styles.date}>
+              <p className="text-accent font-display wonky text-[clamp(8.5rem,22vw,13rem)] leading-[0.8] font-semibold tracking-tight tabular-nums">
+                {day.padStart(2, "0")}
               </p>
-              <MDXRemote
-                components={
-                  {
-                    p: (props) => (
-                      <h1
-                        {...props}
-                        className="mt-1 text-4xl leading-tight font-medium text-balance md:text-5xl"
-                      />
-                    ),
-                  } satisfies MDXComponents
-                }
-                options={mdxOptions}
-                source={frontmatter.title}
-              />
-              <Actions day={day} month={month} />
+              <p className={cn(tagStyles, "mt-3 md:mt-5")}>
+                {format(dayDate, "LLLL")}{" "}
+                <span aria-hidden className="text-rule">
+                  /
+                </span>{" "}
+                <span className="sr-only">day </span>
+                {getDayOfYear(dayDate)} of 366
+              </p>
             </header>
 
-            <figure className="mx-3 mt-6 md:mx-8 md:mt-10">
-              <blockquote className={`${styles.quote} italic`}>
+            <div className={styles.content}>
+              <figure>
+                <blockquote
+                  className={cn(
+                    styles.quote,
+                    quoteSize(frontmatter.quote),
+                    // After the size: twMerge drops a leading set before it.
+                    "font-display wonky leading-[1.06] font-medium tracking-[-0.015em] text-pretty"
+                  )}
+                >
+                  <MDXRemote
+                    components={quoteComponents}
+                    options={mdxOptions}
+                    source={markQuote(frontmatter.quote)}
+                  />
+                </blockquote>
+                <figcaption className={cn(tagStyles, "mt-5 md:mt-7")}>
+                  {frontmatter.author} ·{" "}
+                  <cite className="not-italic">{frontmatter.book}</cite>{" "}
+                  {frontmatter.section}
+                </figcaption>
+              </figure>
+
+              <div className="border-rule mt-12 border-t pt-8 md:mt-16 md:pt-10">
                 <MDXRemote
-                  components={quoteComponents}
+                  components={
+                    {
+                      p: (props) => (
+                        <h1
+                          {...props}
+                          className="font-display text-3xl leading-tight font-bold tracking-tight text-balance md:text-4xl"
+                        />
+                      ),
+                    } satisfies MDXComponents
+                  }
                   options={mdxOptions}
-                  source={frontmatter.quote}
+                  source={frontmatter.title}
                 />
-              </blockquote>
-              <figcaption className="mt-2 text-right text-lg tracking-[0.04em] [font-variant-caps:small-caps] md:mt-3">
-                — {frontmatter.author},{" "}
-                <cite className="[font-variant-caps:normal]">
-                  {frontmatter.book}
-                </cite>
-                , {frontmatter.section}
-              </figcaption>
-            </figure>
+                <Actions day={day} month={month} />
+              </div>
 
-            <article className={`${styles.body} mt-7 text-xl md:mt-10`}>
-              <Body components={bodyComponents} />
-            </article>
+              <article
+                className={cn(styles.body, "mt-8 text-xl leading-relaxed")}
+              >
+                <Body components={bodyComponents} />
+              </article>
 
-            <EntryFooter month={month} next={next} prev={prev} />
+              <EntryFooter month={month} next={next} prev={prev} />
+            </div>
           </main>
         </div>
       </LikeWrapper>
@@ -114,17 +150,17 @@ function EntryFooter({
   return (
     <nav
       aria-label="More entries"
-      className="border-olive-6 mt-16 flex flex-col gap-8 border-t pt-8"
+      className="border-rule mt-16 flex flex-col gap-8 border-t pt-8"
     >
       <div className="grid grid-cols-2 gap-6 sm:gap-10">
         <AdjacentEntry date={prev} direction="Previous" />
         <AdjacentEntry date={next} direction="Next" />
       </div>
       <Link
-        className="decoration-olive-8 hover:decoration-olive-12 self-center text-lg tracking-[0.08em] underline underline-offset-4 [font-variant-caps:all-small-caps]"
+        className="text-accent decoration-accent/40 hover:decoration-accent flex min-h-11 items-center self-start font-mono text-sm underline underline-offset-4"
         href={`/${month}`}
       >
-        All of {format(toDate({ day: "1", month }), "LLLL")}
+        {copy.monthLink(format(toDate({ day: "1", month }), "LLLL"))} →
       </Link>
     </nav>
   );
@@ -139,19 +175,28 @@ async function AdjacentEntry({
 }) {
   const { frontmatter } = await getDaily(date);
   const isNext = direction === "Next";
+  const when = format(toDate(date), "MMM d");
 
   return (
     <Link
-      className={cn("group flex flex-col gap-1", isNext && "text-right")}
+      className={cn("group flex flex-col gap-2", isNext && "text-right")}
       href={`/${date.month}/${date.day}`}
       rel={isNext ? "next" : "prev"}
     >
-      <span className="text-lg tracking-[0.08em] [font-variant-caps:all-small-caps]">
-        {isNext
-          ? `${format(toDate(date), "LLLL do")} ›`
-          : `‹ ${format(toDate(date), "LLLL do")}`}
+      <span className={tagStyles}>
+        {isNext ? (
+          <>
+            <span className="max-sm:sr-only">{copy.next} · </span>
+            {when} →
+          </>
+        ) : (
+          <>
+            ← {when}
+            <span className="max-sm:sr-only"> · {copy.prev}</span>
+          </>
+        )}
       </span>
-      <span className="group-hover:decoration-olive-8 text-lg text-balance italic group-hover:underline group-hover:underline-offset-4 sm:text-xl [&_em]:not-italic">
+      <span className="font-display group-hover:text-accent text-lg leading-snug font-semibold text-balance transition-colors sm:text-xl">
         <MDXRemote
           components={inlineComponents}
           options={mdxOptions}
@@ -171,23 +216,30 @@ function HiddenHeader({
 }) {
   return (
     <header>
-      <div className="border-b-olive-6 bg-background fixed inset-x-0 top-0 flex h-12 items-center border-b">
-        <div className="mx-auto flex w-full max-w-(--content-max-width) justify-between gap-4 px-(--content-px)">
+      <div className="border-rule bg-paper fixed inset-x-0 top-0 flex h-12 items-center border-b">
+        <div className="mx-auto flex w-full max-w-6xl justify-between gap-4 px-4 md:px-10">
           <MDXRemote
             components={
               {
-                p: (props) => <p {...props} className="truncate" />,
+                p: (props) => (
+                  <p
+                    {...props}
+                    className="font-display truncate font-semibold"
+                  />
+                ),
               } satisfies MDXComponents
             }
             options={mdxOptions}
             source={frontmatter.title}
           />
 
-          <span className="shrink-0 text-base">{dateFormat}</span>
+          <span className="text-accent shrink-0 font-mono text-sm leading-6 uppercase">
+            {dateFormat}
+          </span>
         </div>
       </div>
 
-      <div className="bg-background absolute inset-x-0 top-0 h-(--header-height)" />
+      <div className="bg-paper absolute inset-x-0 top-0 h-(--header-height)" />
     </header>
   );
 }

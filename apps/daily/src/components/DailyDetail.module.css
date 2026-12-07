@@ -1,7 +1,30 @@
-.container {
-  --content-max-width: 650px;
-  --content-px: 1rem;
+/* Mobile: one column. Desktop: the numeral holds a left column, content offset right. */
+.page {
   --header-height: clamp(1.5rem, 6vw, 4.5rem);
+
+  display: grid;
+  row-gap: 2.5rem;
+  max-width: 72rem;
+  padding: var(--header-height) 1rem 4rem;
+  margin-inline: auto;
+
+  @media (width >= 64rem) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 4rem;
+    padding-inline: 2.5rem;
+  }
+}
+
+.date {
+  @media (width >= 64rem) {
+    position: sticky;
+    top: 4.5rem;
+    align-self: start;
+  }
+}
+
+.content {
+  min-width: 0;
 }
 
 .quote {
@@ -18,6 +41,28 @@
       content: close-quote;
     }
   }
+
+  /* Highlighter swipe: slanted band, heavier at the ends, one per line. */
+  & mark,
+  & em {
+    color: inherit;
+    font-style: inherit;
+    background:
+      linear-gradient(
+        100deg,
+        transparent 0.15em,
+        color-mix(in oklab, var(--accent) 34%, transparent) 0.35em,
+        color-mix(in oklab, var(--accent) 24%, transparent) 55%,
+        color-mix(in oklab, var(--accent) 36%, transparent) calc(100% - 0.3em),
+        transparent calc(100% - 0.05em)
+      )
+      0 85% / 100% 0.55em no-repeat;
+    /* biome-ignore lint/suspicious/useBaseline: Without it the swipe draws once across wrapped lines. */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 0.12em;
+    margin-inline: -0.12em;
+  }
 }
 
 .body {
@@ -29,15 +74,5 @@
     hyphenate-limit-chars: 7 4 3;
     -webkit-hyphenate-limit-before: 4;
     -webkit-hyphenate-limit-after: 3;
-  }
-
-  & > p:first-child:first-letter {
-    float: left;
-    width: 0.7em;
-    padding-inline-end: 1rem;
-    font-size: 325%;
-    font-style: initial;
-    line-height: 85%;
-    color: var(--accent);
   }
 }
