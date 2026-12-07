@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DailyCalendar from "@/components/DailyCalendar";
+import DaysLeft from "@/components/DaysLeft";
 import { Likes } from "@/components/Likes";
 import { getTitles } from "@/lib/content";
 import type { Month } from "@/lib/like";
@@ -64,6 +65,7 @@ export default async function MonthPage({ params }: Props) {
         <DailyCalendar titles={await getTitles()} />
       </Suspense>
       <Likes />
+      <DaysLeft />
     </main>
   );
 }
