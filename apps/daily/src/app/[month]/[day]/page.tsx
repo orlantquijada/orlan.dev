@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DailyDetail from "@/components/DailyDetail";
@@ -12,10 +12,6 @@ type Props = {
 export async function generateStaticParams() {
   return await getValidDates();
 }
-
-export const viewport: Viewport = {
-  themeColor: "#fcfdfc",
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { day, month } = await params;

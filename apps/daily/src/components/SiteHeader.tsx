@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 import { cn, getDailyDateToday } from "@/lib/utils";
 
 const linkStyles =
-  "text-olive-12 hover:text-olive-11 focus-visible:outline-olive-8 -mx-2 flex h-11 items-center px-2 text-xl font-medium tracking-[0.1em] transition-colors [font-variant-caps:all-small-caps] focus-visible:outline-2";
+  "text-ink hover:text-accent focus-visible:outline-accent -mx-2 flex h-11 items-center px-2 text-xl font-medium tracking-[0.1em] transition-colors [font-variant-caps:all-small-caps] focus-visible:outline-2";
 
 const subscribeNever = () => () => undefined;
 
@@ -33,7 +33,7 @@ export default function SiteHeader() {
   const isMonthPage = pathname.lastIndexOf("/") === 0 && pathname !== "/";
 
   return (
-    <header className="bg-background relative z-10">
+    <header className="bg-paper relative z-10">
       <div
         className={cn(
           "mx-auto flex h-12 max-w-[650px] items-center justify-between px-4",

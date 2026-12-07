@@ -1,8 +1,9 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DailyCalendar from "@/components/DailyCalendar";
 import { Likes } from "@/components/Likes";
+import { accentStyle } from "@/lib/accents";
 import { getTitles } from "@/lib/content";
 import type { Month } from "@/lib/like";
 import { isValidMonth, monthSchema, monthSubjectsMap } from "@/lib/like";
@@ -16,10 +17,6 @@ type Props = {
 export async function generateStaticParams() {
   return monthSchema.options.map((month) => ({ month }));
 }
-
-export const viewport: Viewport = {
-  themeColor: "#fcfdfc",
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { month } = await params;
@@ -59,6 +56,7 @@ export default async function MonthPage({ params }: Props) {
   return (
     <main
       className={`${styles.main} mx-auto flex min-h-screen max-w-(--content-max-width) flex-col items-center gap-6 px-(--content-padding-x)`}
+      style={accentStyle(month)}
     >
       <Suspense>
         <DailyCalendar titles={await getTitles()} />

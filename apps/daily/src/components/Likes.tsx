@@ -30,7 +30,7 @@ export function Likes() {
         initial={{ opacity: 0 }}
         key={month}
       >
-        <h2 className="text-olive-11 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
+        <h2 className="text-muted text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
           Liked
         </h2>
 
@@ -46,25 +46,25 @@ export function Likes() {
 
 function Card({ like }: { like: Like }) {
   return (
-    <li className="not-first-of-type:border-t-olive-3 not-first-of-type:border-t">
+    <li className="not-first-of-type:border-t-rule not-first-of-type:border-t">
       <Link
-        className={`${styles.likeContainer} hover:bg-olive-2 -mx-2 grid px-2 py-4 transition-all`}
+        className={`${styles.likeContainer} hover:bg-ink/4 -mx-2 grid px-2 py-4 transition-all`}
         href={`/${like.month}/${like.day}`}
       >
         <span
-          className="text-olive-11 flex items-end justify-end capitalize md:justify-start"
+          className="text-muted flex items-end justify-end capitalize md:justify-start"
           style={{ gridArea: "date" }}
         >
           {like.month.slice(0, 3)} {like.day}
         </span>
         <p
-          className="text-olive-12 block truncate text-base font-bold md:mt-0 md:text-lg"
+          className="text-ink block truncate text-base font-bold md:mt-0 md:text-lg"
           style={{ gridArea: "title" }}
         >
           {like.title}
         </p>
         <span
-          className="text-olive-11 shrink-0 md:ml-auto"
+          className="text-muted shrink-0 md:ml-auto"
           style={{ gridArea: "author" }}
         >
           {like.author}

@@ -1,58 +1,59 @@
 @import "tailwindcss";
-@import "@radix-ui/colors/olive.css";
 
 :root {
-  /* The one ink accent: drop caps, the liked heart, the today marker. */
-  --accent: #8a2b1f;
-  --liked: var(--accent);
+  --paper: #f4f1ea;
+  --ink: #1a1816;
+  --muted: #5f5a52;
+  --rule: #d9d3c7;
+  --accent: #1f4fd1;
+  color-scheme: light dark;
+}
+
+/* Pages set --accent-light/-dark from src/lib/accents.ts. */
+[style*="--accent-light"] {
+  --accent: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1917;
+    --ink: #efe9df;
+    --muted: #a8a196;
+    --rule: #3a3632;
+    --accent: #7f9fff;
+  }
+
+  [style*="--accent-dark"] {
+    --accent: var(--accent-dark);
+  }
 }
 
 @theme inline {
-  --color-background: var(--olive-1);
-  --color-foreground: var(--olive-12);
-
-  --color-olive-1: var(--olive-1);
-  --color-olive-2: var(--olive-2);
-  --color-olive-3: var(--olive-3);
-  --color-olive-4: var(--olive-4);
-  --color-olive-5: var(--olive-5);
-  --color-olive-6: var(--olive-6);
-  --color-olive-7: var(--olive-7);
-  --color-olive-8: var(--olive-8);
-  --color-olive-9: var(--olive-9);
-  --color-olive-10: var(--olive-10);
-  --color-olive-11: var(--olive-11);
-  --color-olive-12: var(--olive-12);
-
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --color-liked: var(--liked);
 
-  --font-serif: var(--font-eb-garamond);
+  --font-display: var(--font-fraunces);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
-  font-family: var(--font-eb-garamond);
-  color: var(--color-foreground);
-  background: var(--color-background);
+  font-family: var(--font-fraunces);
+  color: var(--ink);
+  background: var(--paper);
 }
 
 /* biome-ignore lint/suspicious/useBaseline: Browsers without this selector use the default selection color. */
 ::selection {
-  background: var(--olive-5);
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    mask:
-      linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 150% 0 / 400%
-      no-repeat;
-  }
-
-  to {
-    opacity: 1;
-    mask:
-      linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 0 / 400%
-      no-repeat;
-  }
+/* Fraunces' warm, quirky display cut. Optical size follows font-size. */
+@utility wonky {
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
 }

@@ -135,11 +135,11 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
   return (
     <>
       <header className="flex flex-col items-center text-center">
-        <p className="text-olive-12 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
+        <p className="text-ink text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]">
           {format(monthDate, "MMMM y")}
         </p>
         <motion.h1
-          className="text-olive-12 mt-1 text-4xl leading-tight font-medium text-balance md:text-5xl"
+          className="text-ink mt-1 text-4xl leading-tight font-medium text-balance md:text-5xl"
           style={{ opacity }}
         >
           {monthSubjectsMap[month]}
@@ -170,7 +170,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
               >
                 {format(date, "MMM")}
                 {isCurrent && !isActive ? (
-                  <span className="bg-olive-10 absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full" />
+                  <span className="bg-muted absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full" />
                 ) : null}
               </Link>
             );
@@ -193,7 +193,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
             <span
               className={cn(
                 labelStyles,
-                "text-olive-11 text-center text-base font-medium md:px-2.5 md:text-left md:text-lg"
+                "text-muted text-center text-base font-medium md:px-2.5 md:text-left md:text-lg"
               )}
               key={weekday}
             >
@@ -211,7 +211,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
 
       <section aria-labelledby="entries" className="w-full md:hidden">
         <h2
-          className="text-olive-11 text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]"
+          className="text-muted text-lg tracking-[0.12em] [font-variant-caps:all-small-caps]"
           id="entries"
         >
           All {entries.length} entries
@@ -228,7 +228,7 @@ export default function DailyCalendar({ titles }: { titles: Titles }) {
 
 function Liked() {
   return (
-    <HeartFilledIcon aria-hidden className="text-liked size-2.5 shrink-0" />
+    <HeartFilledIcon aria-hidden className="text-accent size-2.5 shrink-0" />
   );
 }
 
@@ -238,10 +238,10 @@ function DayCell({ day }: { day: Day }) {
       aria-label={day.label}
       className={cn(
         styles.day,
-        "group focus-visible:outline-olive-8 relative flex h-14 flex-col items-center justify-center transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
+        "group focus-visible:outline-accent relative flex h-14 flex-col items-center justify-center transition-colors duration-75 focus-visible:z-10 focus-visible:outline-2",
         // Overlapping borders on every cell, so the grid reads as one rectangle.
-        "md:border-olive-5 md:hover:bg-olive-3 md:-mt-px md:-ml-px md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:border md:p-2.5",
-        day.isToday && "md:bg-olive-2"
+        "md:border-rule md:hover:bg-ink/6 md:-mt-px md:-ml-px md:h-auto md:min-h-30 md:items-stretch md:justify-start md:gap-1.5 md:border md:p-2.5",
+        day.isToday && "md:bg-ink/4"
       )}
       href={day.href}
       onDragStart={preventDragStart}
@@ -253,12 +253,12 @@ function DayCell({ day }: { day: Day }) {
             "grid size-8 place-items-center rounded-full text-base leading-none tabular-nums transition-colors md:size-7 md:text-lg md:font-semibold",
             // Numbers sit flush with the title; only today's disc overhangs.
             day.isToday ? "md:-ml-1.5" : "md:justify-items-start",
-            day.isInCurrentMonth ? "text-olive-12" : "text-olive-8",
+            day.isInCurrentMonth ? "text-ink" : "text-muted/60",
             // A soft disc makes each mobile day read as a button.
             day.isInCurrentMonth &&
               !day.isToday &&
-              "max-md:bg-olive-3 max-md:group-hover:bg-olive-4 max-md:group-active:bg-olive-5",
-            day.isToday && "bg-accent text-olive-1"
+              "max-md:bg-ink/6 max-md:group-hover:bg-ink/9 max-md:group-active:bg-ink/12",
+            day.isToday && "bg-accent text-paper"
           )}
         >
           {format(day.date, "d")}
@@ -275,7 +275,7 @@ function DayCell({ day }: { day: Day }) {
         </span>
       ) : null}
       {day.title ? (
-        <span className="text-olive-11 hidden text-[0.9375rem] leading-snug text-pretty md:block">
+        <span className="text-muted hidden text-[0.9375rem] leading-snug text-pretty md:block">
           {day.title}
         </span>
       ) : null}
@@ -285,24 +285,24 @@ function DayCell({ day }: { day: Day }) {
 
 function DayRow({ day }: { day: Day }) {
   return (
-    <li className="border-olive-4 border-t first:border-t-0">
+    <li className="border-rule border-t first:border-t-0">
       <Link
-        className="hover:bg-olive-2 -mx-2 flex items-baseline gap-3 px-2 py-3 transition-colors"
+        className="hover:bg-ink/4 -mx-2 flex items-baseline gap-3 px-2 py-3 transition-colors"
         href={day.href}
         prefetch={false}
       >
         <span
           className={cn(
-            "text-olive-11 w-7 shrink-0 text-right tabular-nums",
-            day.isToday && "text-olive-12 font-semibold"
+            "text-muted w-7 shrink-0 text-right tabular-nums",
+            day.isToday && "text-ink font-semibold"
           )}
         >
           {format(day.date, "d")}
         </span>
-        <span className="text-olive-12 flex-1 text-lg leading-snug">
+        <span className="text-ink flex-1 text-lg leading-snug">
           {day.title ?? "Untitled"}
           {day.isToday ? (
-            <span className="text-olive-11 ml-2 text-sm tracking-[0.14em] uppercase">
+            <span className="text-muted ml-2 text-sm tracking-[0.14em] uppercase">
               Today
             </span>
           ) : null}
