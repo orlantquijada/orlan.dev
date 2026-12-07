@@ -11,22 +11,70 @@
 	box-shadow: 0 0 0 2px var(--gray1);
 }
 
-/* Grid view: a CSS-columns masonry of cards with the shared .surface look.
-   <html data-notes-view> is set before paint (see BaseLayout). */
+/* Grid view: main's row-major masonry. A wrapping flex column whose items
+   are dealt into columns by `order` (child i goes to column i % cols), so the
+   first notes in the DOM run across the top row. Its height decides where
+   each column breaks: NotesList sets --fit-height to the tallest column, with
+   --sm-height/--md-height as a server-render estimate. The ::before/::after
+   breakers force the column breaks. <html data-notes-view> is set before
+   paint (see BaseLayout). */
 :global([data-notes-view="grid"]) .list {
-	display: block;
-	column-gap: 0.75rem;
+	flex-wrap: wrap;
+	align-content: space-between;
 }
 
 @media (min-width: 640px) {
 	:global([data-notes-view="grid"]) .list {
-		columns: 2;
+		height: var(--fit-height, var(--sm-height));
+	}
+
+	:global([data-notes-view="grid"]) .list > * {
+		width: 49%;
+	}
+
+	:global([data-notes-view="grid"]) .list::after {
+		flex-basis: 100%;
+		order: 1;
+		width: 0;
+		content: "";
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(2n + 1) {
+		order: 1;
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(2n) {
+		order: 2;
 	}
 }
 
 @media (min-width: 768px) {
 	:global([data-notes-view="grid"]) .list {
-		columns: 3;
+		height: var(--fit-height, var(--md-height));
+	}
+
+	:global([data-notes-view="grid"]) .list > * {
+		width: 32%;
+	}
+
+	:global([data-notes-view="grid"]) .list::before,
+	:global([data-notes-view="grid"]) .list::after {
+		flex-basis: 100%;
+		order: 2;
+		width: 0;
+		content: "";
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(3n + 1) {
+		order: 1;
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(3n + 2) {
+		order: 2;
+	}
+
+	:global([data-notes-view="grid"]) .list > :nth-child(3n) {
+		order: 3;
 	}
 }
 
@@ -40,7 +88,6 @@
 	border: 1px solid var(--gray6);
 	border-radius: 16px;
 	box-shadow: rgb(0 0 0 / 10%) 0px 5px 30px -5px;
-	break-inside: avoid;
 }
 
 :global(html.dark[data-notes-view="grid"]) .list > * {

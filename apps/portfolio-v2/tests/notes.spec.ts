@@ -121,6 +121,8 @@ test("the notes view toggle persists across reloads without a flash", async ({
 	await expect(grid).toHaveAttribute("aria-pressed", "false");
 	await grid.click();
 	await expect(grid).toHaveAttribute("aria-pressed", "true");
+	// Toggling refits the grid height, so no card overlaps another.
+	await expect.poll(() => notesSettled(page)).toBe(true);
 
 	await page.reload();
 	// The first frame may land after reload() resolves, so poll for it.
@@ -128,10 +130,9 @@ test("the notes view toggle persists across reloads without a flash", async ({
 		.poll(() => page.evaluate(() => (window as FirstFrame).firstFrameView))
 		.toBe("grid");
 	await expect(grid).toHaveAttribute("aria-pressed", "true");
-	await expect(page.locator("main a[href='/notes/choice']")).toHaveCSS(
-		"break-inside",
-		"avoid"
-	);
+	await expect(
+		page.locator("main a[href='/notes/choice']").locator("..")
+	).toHaveCSS("flex-wrap", "wrap");
 
 	await page.getByRole("button", { name: "List view" }).click();
 	await page.reload();
@@ -260,3 +261,63 @@ test("reduced motion reorders and dims notes instantly", async ({ page }) => {
 	);
 	expect(state).toEqual({ moving: false, opacity: "0.3" });
 });
+
+for (const [width, cols] of [
+	[1440, 3],
+	[700, 2],
+	[390, 1],
+] as const) {
+	test(`grid view puts matching notes across the top row at ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ height: 900, width });
+		await page.addInitScript(() => localStorage.setItem("notes-view", "grid"));
+		await page.goto("/notes?tags=snippets");
+		await expect(page.locator("main a[inert]").first()).toHaveCSS(
+			"opacity",
+			"0.3"
+		);
+		await expect.poll(() => notesSettled(page)).toBe(true);
+
+		const grid = await page
+			.locator("main a[href^='/notes/']")
+			.evaluateAll((links) => {
+				const cards = links.map((link) => ({
+					box: link.getBoundingClientRect(),
+					href: link.getAttribute("href"),
+					inert: link.hasAttribute("inert"),
+				}));
+				const list = (
+					(links[0] as HTMLElement).parentElement as HTMLElement
+				).getBoundingClientRect();
+				const byColumn = new Map<number, typeof cards>();
+				for (const card of cards) {
+					const x = Math.round(card.box.left);
+					byColumn.set(x, [...(byColumn.get(x) ?? []), card]);
+				}
+				const sortedColumns = [...byColumn.entries()]
+					.sort(([a], [b]) => a - b)
+					.map(([, column]) => column.sort((a, b) => a.box.top - b.box.top));
+				const rows = Math.max(...sortedColumns.map((column) => column.length));
+				const order = Array.from({ length: rows }, (_, row) =>
+					sortedColumns.map((column) => column[row]?.href)
+				)
+					.flat()
+					.filter(Boolean);
+				return {
+					columns: sortedColumns.length,
+					matches: cards.filter((card) => !card.inert).map((card) => card.href),
+					rowMajor: order,
+					spills: cards.some(
+						(card) =>
+							card.box.right > list.right + 1 ||
+							card.box.bottom > list.bottom + 1
+					),
+				};
+			});
+		expect(grid.columns).toBe(cols);
+		expect(grid.spills).toBe(false);
+		expect(grid.matches.length).toBeGreaterThan(cols);
+		expect(grid.rowMajor.slice(0, grid.matches.length)).toEqual(grid.matches);
+	});
+}
