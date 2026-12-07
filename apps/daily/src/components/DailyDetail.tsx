@@ -4,6 +4,7 @@ import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import ReactDOM from "react-dom";
 import Actions from "@/components/Actions";
+import DayKeys from "@/components/DayKeys";
 import LikeWrapper from "@/components/LikeWrapper";
 import { LikedContentProvider } from "@/hooks/useLikedContext";
 import { CONTENT_ID } from "@/hooks/useShowActions";
@@ -107,6 +108,13 @@ function EntryFooter({
       aria-label="More entries"
       className="border-olive-6 mt-16 flex w-full flex-col gap-6 border-t pt-6"
     >
+      <DayKeys
+        next={`/${next.month}/${next.day}`}
+        prev={`/${prev.month}/${prev.day}`}
+      />
+      <p className="sr-only">
+        Tip: the left and right arrow keys turn the day.
+      </p>
       <div className="grid grid-cols-2 gap-6 sm:gap-10">
         <AdjacentEntry date={prev} direction="prev" />
         <AdjacentEntry date={next} direction="next" />
@@ -134,6 +142,7 @@ async function AdjacentEntry({
 
   return (
     <Link
+      aria-keyshortcuts={isNext ? "ArrowRight" : "ArrowLeft"}
       className={cn("group flex flex-col gap-1", isNext && "text-right")}
       href={`/${date.month}/${date.day}`}
       rel={direction}
